@@ -1,20 +1,43 @@
-"""Fail when a vertical render does not fill the frame (a 16:9 strip with black bars above and below).
+"""Fail when a vertical render has letterboxed frames or a flash of another camera.
 
-usage: python3 framecheck.py <file.mp4>
-Samples five frames. A bar is a band at the top AND the bottom tenth of the frame that is uniformly black (mean under 8, almost no variation).
-Underlord has reported a crop as applied while the render came out letterboxed, so this runs before any captioning.
+usage: python3 framecheck.py <file.mp4> [sheet.jpg]
+
+1. Bars: every frame at 5 fps is checked. A bar is a band at the top AND the bottom tenth of the frame that is uniformly
+   black (mean under 8, almost no variation). Underlord has reported a crop as applied while the render came out
+   letterboxed, and on episode 68 it was one three-second piece in the middle of a clip: five samples missed it.
+2. Flashes: two picture cuts less than 1.0 s apart mean a few frames of another camera (the switched recording cut to the
+   listener for a reaction, or a piece starts or ends a few frames early). Episode 68 had a 7-frame and a 2-frame flash of
+   the host inside guest clips; a contact sheet every half second does not show them.
+3. Every cut is printed, and with a second argument a sheet is written with the frame before and after each cut plus the
+   first and last frame, so each camera change can be looked at.
+Run it on the cut WITHOUT overlays (the Descript render or a repaired copy): on a finished TikTok file the white title
+boxes disappearing at 3.0 s read as a picture cut and give a false flash.
+Exits 1 on bars or a flash.
 """
-import sys, subprocess, numpy as np
-p = sys.argv[1]; W, H = 108, 192
+import sys, os, subprocess, re, numpy as np
+p = sys.argv[1]; sheet = sys.argv[2] if len(sys.argv) > 2 else None
+W, H, FPS = 108, 192, 5
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
-bad = 0
-for k in range(5):
-    t = dur * (k + 0.5) / 5
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.2f}', '-i', p, '-frames:v', '1', '-vf', f'scale={W}:{H}', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True).stdout
-    g = np.frombuffer(raw, np.uint8).reshape(H, W).astype(float); n = H // 10
-    top, bot = g[:n], g[-n:]
-    barred = top.mean() < 8 and bot.mean() < 8 and top.std() < 2 and bot.std() < 2
-    print(f'  t={t:5.1f}s top mean {top.mean():5.1f} sd {top.std():4.1f} | bottom mean {bot.mean():5.1f} sd {bot.std():4.1f} {"BLACK BARS" if barred else "ok"}')
-    bad += barred
-if bad: sys.exit(f'{p}: {bad} of 5 frames are letterboxed. Fix the framing in Descript and publish again before captioning.')
-print(f'{p}: fills the frame')
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-vf', f'fps={FPS},scale={W}:{H}', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True).stdout
+fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(float); n = H // 10
+barred = [i / FPS for i, g in enumerate(fr) if g[:n].mean() < 8 and g[-n:].mean() < 8 and g[:n].std() < 2 and g[-n:].std() < 2]
+out = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-vf', "select='gt(scene,0.12)',showinfo", '-an', '-f', 'null', '-'], capture_output=True, text=True).stderr
+cuts = [float(x) for x in re.findall(r'pts_time:([0-9.]+)', out)]
+flashes = [(a, b) for a, b in zip(cuts, cuts[1:]) if b - a < 1.0]
+print(f'{p}: {dur:.2f} s, {len(fr)} frames checked for bars, picture cuts at {[round(c, 2) for c in cuts]}')
+if sheet:
+    ts = [0.0] + [max(0.0, c + d) for c in cuts for d in (-0.07, 0.04)] + [max(0.0, dur - 0.07)]
+    files = []
+    for i, t in enumerate(ts[:16]):
+        f = f'/tmp/_fc{os.getpid()}_{i:02d}.jpg'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.3f}', '-i', p, '-frames:v', '1', '-vf', 'scale=216:384', '-q:v', '6', f]); files.append(f)
+    subprocess.run(['convert'] + files + ['+append', '-quality', '70', sheet])
+    print(f'  wrote {sheet}: frames at {[round(t, 2) for t in ts[:16]]}')
+bad = []
+if barred:
+    bad.append(f'letterboxed from {barred[0]:.1f} s to {barred[-1] + 1 / FPS:.1f} s ({len(barred)} samples)')
+for a, b in flashes:
+    bad.append(f'flash: cuts at {a:.2f} s and {b:.2f} s are {round((b - a) * 30)} frames apart (another camera?)')
+if bad:
+    sys.exit(f'{p}: ' + '; '.join(bad) + '. Look at the frames, fix the cut, then caption.')
+print(f'{p}: fills the frame, no flashes')

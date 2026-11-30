@@ -4,17 +4,18 @@
 # The Descript cut must carry NO captions and NO text layers: this script adds the captions, the hook title and the tag.
 # Produces <key>_tt.mp4 and <key>_yt.mp4 (captions from 3.0 s, hook over 0-3.0 s, tag for the whole clip, audio at about -14 LUFS),
 # plus <key>_sheet.jpg and <key>_ytsheet.jpg. It does NOT upload: look at the sheets first, then run put.sh.
-# Stops with an error when the cut is letterboxed, when the reference text does not match the audio, or when the loudness misses the target.
+# Stops with an error when any part of the cut is letterboxed or flashes another camera (framecheck.py; look at <key>_cuts.jpg), when the reference text does not match the audio, or when the loudness misses the target.
 set -e; K=$1; SRC=$2; HERE="$(cd "$(dirname "$0")" && pwd)"; cd "${3:-/home/user/shorts}"
 case "$SRC" in http*) curl -sL -o ${K}_raw.mp4 "$SRC";; *) [ "$SRC" -ef ${K}_raw.mp4 ] || cp "$SRC" ${K}_raw.mp4;; esac
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 ${K}_raw.mp4)
 echo "raw $(stat -c %s ${K}_raw.mp4) bytes, $DUR s"
-python3 "$HERE/framecheck.py" ${K}_raw.mp4
+FO=$(python3 -c "print(max(0,$DUR-0.06))")   # 30 ms fade in, 60 ms fade out: a cut that starts or ends on a word otherwise clicks
+python3 "$HERE/framecheck.py" ${K}_raw.mp4 ${K}_cuts.jpg
 python3 "$HERE/captions.py" $K .
 for V in tt yt; do
   ffmpeg -v error -y -i ${K}_raw.mp4 -f concat -safe 0 -i ${K}_caps.txt -i hook_${K}_${V}.png -i label_${K}.png \
     -filter_complex "[1:v]fps=30,format=rgba[c];[0:v][c]overlay=0:934:eof_action=pass[a];[a][2:v]overlay=0:0:enable='between(t,0,3.0)'[b];[b][3:v]overlay=0:0[v]" \
-    -map "[v]" -map 0:a -af "loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 -t $DUR \
+    -map "[v]" -map 0:a -af "afade=t=in:d=0.03,afade=t=out:st=$FO:d=0.06,loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 -t $DUR \
     -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -movflags +faststart ${K}_${V}.mp4
   LUFS=$(ffmpeg -hide_banner -nostats -i ${K}_${V}.mp4 -vn -af ebur128 -f null - 2>&1 | awk '/Integrated loudness/{f=1} f&&$1=="I:"{print $2; exit}')
   echo "${K}_${V} $(stat -c %s ${K}_${V}.mp4) bytes, $(ffprobe -v error -show_entries format=duration -of csv=p=0 ${K}_${V}.mp4) s, $LUFS LUFS"
