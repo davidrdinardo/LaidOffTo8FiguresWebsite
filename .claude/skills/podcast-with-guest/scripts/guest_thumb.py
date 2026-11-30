@@ -160,8 +160,7 @@ def build(kind, guest, david, lines, red, out):
     canvas = Image.new('RGB', L['size'], BG); mask = Image.new('L', L['size'], 0)
     for (rgba, face), spot, fh in ((guest, L['guest'], L['face_h'][0]), (david, L['david'], L['face_h'][1])):
         s = place(canvas, mask, rgba, face, spot, fh)
-        soft = 2.6 * L['size'][1] / 1080 * (0.555 / fh) ** -1   # the same source sharpness the wide layout tolerates
-        print(f'{kind}: face scaled x{s:.2f}' + ('  (large enlargement: it will look soft, use a closer frame)' if s > soft else ''))
+        print(f'{kind}: face scaled x{s:.2f}' + ('  (the face is under 230 px tall in the frame: it will look soft, use a closer frame)' if face[3] < 230 else ''))
     px, left, right = headline(canvas, mask, lines, red, L)
     badge(canvas, L)
     for q in (92, 88, 84, 80, 75, 70):
