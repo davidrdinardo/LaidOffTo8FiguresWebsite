@@ -15,6 +15,7 @@ options:
   --square <file.jpg>   also write the 3000x3000 cover (headline on top, both heads below, badge bottom-centre)
   --flip-guest / --flip-david   mirror a frame when that person is looking away from the middle of the picture
   --model <name>        rembg model for the cut-out (default u2net_human_seg; try isnet-general-use if hair is ragged)
+  --hair <factor>       widen the oval kept around the GUEST's head (default 1.0; 1.3 for big hair or a hat)
 
 Needs: rembg (pip install --target /home/user/pylib rembg, then PYTHONPATH=/home/user/pylib), opencv with the YuNet model
 at /home/user/models/yunet.onnx (bootstrap.sh fetches it), and Montserrat ExtraBold (preinstalled in the Higgsfield sandbox).
@@ -65,7 +66,7 @@ def find_face(rgb):
     return f[0], f[1], f[2], f[3], (f[5] + f[7]) / 2, f[0] + f[2] / 2
 
 
-def cut_out(path, flip, session):
+def cut_out(path, flip, session, hair=1.0):
     from rembg import remove
     im = Image.open(path).convert('RGB')
     if flip:
@@ -74,9 +75,11 @@ def cut_out(path, flip, session):
     face = find_face(np.asarray(im))
     a = np.asarray(rgba.getchannel('A')).copy()
     # Keep only the person. The matting model also keeps things that touch the head (a plant on the shelf behind the guest
-    # came through on the first test), so: drop everything well above the hair, break thin bridges, keep the blob with the face.
+    # came through on the first test), so: keep only an oval around the head above the eyes (--hair widens it), break thin bridges, keep the blob with the face.
     x, y, w, h = [int(v) for v in face[:4]]
-    a[:max(0, y - int(0.62 * h))] = 0
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    head = ((xx - (x + w / 2)) / (0.80 * w * hair)) ** 2 + ((yy - (y + 0.45 * h)) / (0.67 * h * hair)) ** 2 <= 1
+    a[(yy < y + 0.2 * h) & ~head] = 0          # above the eyes, nothing outside an oval around the head survives
     solid = cv2.morphologyEx((a > 100).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(9, w // 6),) * 2))
     n, lab = cv2.connectedComponents(solid)
     keep = lab[min(a.shape[0] - 1, y + h // 2), min(a.shape[1] - 1, x + w // 2)]
@@ -157,7 +160,8 @@ def build(kind, guest, david, lines, red, out):
     canvas = Image.new('RGB', L['size'], BG); mask = Image.new('L', L['size'], 0)
     for (rgba, face), spot, fh in ((guest, L['guest'], L['face_h'][0]), (david, L['david'], L['face_h'][1])):
         s = place(canvas, mask, rgba, face, spot, fh)
-        print(f'{kind}: face scaled x{s:.2f}' + ('  (over 2.6x: it will look soft, use a closer frame)' if s > 2.6 else ''))
+        soft = 2.6 * L['size'][1] / 1080 * (0.555 / fh) ** -1   # the same source sharpness the wide layout tolerates
+        print(f'{kind}: face scaled x{s:.2f}' + ('  (large enlargement: it will look soft, use a closer frame)' if s > soft else ''))
     px, left, right = headline(canvas, mask, lines, red, L)
     badge(canvas, L)
     for q in (92, 88, 84, 80, 75, 70):
@@ -174,6 +178,7 @@ if __name__ == '__main__':
     ap.add_argument('guest'); ap.add_argument('david'); ap.add_argument('lines'); ap.add_argument('red', type=int); ap.add_argument('out')
     ap.add_argument('--square'); ap.add_argument('--flip-guest', action='store_true'); ap.add_argument('--flip-david', action='store_true')
     ap.add_argument('--model', default='u2net_human_seg')
+    ap.add_argument('--hair', type=float, default=1.0, help='widen the head oval for big hair or a hat, e.g. 1.3')
     a = ap.parse_args()
     lines = [t.strip() for t in a.lines.split('|') if t.strip()]
     if not 2 <= len(lines) <= 3 or not 1 <= a.red <= len(lines):
@@ -183,7 +188,7 @@ if __name__ == '__main__':
     except ImportError:
         raise SystemExit('rembg is missing: pip install --target /home/user/pylib rembg, then run with PYTHONPATH=/home/user/pylib')
     session = new_session(a.model)
-    guest = cut_out(a.guest, a.flip_guest, session); david = cut_out(a.david, a.flip_david, session)
+    guest = cut_out(a.guest, a.flip_guest, session, a.hair); david = cut_out(a.david, a.flip_david, session)
     build('wide', guest, david, lines, a.red, a.out)
     if a.square:
         build('square', guest, david, lines, a.red, a.square)
