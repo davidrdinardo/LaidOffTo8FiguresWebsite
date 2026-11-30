@@ -1,0 +1,230 @@
+# Examples, briefs and request bodies
+
+## Contents
+- A real guest package (episode 63)
+- Clip copy that was posted
+- Trailer briefs for Underlord
+- Approval message
+- Metricool request bodies
+- Website transcript from a cloud session
+
+## A real guest package (episode 63, Craig Gauthier, as delivered Oct 28 2026)
+
+Word for word, as David received it. It shows the shape of every piece: the recommended title with alternates, the two
+hook paragraphs, hook-style chapters, the Connect block (the links were filled in once he confirmed them), the Tags line
+and the Spotify version. With it went three questions: the guest's name and spelling ("the transcript only ever says
+'Craig'"), his LinkedIn and Instagram handles, and the episode number. The chapter times were from the raw recording, with
+the note "If you trim the opening before you upload, tell me how much and I shift them."
+
+**YouTube**
+
+Title (recommended):
+```
+Craig Gauthier: Every Rule You Follow Is Optional
+```
+Alternates: "Craig Gauthier: Plumbers Will Out-Earn Lawyers" / "Craig Gauthier: The Only Three Things That Matter"
+
+Description:
+```
+Craig Gauthier nearly died at seven. A real Christmas tree put him in an oxygen tent, and he came out of it with the idea that has run his life since: life is fragile, so why would you follow rules nobody can explain? He has worked in 33 countries, taught at Carleton and Algonquin, advised banks and founders on strategy, and just wrote Rules Optional, a framework for the people who checked every box and are now asking "now what?"
+
+This conversation covers the only three buckets that matter (health, wealth, relationships, scored out of 11), why trust and attention are the two scarcest resources left, which rules are actually unbreakable (gravity, death, a few biological needs) and why everything else can be rewritten, the R.U.L.E.S. and CODE frameworks from the book, why plumbers are about to out-earn lawyers, and the Spotify model of what AI does to the economy. I share the subscription move that doubled my accounting firm's value, why a $150K salary nets less than a $150K business in Canada, and how I replaced my editor with Claude Code last week.
+
+⏱ Chapters
+00:00 Freedom Is Agency: Choose, or Be Chosen For
+00:44 The Christmas Tree That Nearly Killed Him
+04:19 "This Is the Way We've Always Done It"
+04:59 Fired From the Hospital: "Thank You for Letting Me Go"
+09:25 Why a $150K Job Nets Less Than a $150K Business
+13:20 The Only Three Buckets: Health, Wealth, Relationships
+15:43 Score Your Life Out of 11
+19:13 The Two Scarcest Resources: Trust and Attention
+27:39 "I'm an Introvert": Where Energy Really Comes From
+35:13 Which Rules Can't Be Broken?
+39:51 Fleas in a Jar: Why Is 9 to 5 a Rule?
+41:46 From a $20M Firm to a Billion-Dollar Platform
+44:27 The Subscription Move That Doubled the Firm's Value
+52:39 Don't Let the Robots Talk to the People
+56:24 Innovators, Imitators, Idiots
+58:19 Plumbers Will Out-Earn Lawyers
+59:52 AI Widens the Gap: The Real World Gets Expensive
+1:03:10 How I Replaced My Editor With Claude Code
+1:07:32 Profit First: "Don't Tell Me About Revenue"
+1:12:38 Break, Build, Become
+1:17:05 R.U.L.E.S.: Rewrite, Unlock, Learn, Evaluate, Share
+1:22:48 Why 12-Hour Days Made Me Happier
+1:28:34 CODE: Clueless, Overwhelmed, Deliberate, Effortless
+1:31:22 Go to the Gym, Then Get the Energy
+1:31:48 "I Checked All the Boxes. Now What?"
+1:40:09 What Taxifi Becomes Next: A Scorecard for Your Business
+1:44:33 The Sticky Note: Be Relentless
+1:50:21 "Don't Let Anyone Say You Got Lucky"
+
+🤝 Connect with Craig
+LinkedIn: [Craig's LinkedIn]
+Website: [Craig's website]
+Book: Rules Optional, on Amazon, Audible and Apple Books
+
+📬 Get in Touch with David
+Instagram: 📸 https://www.instagram.com/davidrdinardo
+LinkedIn: 💼 https://www.linkedin.com/in/davidrdinardo
+Website: https://laidoffto8figures.com
+Email: me@daviddinardo.com
+
+🚀 Powered by
+Taxifi —
+AI-powered bookkeeping, tax & payroll for incorporated Canadian businesses. Visit https://taxifi.ai and use code LAIDOFFTO8FIGURES for 1 month FREE.
+
+This content is for general information only and is not financial, tax or legal advice.
+
+#LaidOffTo8Figures #OttawaBusiness #RulesOptional #Entrepreneur #FutureOfWork
+```
+
+Tags:
+```
+Craig Gauthier, Rules Optional, agency, freedom, reinvention, AI and jobs, knowledge workers, future of work, entrepreneurship, Ottawa entrepreneur, business strategy, personal development, health wealth relationships, subscription pricing, MRR, small business Canada, corporate tax Canada, David DiNardo, Laid Off to 8 Figures, podcast
+```
+
+The chapter times are from the raw recording. If you trim the opening before you upload, tell me how much and I shift them.
+
+**Spotify**
+
+Same title. Description:
+```
+Craig Gauthier nearly died at seven, and came out of the oxygen tent asking the question that has run his life since: why follow rules nobody can explain? He has worked in 33 countries, taught at Carleton and Algonquin, advises banks and founders on strategy, and just wrote Rules Optional.
+
+In this episode:
+→ The only three buckets that matter: health, wealth, relationships, scored out of 11
+→ Trust and attention: the two scarcest resources left
+→ Which rules are actually unbreakable, and why everything else can be rewritten
+→ Fleas in a jar: why 9 to 5 is a rule nobody chose
+→ R.U.L.E.S. and CODE: the frameworks from the book, tested on my own story
+→ Plumbers will out-earn lawyers: where AI takes the economy
+→ The subscription move that doubled my accounting firm's value
+→ Why a $150K salary nets less than a $150K business in Canada
+→ The sticky note: be relentless
+
+Search Craig Gauthier on Laid Off to 8 Figures for the full conversation, and find Rules Optional wherever books are sold.
+
+🚀 Powered by
+Taxifi —
+AI-powered bookkeeping, tax & payroll for incorporated Canadian businesses. Visit taxifi.ai and use code LAIDOFFTO8FIGURES for 1 month FREE.
+
+This content is for general information only and is not financial, tax or legal advice.
+```
+
+The published description is on the episode's YouTube page and in `episodes.json`; episode 61's ("James Nguyen: How I
+Raised $25M With Zero VCs") is the other one to read. Its second paragraph is the personal one: "That hit home. I got laid
+off in 2014. I built two seven-figure accounting firms the slow way, sold them both, and now I'm building Taxifi."
+
+## Clip copy that was posted
+
+YouTube Short (episode 61). Title: "$25 Million Raised. Zero VCs." Text: "James Nguyen raised $25M+ US for Quantropi,
+about $5M in non-dilutive grants and $20M+ from angels. Not one institutional VC. His take: you don't tell God how to blow
+the wind, you adjust your sails, and you hire people a lot smarter than you." + blank line + "Full episode:
+https://youtu.be/l8FN8Tf3tyo" + blank line + "#LaidOffTo8Figures #OttawaBusiness #Fundraising #AngelInvestors #Entrepreneur".
+
+TikTok (same clip). Title: "$25 million raised. Zero VCs." Text: "$25 million raised. Zero VCs. / James Nguyen raised
+~$5M in grants and $20M+ from angels for Quantropi. All from his network. His rule: adjust your sails, and hire people
+smarter than you. / Full episode link in bio. / #LaidOffTo8Figures #OttawaBusiness #Fundraising #AngelInvestors #Entrepreneur".
+
+More hooks and captions, with the two burned-in title looks, are in `lo8f-tiktok-clips/references/examples.md`.
+
+## Trailer briefs for Underlord
+
+Written Nov 30 2026; not yet run. Keep the structure that works for clips: one job at a time, target by id, exact words,
+demand a report, forbid publishing. Pass `client_model`.
+
+**Vertical trailer** (then finish it with `finish.sh` from the clips skill, like any clip)
+```
+Build one new vertical video in this project. Work ONLY inside a NEW composition that you create; never edit the original composition (<id>) or any existing composition. Every edit call must target the new composition's id.
+New composition name: "Trailer – Vertical". Canvas 1080x1920 (9:16), 30 fps.
+Content: copy these pieces of the original recording into the new composition, in this order, joined with hard cuts. Each piece is ONE sentence; start exactly on its first word and end on its last word, never mid-word:
+Piece 1 (<speaker>) — "<first words> ... <last words>"
+Piece 2 (<speaker>) — "<...>"
+...
+Cleanup inside the pieces only: remove filler words and false starts; mute the other person's short interjections ("Yeah", "Right", "Mm"); shorten any pause of 0.6 s or longer to about 0.3 s. Do not cut any real words. Target length 30–45 s; tell me the duration, and if it is over 45 s tell me which piece could be dropped. Do not trim it yourself.
+Framing: the camera video must FILL the whole canvas, no black bars. On every piece the frame is a static crop on the person who is speaking, centred and tight (hair top about 8–10 % from the top, chin about 42 %); the other person must not be in the frame. If the picture changes camera angle inside a piece, split there and set the crop for that part so the speaker stays the same size and centred. Read the crop values back per piece.
+Audio: Studio Sound on at 70 %.
+Do NOT add captions, titles, text layers, music, b-roll or transitions. Do not publish.
+Report: the new composition id, final duration, the first and last words of each piece as they now read, the crop values per piece, and confirmation from a rendered frame of every piece that it fills the canvas.
+```
+
+**16:9 trailer**: the same brief with composition name "Trailer – <Guest>", canvas 1920x1080, and the framing paragraph
+replaced by "Keep the camera picture exactly as it is in the original: full frame, no crop, no zoom."
+
+**Cold open on the full episode**
+```
+Create a NEW composition named "YouTube – Full Episode" (1920x1080). Never edit the original composition (<original id>) or any other existing composition; every edit call must target the new composition's id. Tell me the new id first.
+In the new composition: first the whole of composition "Trailer – <Guest>" (<trailer id>), exactly as it is; then a hard cut; then the ENTIRE original recording from its first word to its last, untouched: no cleanup, no cuts, no captions, no music, no titles, no transitions.
+Do not publish.
+Report: the new composition id, its total duration, the time at which the original recording starts, and confirmation that the original composition is unchanged.
+```
+Its total length must equal the trailer plus the original; every chapter time moves later by the trailer's length, and the
+first chapter becomes "00:00 Cold open". David publishes this composition himself.
+
+## Approval message
+
+One message. Links go on lines of their own so none can be missed.
+
+```
+Episode <NN> with <Guest> is ready and sitting in Metricool as drafts. Nothing is live.
+
+Thumbnail ("<Line 1>" / "<Line 2>" / "<Line 3>"): attached, and <CloudFront link>
+Square cover for Spotify: attached, and <CloudFront link>
+Trailer (<seconds> s): TikTok <link> · YouTube <link>
+Clip 1, <hook> (<seconds> s, <speaker>): TikTok <link> · YouTube <link>
+Clip 2, ...
+Clip 3, ...
+Copy file: attached (YouTube, Spotify, clips, Reel, LinkedIn).
+
+Proposed times (Toronto)
+<table: post, day and time>
+
+What changed from the plan
+<only real changes>
+
+Yours to do: upload the full episode from Descript with the title, description and thumbnail above, then send me the link.
+Say yes, or give changes. On your yes I release the clips at those times, add the episode link to the Shorts once it is live, and push the transcript to the website.
+```
+
+## Metricool request bodies
+
+`createScheduledPost` with `blogId "7590780"`, `date "<YYYY-MM-DDTHH:MM:SS±HH:MM>"` and `info` as a JSON string. Every body
+carries `autoPublish true, descendants [], draft true, firstCommentText "", hasNotReadNotes false, mediaAltText [],
+shortener false, smartLinkData {"ids": []}, publicationDate {"dateTime": "<YYYY-MM-DDTHH:MM:SS>", "timezone":
+"America/Toronto"}` and one `media` link (the CloudFront link `put.sh` printed). These are the shapes in use since
+episode 64; the guest clips of episodes 61 and 63 went out with the same fields.
+
+- YouTube Short: `providers [{"network": "youtube"}]`, `text` = the description, `youtubeData {"title": "<Hook In Title Case>", "type": "short", "privacy": "public", "tags": [...], "category": "EDUCATION", "madeForKids": false}`, `videoCoverMilliseconds 1000` (or a later clean frame).
+- TikTok: `providers [{"network": "tiktok"}]`, the TikTok render, `tiktokData {"disableComment": false, "disableDuet": false, "disableStitch": false, "privacyOption": "PUBLIC_TO_EVERYONE", "commercialContentThirdParty": false, "commercialContentOwnBrand": false, "title": "<hook as a sentence>", "autoAddMusic": false, "photoCoverIndex": 0}`.
+- Reel: `providers [{"network": "instagram"}]`, the clip's YouTube render, `instagramData {"type": "REEL", "collaborators": [{"username": "laidoffto8figures"}, {"username": "<guest handle>"}], "showReelOnFeed": true}`. The collaborators form is from the first skill and has not been tried since the Instagram account was switched; if Metricool refuses it, send `"collaborators": []` and tell David to add them by hand.
+
+The reply gives each post an `id` and a `uuid` and replaces `media` with a `static.metricool.com` copy. To release or change
+a post, call `updateScheduledPost` with that `id` and `uuid` and the whole body again (`draft false` to release). Every
+update gives the post a new `id`; the `uuid` stays.
+
+## Website transcript from a cloud session
+
+The account-level `lo8f-website-transcript` skill describes the route through David's Mac. From a cloud session with this
+repo attached, pushing works (episodes 60, 61, 63, 65 and 67 went up that way). The session's own branch is not the default
+branch, so the commit is made in a separate worktree:
+
+1. `export_transcript` of the composition that was published: `format txt`, `include_speaker_labels changes`, `timecodes {on_paragraphs: true, on_speakers: true}`. Save the text exactly as returned, outside the repo, and fix the captioner's spellings with `sed -i` ("Taxify" → "Taxifi", the guest's name and company).
+2. Write `meta.json`: `{"num": <NN>, "guest": "<First Last>", "speakersVerified": false, "summary": "<2–3 sentences, third person, present tense, naming the guest>", "takeaways": ["<4–7 one-sentence items, attributed where contested>"]}`. The guest's spelling comes from the YouTube title.
+3. Build, in a worktree at the head of the default branch:
+   ```
+   git fetch origin claude/laidoffto8figures-website-u7z4sl
+   git worktree add --detach <scratchpad>/site FETCH_HEAD && cd <scratchpad>/site
+   node scripts/transcript-from-descript.mjs --video-id <id> --in <export.txt> --meta <meta.json> --project-id <project uuid> --composition-id <composition uuid>
+   ```
+   It prints the segment count, the word count and the last timestamp, which should be within a minute of the episode's length (episode 63: 20,702 words).
+4. Replace anything read out on air that should not be on a web page (phone numbers, personal emails, street addresses, a name David asked to keep out) with `sed -i` on `transcripts/<id>.json` before anything is committed: the repo is public and its history keeps every version.
+5. `node scripts/sync-youtube.mjs --offline`, then
+   ```
+   git add transcripts/<id>.json episodes/ index.html sitemap.xml
+   git commit -m "Transcript + summary for EP <NN>: <title>"
+   git push origin HEAD:claude/laidoffto8figures-website-u7z4sl
+   cd <repo> && git worktree remove --force <scratchpad>/site
+   ```
+6. Start the "Sync YouTube episodes" workflow (`sync-youtube.yml`, on the default branch) so the page exists now instead of at the next hourly run, then confirm the live page from the sandbox: `curl -s "https://laidoffto8figures.com/episodes/<slug>/?v=$(date +%s)" | grep -c "IN THIS EPISODE"` prints 1.
