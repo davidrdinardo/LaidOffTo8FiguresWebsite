@@ -90,6 +90,9 @@ bg = Image.open('bg.png').convert('RGBA'); text = Image.open('text.png').convert
 canvas = bg.copy(); masks = {}
 # added Nov 30 2026: THUMB_DEGREEN_GUEST=1 runs the plant/hairline cleanup on the guest too (on episode 63 the plant sat behind the guest)
 GUEST_DEGREEN = os.environ.get('THUMB_DEGREEN_GUEST') == '1'
+# added Nov 30 2026: THUMB_DEGREEN_DAVID=0 skips the cleanup on David when his cut-out came back clean; run on a clean
+# cut-out it nibbles the dark hair at the edge and leaves it ragged (seen on the episode 68 build).
+DAVID_DEGREEN = os.environ.get('THUMB_DEGREEN_DAVID', '1') == '1'
 # added Nov 30 2026: THUMB_MATCH_EP63=1 places each face by the face itself instead of by the head silhouette, onto the boxes
 # measured (YuNet) on the published episode 63 thumbnail, the layout David pointed to as the one he likes. Use it whenever the
 # two source photos are not the usual studio close-ups (a selfie, a tilted head, big hair): the silhouette rule then drifts.
@@ -103,7 +106,7 @@ def face_box(im):
     _, f = det.detect(cv2.cvtColor(small, cv2.COLOR_RGB2BGR))
     f = max(f, key=lambda r: r[2] * r[3]) / k
     return f[3], f[0] + f[2] / 2, (f[5] + f[7]) / 2   # face height, face centre x, eye line y, in cut-out pixels
-for path, flip, degreen, cx, toph, tag in [(jpath, jflip, GUEST_DEGREEN, GCX, 0.03, 'guest'), (dpath, dflip, True, DCX, 0.10, 'david')]:
+for path, flip, degreen, cx, toph, tag in [(jpath, jflip, GUEST_DEGREEN, GCX, 0.03, 'guest'), (dpath, dflip, DAVID_DEGREEN, DCX, 0.10, 'david')]:
     im = prep(path, flip, degreen, tag)
     im.save(f'{tag}_prep.png')   # added Nov 30 2026: thumb_square.py builds the square cover from these
     top, hw = head_metrics(im)
