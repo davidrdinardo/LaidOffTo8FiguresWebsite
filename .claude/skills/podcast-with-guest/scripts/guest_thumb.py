@@ -32,11 +32,11 @@ FONTS = ['/usr/share/fonts/truetype/higgsfield/Montserrat-ExtraBold.ttf', '/home
 
 # Where things sit, as fractions of the canvas. Measured on the published episode 63 thumbnail (wide) and its square cover.
 LAYOUTS = {
-    # face_h is the height of the face-detector box (hairline to chin, a little generous); guest/david are (face centre x, eye line y)
-    'wide':   dict(size=(1920, 1080), face_h=0.555, guest=(0.092, 0.46), david=(0.916, 0.395), text_cy=0.505, font=0.109,
-                   band=(0.28, 0.72), badge=(0.025, 0.039, 0.134, 0.122), min_font=0.078),
-    'square': dict(size=(3000, 3000), face_h=0.43, guest=(0.20, 0.675), david=(0.88, 0.645), text_cy=0.24, font=0.102,
-                   band=None, badge=(0.415, 0.908, 0.585, 0.978), min_font=0.070),
+    # face_h is the height of the face-detector box for (guest, David); guest/david are (face centre x, eye line y)
+    'wide':   dict(size=(1920, 1080), face_h=(0.578, 0.534), guest=(0.092, 0.467), david=(0.916, 0.388), text_cy=0.505, font=0.109,
+                   fit_gap=True, badge=(0.025, 0.039, 0.134, 0.122), min_font=0.078),
+    'square': dict(size=(3000, 3000), face_h=(0.43, 0.43), guest=(0.20, 0.675), david=(0.88, 0.645), text_cy=0.24, font=0.102,
+                   fit_gap=False, badge=(0.415, 0.908, 0.585, 0.978), min_font=0.070),
 }
 
 
@@ -71,9 +71,21 @@ def cut_out(path, flip, session):
     if flip:
         im = im.transpose(Image.FLIP_LEFT_RIGHT)
     rgba = remove(im, session=session, post_process_mask=True)
-    a = rgba.getchannel('A').filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))   # no light halo
-    rgba.putalpha(a)
-    return rgba, find_face(np.asarray(im))
+    face = find_face(np.asarray(im))
+    a = np.asarray(rgba.getchannel('A')).copy()
+    # Keep only the person. The matting model also keeps things that touch the head (a plant on the shelf behind the guest
+    # came through on the first test), so: drop everything well above the hair, break thin bridges, keep the blob with the face.
+    x, y, w, h = [int(v) for v in face[:4]]
+    a[:max(0, y - int(0.62 * h))] = 0
+    solid = cv2.morphologyEx((a > 100).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(9, w // 6),) * 2))
+    n, lab = cv2.connectedComponents(solid)
+    keep = lab[min(a.shape[0] - 1, y + h // 2), min(a.shape[1] - 1, x + w // 2)]
+    if keep:
+        person = cv2.dilate((lab == keep).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(9, w // 6) + 6,) * 2))
+        a[person == 0] = 0
+    alpha = Image.fromarray(a).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))   # no light halo
+    rgba.putalpha(alpha)
+    return rgba, face
 
 
 def place(canvas, mask, rgba, face, spot, face_h):
@@ -95,17 +107,26 @@ def place(canvas, mask, rgba, face, spot, face_h):
 def headline(canvas, mask, lines, red, L):
     W, H = canvas.size
     d = ImageDraw.Draw(canvas)
-    if L['band']:   # wide: centre the text in the clear gap between the two people
-        m = np.asarray(mask)[int(L['band'][0] * H):int(L['band'][1] * H)] > 40
-        cols = m.any(axis=0)
-        left = int(np.max(np.where(cols[:W // 2])[0])) if cols[:W // 2].any() else 0
-        right = int(W // 2 + np.min(np.where(cols[W // 2:])[0])) if cols[W // 2:].any() else W
-    else:
-        left, right = int(0.06 * W), int(0.94 * W)
-    room = right - left - int(0.03 * W)
+    m = np.asarray(mask) > 40
+
+    def rows(px):   # y of each line's centre, with a little extra air around the red box
+        gaps = [1.085 * px + (0.11 * px if (i + 1 == red or i + 2 == red) else 0) for i in range(len(lines) - 1)]
+        ys = [0.0]
+        for g in gaps:
+            ys.append(ys[-1] + g)
+        top = L['text_cy'] * H - ys[-1] / 2
+        return [top + v for v in ys]
+
     px = L['font'] * H
     while True:
-        f = font(px); pad = 0.19 * px
+        f = font(px); pad = 0.19 * px; ys = rows(px)
+        if L['fit_gap']:   # wide: the clear space between the two people on the rows the text uses
+            cols = m[max(0, int(ys[0] - 0.7 * px)):int(ys[-1] + 0.7 * px)].any(axis=0)
+            left = int(np.max(np.where(cols[:W // 2])[0])) if cols[:W // 2].any() else 0
+            right = int(W // 2 + np.min(np.where(cols[W // 2:])[0])) if cols[W // 2:].any() else W
+        else:
+            left, right = int(0.06 * W), int(0.94 * W)
+        room = right - left - int(0.02 * W)
         widest = max(d.textlength(t, font=f) for t in lines) + 2 * pad
         if widest <= room or px <= L['min_font'] * H:
             break
@@ -113,18 +134,12 @@ def headline(canvas, mask, lines, red, L):
     if widest > room:
         print(f'WARNING: the headline is {widest:.0f}px wide and the gap is {room}px: shorten a line or pick tighter frames')
     cx = (left + right) / 2
-    gaps = [1.085 * px + (0.11 * px if (i + 1 == red or i + 2 == red) else 0) for i in range(len(lines) - 1)]
-    ys = [0.0]
-    for g in gaps:
-        ys.append(ys[-1] + g)
-    top = L['text_cy'] * H - ys[-1] / 2
     cap = 0.70 * px
     for i, t in enumerate(lines):
-        yc = top + ys[i]
         tw = d.textlength(t, font=f)
         if i + 1 == red:
-            d.rectangle([cx - tw / 2 - pad, yc - 0.615 * px, cx + tw / 2 + pad, yc + 0.615 * px], fill=RED)
-        d.text((cx, yc + cap / 2), t, font=f, fill=(255, 255, 255), anchor='ms')
+            d.rectangle([cx - tw / 2 - pad, ys[i] - 0.615 * px, cx + tw / 2 + pad, ys[i] + 0.615 * px], fill=RED)
+        d.text((cx, ys[i] + cap / 2), t, font=f, fill=(255, 255, 255), anchor='ms')
     return int(px), left, right
 
 
@@ -140,8 +155,8 @@ def badge(canvas, L):
 def build(kind, guest, david, lines, red, out):
     L = LAYOUTS[kind]
     canvas = Image.new('RGB', L['size'], BG); mask = Image.new('L', L['size'], 0)
-    for (rgba, face), spot in ((guest, L['guest']), (david, L['david'])):
-        s = place(canvas, mask, rgba, face, spot, L['face_h'])
+    for (rgba, face), spot, fh in ((guest, L['guest'], L['face_h'][0]), (david, L['david'], L['face_h'][1])):
+        s = place(canvas, mask, rgba, face, spot, fh)
         print(f'{kind}: face scaled x{s:.2f}' + ('  (over 2.6x: it will look soft, use a closer frame)' if s > 2.6 else ''))
     px, left, right = headline(canvas, mask, lines, red, L)
     badge(canvas, L)
