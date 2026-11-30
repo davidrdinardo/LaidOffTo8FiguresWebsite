@@ -19,6 +19,7 @@ FONT = '/usr/share/fonts/truetype/higgsfield/Montserrat-ExtraBold.ttf'
 # episode 63. The sandbox ships only ExtraBold, so any other weight comes from the variable font, fetched once.
 import os, subprocess
 WEIGHT = int(os.environ.get('THUMB_WEIGHT', '800'))
+DX = int(os.environ.get('THUMB_TEXT_DX', '0'))   # added Nov 30 2026: shift the headline sideways, in px (episode 63 sat about 100 px right of centre)
 VAR = '/home/user/fonts/montserrat/Montserrat-Var.ttf'
 def load(sz):
     if WEIGHT == 800 and os.path.exists(FONT): return ImageFont.truetype(FONT, sz)
@@ -51,7 +52,7 @@ top = int(H * 0.5 - total / 2) + int(size * 0.05)
 boxes = []
 for i, t in enumerate(lines):
     bb = d.textbbox((0, 0), t, font=f); tw = bb[2] - bb[0]
-    x = W // 2 - tw // 2 - bb[0]; y = top + i * lh - bb[1]
+    x = W // 2 + DX - tw // 2 - bb[0]; y = top + i * lh - bb[1]
     box = [x + bb[0], y + bb[1], x + bb[2], y + bb[3]]
     if i == boxed:
         pad_x, pad_y = int(size * 0.14), int(size * 0.08)
