@@ -35,7 +35,7 @@ The episode is not done until every item exists, whatever he asked for first. He
 
 - **Packaging is a read job; deliver it straight away.** A title, a description, a caption: he "expects the package immediately, formatted for copy-paste". No plan, no preamble.
 - **Anything that edits in Descript, spends credits or posts gets his yes first.** His words: "tell me what you are going to do before you start creating so I can approve it" (episode 64) and "I want to approve them before they go out" (Nov 16 2026). He has also said "I don't want to have to approve each time". (Claude's reading: one plan before building, one approval before posting, and no more questions in between; make the call and say what was decided.) The plan is one message: the recording and its length, the episode number, the guest and the spelling to confirm, the title and thumbnail headlines, each clip (hook, source, speaker), the trailer lines if there is one, the expected Descript credits (about 20 a clip) and the questions only he can answer.
-- **Treat his Descript drive as read-only unless he asked for an edit**, and never edit the original composition: every Underlord call targets a NEW composition's id. Underlord edits the original by default and has done so by accident.
+- **Treat his Descript drive as read-only unless he asked for an edit**, and never edit the original composition: every Underlord call targets a NEW composition's id. Underlord edits the original by default and has done so by accident. After every Underlord job, `get_project` and compare the original composition's length with what it was: on episode 68 a job that was told to copy from the original also took 1.1 seconds out of it, and a second job had to put it back.
 - **Look for what should not go out.** Other companies, named people, deals in progress, money figures, politics, swearing. Raise each with a recommendation. A guest's story about a third party is the guest's to tell; a clip or thumbnail that headlines it is David's choice and worth a check with the guest.
 - **Working renders are private**: `access_level: "private"` on every `publish_project` call.
 - **Nothing on a recurring schedule.** One-off scheduled posts and one-off check-ins only.
@@ -130,6 +130,13 @@ The newest approved one is episode 63, where he asked for the title "bigger a bo
 
 The three lines are the episode's claim, 2–3 words each, number-led when there is a number ("$25 Million / Raised With / No VCs"), pulled from the recommended title so thumbnail and title make the same promise. He changes his mind on headlines, so show two or three before polishing one. Pairing to look for in the frames: **guest mid-sentence with energy, David listening with a finger at his temple** (his pick); the alternate is guest laughing and David looking straight at camera.
 
+**What episode 68 settled (Nov 30 2026).** Three rounds of feedback, in his words: "looks very AI generated clean it up", then, pointing at the episode 63 thumbnail, "I like how that one is laid out for the podcast guest", then of a posed portrait against studio frames, "I like the 2nd or third one as its more real life". What follows from that:
+- **David's side is a candid studio frame of him**, mid-conversation: listening with a hand at his temple, or looking toward the guest. Not his half of a selfie (he holds the phone, so his face is closest to the lens and distorts: "[the guest] looks great mine does not"), and not a posed smiling portrait. First choice is a frame from the episode itself; when the recording cannot be reached, the approved studio frames of him in his Higgsfield library are listed in `references/thumbnail.md`. Tell him which recording the frame is from.
+- **The guest may come from a selfie or a photo David sends** when there are no frames; that half was approved straight away.
+- **Do not run the AI upscaler on a face that is already big enough.** A phone photo has the face at 400 px or more; upscaling it made the skin waxy and over-saturated, which is what read as AI. Use the photo's own pixels and take only the cut-out's edge from the upscaled copy. Small faces from 1080p video frames still need the upscaler, as on episodes 61 and 63.
+- **Match the layout to episode 63 by measurement, not by eye.** `THUMB_MATCH_EP63=1` in front of `thumb_compose.py` places each face on the face boxes measured on that thumbnail, and `thumb_measure.py` prints how close a finished thumbnail is. The older head-silhouette rule drifts on anything that is not a studio close-up.
+- **When he does not like his side, show him two or three different frames of himself at once** instead of one new guess at a time.
+
 The build (frames → crop → `upscale_image` → `remove_background` → `thumb_layers.py` → `thumb_compose.py` → `thumb_square.py` → look → upload → file card) is in `references/thumbnail.md`, with the full spec table and every failure that was caught. Read it before building. **Deliver the files, not only links** ("let me be able to download the thumbnail"): anything under 512 KiB returned through `image_paths` lands on the session's disk and can be sent with `SendUserFile`.
 
 ## Trailer
@@ -147,6 +154,7 @@ Briefs are in `references/examples.md`. This section is **not yet proven**: writ
 
 Hand over to `lo8f-tiktok-clips` (format approved Nov 1 2026: "the TikToks are perfect"). For a guest episode:
 
+- **Check that Descript can render before promising anything.** `publish_project` fails with "One or more media files in this project have not finished uploading" until the recording's video is fully on Descript's servers, even though the transcript is readable and Underlord will cut from it (its previews come back black). On episode 68 that lasted for hours while the app looked finished on David's side. Try one private render of the original before the plan goes out; if it is refused, say so in the plan, and ask him to leave Descript open, re-import the file, or send a link Descript can import from.
 - **Bring the recording into the sandbox first** (`publish_project` the original at 1080p, private; `curl -sL` the `download_url` in the background; episode 63's file was 6835 s). The thumbnail frames come from the same file.
 - **Echo.** Episode 63 had room echo baked into the recording (180–630 s, around 1080 s, and from about 5850 s on); David heard it at once ("sounds like it echos") and two published clips had to be replaced. Check the stretch before cutting; `finish.sh` prints the echo strength of every cut.
 - **Cameras.** The recording is one file that switches between a wide two-shot and a close-up of each person. Ask Underlord first who sits where and how the angles change, then give it a crop per speaker and per angle. Mute the other person's short interjections ("Yeah", "Right"); if that leaves a phrase repeated back to back, cut the first.
@@ -199,7 +207,8 @@ Push, then in the repo run `bash .claude/skills/podcast-with-guest/scripts/sandb
 | `sandbox_sync.sh` | Prints the one command that installs and verifies every script in the sandbox. | Ran Nov 30 2026. |
 | `thumb_sharpest.py` | Picks the sharpest of several frame grabs. | Recovered, unchanged. |
 | `thumb_layers.py` | Background, the three-line headline and the badge. | Recovered; `THUMB_WEIGHT=900` added for the episode 63 title. |
-| `thumb_compose.py` | Puts the two cut-outs on it, cleans the plant and hairline, measures the gap between type and faces. | Recovered; saves the prepared cut-outs, `THUMB_DEGREEN_GUEST=1` added. |
+| `thumb_compose.py` | Puts the two cut-outs on it, cleans the plant and hairline, measures the gap between type and faces. | Recovered; saves the prepared cut-outs. Added: `THUMB_MATCH_EP63=1`, `THUMB_DEGREEN_GUEST=1`, `THUMB_DEGREEN_DAVID=0`. Ran on episode 68. |
+| `thumb_measure.py` | Prints where the two faces sit on a finished thumbnail, beside the episode 63 values. | New on Nov 30 2026; ran on episode 68. |
 | `thumb_square.py` | The 3000×3000 cover from the same cut-outs. | New on Nov 30 2026, matched to the episode 63 cover. |
 | `checksheets.sh` | Time-stamped contact sheets of a video (the whole recording, or the trailer). | This skill's own copy. |
 | `loudnorm2.py` | Two-pass loudness fix for a 16:9 render such as the trailer. | This skill's own copy. |
@@ -208,9 +217,9 @@ Push, then in the repo run `bash .claude/skills/podcast-with-guest/scripts/sandb
 
 - `carousel.py` and the episode 63 carousel build: lost. Rebuild from `references/carousel.md` when the next carousel is asked for.
 - `shorts_angle_check.py` (measured the camera-angle switches inside a Short): lost. `facecheck.py` in the clips skill covers the same check.
-- The trailer: no recipe ever existed in writing; the section above has not run.
 - Instagram collaborators through Metricool on a guest Reel: not yet tried.
-- The Higgsfield `upscale_image` and `remove_background` steps of the thumbnail were last run on episode 63.
+- A thumbnail built entirely from the episode's own frames has not been made since the rebuild: episode 68's used a selfie for the guest and a library frame for David because the recording could not be rendered.
+- The trailer on episode 68 was cut (33 seconds, six lines, about 41 Descript credits for the 16:9 cut alone) and then dropped before David saw it play; the format is still unapproved.
 
 ## Keeping this skill current
 

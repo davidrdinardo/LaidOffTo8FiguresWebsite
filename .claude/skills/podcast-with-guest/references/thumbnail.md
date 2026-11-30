@@ -32,9 +32,64 @@ first part wins.
   at each frame: mirror only the person who is looking away from the middle.
 - **Headline choices.** David changes his mind on headlines (episode 63 went from "AI Replaces / Lawyers, Not / Plumbers" to
   "Every Rule / You Follow / Is Optional"). Offer two or three headlines as A, B, C previews before polishing one.
-- **Re-run on Nov 30 2026**: `thumb_layers.py`, `thumb_compose.py` and `thumb_square.py` ran in the sandbox on the
-  episode 63 frames with stand-in cut-outs. The Higgsfield `upscale_image` and `remove_background` steps were last run on
-  episode 63 and were not repeated in the rebuild.
+- **Re-run on Nov 30 2026**: every script here, and the Higgsfield `upscale_image` and `remove_background` steps, ran on
+  episode 68 (below).
+
+## Episode 68 (Nov 30 2026): what was learned, and the build David accepted
+
+The recording could not be rendered that day, so there were no frames. David sent a phone selfie of himself and the guest.
+What happened, in order, and what it changed:
+
+- **First build, both faces from the selfie through the 4k upscaler: "looks very AI generated clean it up".** The faces were
+  already about 350 px wide in the photo, so the upscaler added nothing but a waxy, over-saturated skin. Rebuilt from the
+  photo's own pixels: resize the original crop to the cut-out's size with plain Lanczos and take only the alpha from the
+  upscaled cut-out; pull the yellow phone cast toward neutral (red x0.965, blue x1.07), saturation 0.88, brightness 0.90 to
+  0.95, and a light grain (sigma 4 to 5 at a third of the size) so it reads as footage.
+- **"I like how that one is laid out", about the episode 63 thumbnail.** Measured with the face detector, the first builds had
+  both heads too big and too high (guest eye line at 36 % of the height against 47 %; David's face centre at 86 % of the
+  width against 92 %). `THUMB_MATCH_EP63=1` now places each face by its own box: face height 57.8 % / 53.4 % of the frame,
+  face centre x 9.2 % / 91.6 %, eye line 46.7 % / 38.8 % (guest / David). `python3 thumb_measure.py <thumbnail>` prints the
+  same numbers for any finished thumbnail; within about 0.03 is a match.
+- **"[the guest] looks great mine does not".** David was holding the phone. His half of a selfie is never used again.
+- **A studio frame of David talking, then his posed smiling portrait: "try again for me I dont like it", then "I like the 2nd
+  or third one as its more real life"** when shown the portrait beside two candid studio frames. He liked both
+  studio-frame versions; the one delivered has the guest from the selfie and David from the "listening, hand at temple" frame.
+
+Approved studio frames of David in his Higgsfield library, for when the episode's own frames are out of reach (800x760 crops
+from the episode 61 recording, both at `https://d2ol7oe51mr4n9.cloudfront.net/user_3CLxZGzAqms9f8ls8nQ54aDPtnw/<id>.png`):
+`0d5e1147-9223-45a3-9da1-6d7ea5e128fe` (hand at temple, listening: his pick on episode 61 and again on 68) and
+`aa0203a9-6b64-477c-a94c-355e49c95b04` (looking up, direct). Both need the upscaler and the plant cleanup, and both are
+mirrored (`1`) to face the middle. They are already Higgsfield media, so `upscale_image` takes the id as it is. His smiling
+portrait (`5d76e730-dcd5-46fc-b024-c8171f37481c`, the episode 67 photo) is for solo thumbnails, not this one.
+
+The commands that produced the accepted thumbnail (headline of three lines, the longest 13 characters):
+```
+export THUMB_WEIGHT=900 THUMB_DEGREEN_GUEST=1 THUMB_MATCH_EP63=1 THUMB_TEXT_DX=50
+python3 /home/user/skill/guest/thumb_layers.py "<Line 1>" "<Line 2>" "<Line 3>" 2 0.47        # 122 px
+python3 /home/user/skill/guest/thumb_compose.py guest.png david.png lo8f-epNN-thumbnail.jpg 1 1 0.27 0.09 0.91   # min gap 94 px
+THUMB_TEXT_DX=0 python3 /home/user/skill/guest/thumb_square.py "<Line 1>" "<Line 2>" "<Line 3>" 2 lo8f-epNN-spotify-cover.jpg
+```
+With `THUMB_MATCH_EP63=1` the last three numbers of `thumb_compose.py` are ignored. A 13-character line lands at 110 to
+122 px; only lines of 11 characters or fewer reach episode 63's 126 px. Move the block with `THUMB_TEXT_DX` toward the side
+with more room before shrinking it.
+
+Smaller things that cost a pass each:
+- **A photo David attaches in chat cannot be uploaded to Higgsfield from the cloud session** (`upload.higgsfield.ai` is
+  refused). Route: `import_media` by direct upload into a new one-file Descript project with a composition the size of the
+  photo, `publish_project` at 4K (private), then in the sandbox `ffmpeg -ss 0.3 -i <download_url file> -frames:v 1` and
+  crop from that frame. The transfer project is David's to delete afterwards.
+- **In a two-person selfie each crop contains a piece of the other person** (a shoulder, a sleeve, hair), and it survives
+  background removal. Fade it out of the alpha by position before compositing, with a soft ramp rather than a hard line,
+  and look at the bottom corners of the result at full size.
+- **Crop more body than the 800x760 spec when the head is large in the photo** (about 2.9 face-widths wide and 1.35 times
+  as tall), or the cut-out ends above the bottom edge.
+- **The plant cleanup is for cut-outs that still carry the plant.** On a clean cut-out it nibbles the dark hair and leaves the
+  hairline ragged: `THUMB_DEGREEN_DAVID=0` skips it. On the episode 61 frames the plant is there and the cleanup is needed.
+- **A photo taken against a light backdrop leaves a pale rim** on the dark background: shrink the alpha a few pixels
+  (`MinFilter(13)` at 2800 px) before compositing.
+- The square cover at 3000 px shows every flaw of a hairline three times larger than the thumbnail does. Look at it too.
+- Cost: 2 Higgsfield credits per upscale; the 3000x3000 cover has to be re-saved at quality 78 to 80 (about 430 KB) to come
+  back through `image_paths` as a file David can download.
 
 ## The recipe as it stood on Oct 26 2026 (word for word)
 
