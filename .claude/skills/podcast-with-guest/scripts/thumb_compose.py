@@ -90,6 +90,19 @@ bg = Image.open('bg.png').convert('RGBA'); text = Image.open('text.png').convert
 canvas = bg.copy(); masks = {}
 # added Nov 30 2026: THUMB_DEGREEN_GUEST=1 runs the plant/hairline cleanup on the guest too (on episode 63 the plant sat behind the guest)
 GUEST_DEGREEN = os.environ.get('THUMB_DEGREEN_GUEST') == '1'
+# added Nov 30 2026: THUMB_MATCH_EP63=1 places each face by the face itself instead of by the head silhouette, onto the boxes
+# measured (YuNet) on the published episode 63 thumbnail, the layout David pointed to as the one he likes. Use it whenever the
+# two source photos are not the usual studio close-ups (a selfie, a tilted head, big hair): the silhouette rule then drifts.
+MATCH = os.environ.get('THUMB_MATCH_EP63') == '1'
+EP63 = {'guest': (0.578, 0.092, 0.467), 'david': (0.534, 0.916, 0.388)}   # face-box height / H, face centre x / W, eye line y / H
+def face_box(im):
+    import cv2
+    rgb = np.array(Image.alpha_composite(Image.new('RGBA', im.size, (23, 24, 25, 255)), im).convert('RGB'))
+    k = 1000 / max(rgb.shape[:2]); small = cv2.resize(rgb, None, fx=k, fy=k)
+    det = cv2.FaceDetectorYN.create('/home/user/models/yunet.onnx', '', (small.shape[1], small.shape[0]), 0.6, 0.3, 50)
+    _, f = det.detect(cv2.cvtColor(small, cv2.COLOR_RGB2BGR))
+    f = max(f, key=lambda r: r[2] * r[3]) / k
+    return f[3], f[0] + f[2] / 2, (f[5] + f[7]) / 2   # face height, face centre x, eye line y, in cut-out pixels
 for path, flip, degreen, cx, toph, tag in [(jpath, jflip, GUEST_DEGREEN, GCX, 0.03, 'guest'), (dpath, dflip, True, DCX, 0.10, 'david')]:
     im = prep(path, flip, degreen, tag)
     im.save(f'{tag}_prep.png')   # added Nov 30 2026: thumb_square.py builds the square cover from these
@@ -101,6 +114,11 @@ for path, flip, degreen, cx, toph, tag in [(jpath, jflip, GUEST_DEGREEN, GCX, 0.
     t = rows[0]; Hh = rows[-1] - t; b1, b2 = t + int(0.06 * Hh), t + int(0.26 * Hh)
     hc = np.where(op[b1:b2, :].any(0))[0]; headcx = (hc[0] + hc[-1]) / 2   # horizontal centre of the head band
     x = int(cx * W - headcx); y = int(toph * H - t)
+    if MATCH:
+        fh, fcx, fey = face_box(im); th, tcx, tey = EP63[tag]
+        s = th * H / fh
+        im2 = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
+        x = int(tcx * W - fcx * s); y = int(tey * H - fey * s)
     crop = im2.crop((max(0, -x), max(0, -y), im2.width, im2.height)); px, py = max(0, x), max(0, y)
     canvas.alpha_composite(crop, (px, py))
     M = np.zeros((H, W), bool); ca = np.array(crop)[:, :, 3] > 8
