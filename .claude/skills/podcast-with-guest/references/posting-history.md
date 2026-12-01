@@ -13,9 +13,8 @@ are done the way SKILL.md says, and **SKILL.md is right wherever the two differ*
   does not go that way: SKILL.md, "Posting".
 - `firstCommentText` stays empty. The later line that uses it for the pinned comment was never done.
 - The thumbnail is a JPEG, not a PNG.
-- **Still true and easy to miss: the scheduled task "Descript Shorts → YouTube queue" is live** (checked Dec 1 2026: enabled,
-  every two hours). It queues for YouTube any single-composition Descript project under three minutes whose name contains
-  "reel", "short" or "done". SKILL.md, "Standing rules", says how to stay out of its way.
+- The scheduled task "Descript Shorts → YouTube queue" described below was **switched off on Dec 1 2026** at David's request.
+  It still exists; SKILL.md, "Standing rules", says what to check.
 
 ## Posting — Metricool (connected 2026-10-22), as written on Oct 26 2026
 
