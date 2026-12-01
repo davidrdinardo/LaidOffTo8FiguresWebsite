@@ -1,10 +1,18 @@
 # The LinkedIn and Instagram carousel
 
-**The generator script is lost.** `scripts/carousel.py` was not recoverable when the skill was rebuilt on Nov 30 2026, and
-neither was the episode 63 build script. What survives is the spec below (word for word from the skill as of Oct 26 2026)
-and the notes on the episode 63 carousel, which is the newest one David approved. The next time he asks for a carousel,
-rebuild the generator from these, check the result against the episode 61 and 63 PDFs if he still has them (he uploaded
-`lo8f-ep61-nguyen-carousel.pdf` once as the format to copy), and save the new script into `scripts/`.
+**The generator is `scripts/carousel.py`, rebuilt on Dec 1 2026 for episode 68** from the spec and notes below (the first
+script was lost with the first skill). `python3 scripts/carousel.py <spec.json> <outdir>`: the spec holds the names, the
+two photos, the four cover lines, eight lessons, the closing quote and the call to action (the shape is in the script's
+docstring); keep it outside the repo. It writes ten 2160x2700 JPEGs, the 1080x1080 Instagram squares, `carousel.pdf`
+(img2pdf from the JPEGs) and `sheet.jpg` to look at. `pip install img2pdf` first; the Liberation fonts stand in for
+Arimo, Tinos and Cousine (same metrics). It stops when a cover line is too wide or a lesson is too long for the slide.
+
+Episode 68 as built: the cover band is the selfie cropped to the two faces (about 2:1); the odd slides sit over one studio
+frame of the guest (a 864x1080 crop of the recording, eyes open, looking toward the host; a frame with the eyes down was
+thrown out); the even slides are solid with a large faint numeral; slide 08 is David's own take, in the first person;
+the closing quote is the guest's sticky-note answer. Delivered: the PDF, a zip of both slide sets, a preview sheet and a
+captions file (LinkedIn document title, caption, first comment; Instagram caption with five hashtags). **David has not
+yet said whether this rebuild matches the episode 61 and 63 look**: if he corrects it, change the script and note it here.
 
 ## Episode 63, the newest approved carousel (Oct 29-30 2026)
 

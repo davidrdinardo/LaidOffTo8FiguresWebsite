@@ -173,7 +173,7 @@ Hand over to `lo8f-tiktok-clips` (format approved Nov 1 2026: "the TikToks are p
 
 ## The carousel (the highest-leverage deliverable)
 
-Ten slides, 1080×1350, near-black, red headlines: a cover with the guest's SURNAME in red, eight numbered lessons pulled from the transcript (concrete numbers, named frameworks, the guest's own phrasing, one slide where David connects it to his own experience) and a closing slide. LinkedIn gets the PDF, Instagram the square JPEGs. Approved on episode 61 ("the linkedin carousel is perfect") and again on 63 in the same format ("way better"). **The generator script was not recovered**: the spec, the episode 63 notes and what to do about it are in `references/carousel.md`.
+Ten slides, 1080×1350, near-black, red headlines: a cover with the guest's SURNAME in red, eight numbered lessons pulled from the transcript (concrete numbers, named frameworks, the guest's own phrasing, one slide where David connects it to his own experience) and a closing slide. LinkedIn gets the PDF, Instagram the square JPEGs. Approved on episode 61 ("the linkedin carousel is perfect") and again on 63 in the same format ("way better"). The generator is `scripts/carousel.py` (rebuilt for episode 68, Dec 1 2026); the spec, the episode 63 and 68 notes and how to run it are in `references/carousel.md`.
 
 ## Posting — Metricool (brand 7590780, America/Toronto)
 
@@ -225,7 +225,7 @@ Push, then in the repo run `bash .claude/skills/podcast-with-guest/scripts/sandb
 
 ## Not recovered, not yet proven
 
-- `carousel.py` and the episode 63 carousel build: lost. Rebuild from `references/carousel.md` when the next carousel is asked for.
+- `carousel.py` was rebuilt for episode 68; David has not yet confirmed that the rebuild matches the carousels he approved on episodes 61 and 63.
 - `shorts_angle_check.py` (measured the camera-angle switches inside a Short): lost. `facecheck.py` in the clips skill covers the same check.
 - Instagram collaborators through Metricool on a guest Reel: not yet tried.
 - A thumbnail built entirely from the episode's own frames has not been made since the rebuild: episode 68's used a selfie for the guest and a library frame for David because the recording could not be rendered.
