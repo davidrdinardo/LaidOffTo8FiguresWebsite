@@ -44,7 +44,8 @@ def widths(sz):
     f = load(sz); return [d.textbbox((0, 0), t, font=f) for t in lines], f
 while True:
     bbs, f = widths(size)
-    if max(b[2] - b[0] for b in bbs) <= int(W * maxw) or size < 80: break
+    if max(b[2] - b[0] for b in bbs) <= int(W * maxw): break
+    if size < 80: print('WARNING: a headline line is still wider than the text block at', size, 'px: shorten it'); break
     size -= 4
 lh = int(size * 1.08)
 total = lh * len(lines)

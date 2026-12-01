@@ -17,9 +17,9 @@ whether the format differs.
 | | LinkedIn | Instagram |
 |---|---|---|
 | Hook | First ~3 lines (all that shows before "see more") | First line, and it carries the comment trigger |
-| CTA | "Episode link in the comments" — links in the body get suppressed | "Comment LAIDOFF" — nothing is clickable, so the DM automation is the only working CTA |
+| CTA | "Episode link in the comments" — links in the body get suppressed | "Comment EPISODE" (LAIDOFF and PODCAST are also wired) — nothing is clickable, so the DM automation is the only working CTA |
 | Closer | A question inviting disagreement; LinkedIn's algorithm feeds on comment threads | Repeat the comment trigger — every comment is engagement signal AND a captured lead |
-| Hashtags | None | 10, dot-spaced below the caption |
+| Hashtags | None | 5, dot-spaced below the caption (10 until Dec 2026) |
 | Tone | Slightly more reflective; one personal line tying the lesson to David's own experience | Punchier, shorter lines, more line breaks |
 | Guest | Tag in the caption itself if they're active there | Tag the handle; skip if they have no IG |
 

@@ -12,7 +12,8 @@ first part wins.
   title from now on. Build with these values, hold the result against the published episode 63 thumbnail at
   `https://i.ytimg.com/vi/7wCXH1C-47A/maxresdefault.jpg`, and keep the 60 px gap rule.) Commands:
   `THUMB_WEIGHT=900 python3 /home/user/skill/guest/thumb_layers.py "Every Rule" "You Follow" "Is Optional" 2 0.40`, then
-  `python3 /home/user/skill/guest/thumb_compose.py guest.png david.png lo8f-epNN-thumbnail-A.jpg <mirror guest> <mirror David> 0.27 0.09 0.91`.
+  `THUMB_MATCH_EP63=1 python3 /home/user/skill/guest/thumb_compose.py guest.png david.png lo8f-epNN-thumbnail-A.jpg <mirror guest> <mirror David> 0.27 0.09 0.91`.
+  Always pass `THUMB_WEIGHT=900` and `THUMB_MATCH_EP63=1`: with neither, and with the positions left off, the scripts fall back to the older Oct 23 look (weight 800, faces at 11 % and 89 %).
   A text width of 0.40 with the Black weight lands on 126 px for lines of 10 to 11 characters (checked Nov 30 2026); 0.42 gives 134 px.
 - **The headline may sit off-centre.** On the published episode 63 thumbnail the block is about 100 px right of centre,
   because the guest's shoulder reached further in than David's. When the gap check prints "TOO CLOSE" on one side only,
@@ -32,8 +33,9 @@ first part wins.
   at each frame: mirror only the person who is looking away from the middle.
 - **Headline choices.** David changes his mind on headlines (episode 63 went from "AI Replaces / Lawyers, Not / Plumbers" to
   "Every Rule / You Follow / Is Optional"). Offer two or three headlines as A, B, C previews before polishing one.
-- **Re-run on Nov 30 2026**: every script here, and the Higgsfield `upscale_image` and `remove_background` steps, ran on
-  episode 68 (below).
+- **Re-run on Nov 30 2026**: `thumb_layers.py`, `thumb_compose.py`, `thumb_square.py`, `thumb_measure.py` and the Higgsfield
+  `upscale_image` and `remove_background` steps ran on episode 68 (below). `thumb_sharpest.py` and the frame-grab steps did
+  not: there were no frames to grab.
 
 ## Episode 68 (Nov 30 2026): what was learned, and the build David accepted
 
@@ -64,10 +66,11 @@ portrait (`5d76e730-dcd5-46fc-b024-c8171f37481c`, the episode 67 photo) is for s
 
 The commands that produced the accepted thumbnail (headline of three lines, the longest 13 characters):
 ```
-export THUMB_WEIGHT=900 THUMB_DEGREEN_GUEST=1 THUMB_MATCH_EP63=1 THUMB_TEXT_DX=50
+export THUMB_WEIGHT=900 THUMB_MATCH_EP63=1 THUMB_TEXT_DX=50
+export THUMB_DEGREEN_GUEST=1   # this episode only: the selfie had a plant behind the guest's hair. Leave it off for a clean cut-out, where it nibbles dark hair.
 python3 /home/user/skill/guest/thumb_layers.py "<Line 1>" "<Line 2>" "<Line 3>" 2 0.47        # 122 px
 python3 /home/user/skill/guest/thumb_compose.py guest.png david.png lo8f-epNN-thumbnail.jpg 1 1 0.27 0.09 0.91   # min gap 94 px
-THUMB_TEXT_DX=0 python3 /home/user/skill/guest/thumb_square.py "<Line 1>" "<Line 2>" "<Line 3>" 2 lo8f-epNN-spotify-cover.jpg
+python3 /home/user/skill/guest/thumb_square.py "<Line 1>" "<Line 2>" "<Line 3>" 2 lo8f-epNN-spotify-cover.jpg
 ```
 With `THUMB_MATCH_EP63=1` the last three numbers of `thumb_compose.py` are ignored. A 13-character line lands at 110 to
 122 px; only lines of 11 characters or fewer reach episode 63's 126 px. Move the block with `THUMB_TEXT_DX` toward the side
@@ -92,6 +95,8 @@ Smaller things that cost a pass each:
   back through `image_paths` as a file David can download.
 
 ## The recipe as it stood on Oct 26 2026 (word for word)
+
+History. Where it differs from the first part of this file, the first part wins. `scripts/thumbnail.py` (named below) was a solo-era script and is not in this skill, and the solo thumbnail notes belong to the `solo-podcast` skill.
 
 Every full episode gets one. **Thumbnails are made with Higgsfield's tools, never in Descript and never with `scripts/thumbnail.py`** (David decided this on 2026-10-16). Descript is for the edit and the Shorts; Higgsfield is for the thumbnail. Deliverable is one 1920×1080 JPEG that serves YouTube (limit 2 MB) and Spotify (limit 3 MB) alike.
 

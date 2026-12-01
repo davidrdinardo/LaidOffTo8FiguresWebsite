@@ -132,8 +132,10 @@ More hooks and captions, with the two burned-in title looks, are in `lo8f-tiktok
 
 ## Trailer briefs for Underlord
 
-Written Nov 30 2026; not yet run. Keep the structure that works for clips: one job at a time, target by id, exact words,
-demand a report, forbid publishing. Pass `client_model`.
+Written Nov 30 2026. The 16:9 brief ran once, on episode 68 (33 seconds, six lines, about 41 credits; the job also took 1.1 s
+out of the original composition, which a second job put back). David dropped the trailer before he saw it, and the vertical
+brief has never run. Keep the structure that works for clips: one job at a time, target by id, exact words, demand a report,
+forbid publishing. Pass `client_model` with this session's own model id.
 
 **Vertical trailer** (then finish it with `finish.sh` from the clips skill, like any clip)
 ```
@@ -173,7 +175,7 @@ Episode <NN> with <Guest> is ready and sitting in Metricool as drafts. Nothing i
 Thumbnail ("<Line 1>" / "<Line 2>" / "<Line 3>"): attached, and <CloudFront link>
 Square cover for Spotify: attached, and <CloudFront link>
 Trailer (<seconds> s): TikTok <link> · YouTube <link>
-Clip 1, <hook> (<seconds> s, <speaker>): TikTok <link> · YouTube <link>
+Clip 1, <hook> (<seconds> s, <speaker>): TikTok <link> · YouTube <link> · Instagram <link>
 Clip 2, ...
 Clip 3, ...
 Copy file: attached (YouTube, Spotify, clips, Reel, LinkedIn).
@@ -185,7 +187,7 @@ What changed from the plan
 <only real changes>
 
 Yours to do: upload the full episode from Descript with the title, description and thumbnail above, then send me the link.
-Say yes, or give changes. On your yes I release the clips at those times, add the episode link to the Shorts once it is live, and push the transcript to the website.
+Say yes, or give changes. On your yes I release the clips at those times and push the transcript to the website once the episode is live. A Short that goes out before the episode is live has no "Full episode:" line (set its Related video by hand); the rest get the link as soon as you send it. The Reels say "Comment EPISODE": that reply needs the episode live and your AutoDM pointed at it.
 ```
 
 ## Metricool request bodies
@@ -198,7 +200,7 @@ episode 64; the guest clips of episodes 61 and 63 went out with the same fields.
 
 - YouTube Short: `providers [{"network": "youtube"}]`, `text` = the description, `youtubeData {"title": "<Hook In Title Case>", "type": "short", "privacy": "public", "tags": [...], "category": "EDUCATION", "madeForKids": false}`, `videoCoverMilliseconds 1000` (or a later clean frame).
 - TikTok: `providers [{"network": "tiktok"}]`, the TikTok render, `tiktokData {"disableComment": false, "disableDuet": false, "disableStitch": false, "privacyOption": "PUBLIC_TO_EVERYONE", "commercialContentThirdParty": false, "commercialContentOwnBrand": false, "title": "<hook as a sentence>", "autoAddMusic": false, "photoCoverIndex": 0}`.
-- Reel: `providers [{"network": "instagram"}]`, the clip's YouTube render, `instagramData {"type": "REEL", "collaborators": [{"username": "laidoffto8figures"}, {"username": "<guest handle>"}], "showReelOnFeed": true}`. The collaborators form is from the first skill and has not been tried since the Instagram account was switched; if Metricool refuses it, send `"collaborators": []` and tell David to add them by hand.
+- Reel: `providers [{"network": "instagram"}]`, the clip's `_ig` file, `instagramData {"type": "REEL", "collaborators": [], "showReelOnFeed": true}`, caption with five hashtags. Three Reels went out this way on episode 68. Sending collaborator handles (`[{"username": "laidoffto8figures"}, {"username": "<guest handle>"}]`) has never been tried through Metricool; David adds the collaborator, the guest tag and the Ottawa location by hand after it is live.
 
 The reply gives each post an `id` and a `uuid` and replaces `media` with a `static.metricool.com` copy. To release or change
 a post, call `updateScheduledPost` with that `id` and `uuid` and the whole body again (`draft false` to release). Every
@@ -227,4 +229,4 @@ branch, so the commit is made in a separate worktree:
    git push origin HEAD:claude/laidoffto8figures-website-u7z4sl
    cd <repo> && git worktree remove --force <scratchpad>/site
    ```
-6. Start the "Sync YouTube episodes" workflow (`sync-youtube.yml`, on the default branch) so the page exists now instead of at the next hourly run, then confirm the live page from the sandbox: `curl -s "https://laidoffto8figures.com/episodes/<slug>/?v=$(date +%s)" | grep -c "IN THIS EPISODE"` prints 1.
+6. Start the "Sync YouTube episodes" workflow so the page exists now instead of at the next hourly run: `gh api -X POST repos/<owner>/<repo>/actions/workflows/sync-youtube.yml/dispatches -f ref=claude/laidoffto8figures-website-u7z4sl`, then poll `gh api "repos/<owner>/<repo>/actions/workflows/sync-youtube.yml/runs?per_page=1" --jq '.workflow_runs[0].status'` until it reads `completed`. If the episode was not in `episodes.json` when the transcript was committed (the usual case: the sync has not seen the new video yet), step 5's offline render changes nothing and the page appears with this sync. Confirm: `git fetch` the default branch and check that `episodes.json` lists the video with the right duration and that `episodes/<slug>/index.html` contains "IN THIS EPISODE" (the cloud session cannot load the live site; the sandbox can: `curl -s "https://laidoffto8figures.com/episodes/<slug>/?v=$(date +%s)" | grep -c "IN THIS EPISODE"`).

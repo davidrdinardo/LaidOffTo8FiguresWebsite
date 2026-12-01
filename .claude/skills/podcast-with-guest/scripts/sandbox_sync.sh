@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage, in the repo checkout (NOT in the sandbox):  bash .claude/skills/podcast-with-guest/scripts/sandbox_sync.sh [git ref]
-# Prints ONE shell command. Run that command in the Higgsfield sandbox (sandbox_exec, timeout 120). It downloads this skill's
+# Prints ONE shell command. Run that command in the Higgsfield sandbox (sandbox_exec with timeout_seconds 120; it takes about half a minute). It downloads this skill's
 # scripts and the lo8f-tiktok-clips scripts from the public GitHub repo at one exact commit, checks every file against the
 # sha256 of the copy in this checkout, and runs the clips bootstrap.sh (fonts, face model, tool check).
 #   clips scripts -> /home/user/skill/scripts      this skill's scripts -> /home/user/skill/guest
@@ -12,6 +12,8 @@ cd "$(git rev-parse --show-toplevel)"
 REF=${1:-$(git rev-parse HEAD)}
 SLUG=$(git remote get-url origin | sed -E 's#\.git$##' | awk -F/ '{print $(NF-1) "/" $NF}')
 git branch -r --contains "$REF" 2>/dev/null | grep -q . || echo "WARNING: $REF is not on GitHub yet. Push first, or the downloads will fail." >&2
+# The checksums below come from the files on disk, the downloads from $REF: they only agree when the two are the same.
+git diff --quiet "$REF" -- .claude/skills/lo8f-tiktok-clips/scripts .claude/skills/podcast-with-guest/scripts 2>/dev/null || echo "WARNING: the scripts on disk differ from $REF (uncommitted edits, or a ref that is not this checkout). Commit and push first, or the sha256 check in the sandbox will print FAILED." >&2
 C=.claude/skills/lo8f-tiktok-clips/scripts; G=.claude/skills/podcast-with-guest/scripts
 CF=$(cd $C && ls | tr '\n' ' '); GF=$(cd $G && ls | grep -v '^sandbox_sync.sh$' | tr '\n' ' ')
 echo "mkdir -p /home/user/skill/scripts /home/user/skill/guest && cd /home/user/skill && B=https://raw.githubusercontent.com/$SLUG/$REF/.claude/skills && for f in ${CF}; do curl -fsSL -o scripts/\$f \$B/lo8f-tiktok-clips/scripts/\$f || echo \"DOWNLOAD FAILED \$f (is the commit pushed, is the repo still public?)\"; done && for f in ${GF}; do curl -fsSL -o guest/\$f \$B/podcast-with-guest/scripts/\$f || echo \"DOWNLOAD FAILED \$f\"; done && sha256sum -c <<'SUMS' && bash scripts/bootstrap.sh"

@@ -25,13 +25,18 @@ spec.json (keep it OUTSIDE the repo until the episode is public):
   "cta": ["line", "line"], "cta_instagram": ["line", "line"] }
 Writes <outdir>/slide-01.jpg .. slide-10.jpg (2160x2700), <outdir>/carousel.pdf, <outdir>/sheet.jpg,
 <outdir>/instagram/slide-NN.jpg (1080x1080) and <outdir>/instagram/sheet.jpg. Look at both sheets before sending.
-It stops when a cover line is too wide or a lesson is too long for a slide.
+It stops when there are not exactly eight lessons, when a cover line or the footer is too wide, when the cover text reaches
+the footer, or when a lesson or the closing quote is too long for a slide. Lesson N is slide N+1 (the cover is slide 1).
 """
 import sys, os, json
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageEnhance
 
 spec = json.load(open(sys.argv[1])); out = sys.argv[2]; base = os.path.dirname(os.path.abspath(sys.argv[1]))
+if len(spec['lessons']) != 8: sys.exit(f'{len(spec["lessons"])} lessons: the carousel is ten slides, so exactly eight')
 os.makedirs(out + '/instagram', exist_ok=True)
+for d_ in (out, out + '/instagram'):
+    for f_ in os.listdir(d_):
+        if f_.startswith('slide-') and f_.endswith('.jpg'): os.remove(os.path.join(d_, f_))   # no slides left over from an earlier run
 S = 2; W = 1080 * S; M = 84 * S
 BG, WHITE, RED, GREY = (14, 14, 14), (255, 255, 255), (224, 36, 27), (150, 150, 150)
 F = '/usr/share/fonts/truetype/'
@@ -86,6 +91,7 @@ def render(square):
         tracked(d, (M, 58 * S), 'LAID OFF TO 8 FIGURES', f, GREY, 4)
         tracked(d, (W - M, 58 * S), f'EP {spec["ep"]}', f, GREY, 4, 'r')
         d.line([(M, H - 104 * S), (W - M, H - 104 * S)], fill=(52, 52, 52), width=S)
+        if d.textlength(spec['footer'], font=f) + 3 * S * len(spec['footer']) > W - 2 * M - 420 * S: sys.exit('footer text is too long for the slide: shorten it')
         tracked(d, (M, H - 84 * S), spec['footer'], f, GREY, 3)
         tracked(d, (W - M, H - 84 * S), f'{n:02d} / 10' if n < 10 else foot_right, f, GREY, 3, 'r')
 
@@ -129,6 +135,7 @@ def render(square):
     fq = font(SERIF_B, quote_px); q = wrap(d, '“' + spec['quote'] + '”', fq, W - 2 * M); fc = font(SANS, 38)
     block = len(q) * quote_lh * S + 70 * S + 60 * S + len(cta) * 54 * S
     y = H - 150 * S - block
+    if y < top_limit: sys.exit(f'the closing quote is too long for the {"square" if square else "4:5"} slide: shorten it')
     for ln in q: d.text((M, y), ln, font=fq, fill=WHITE); y += quote_lh * S
     y += 26 * S; tracked(d, (M, y), spec['quote_by'], font(MONO, 26), RED, 4); y += 44 * S + 60 * S
     for ln in cta: d.text((M, y), ln, font=fc, fill=WHITE); y += 54 * S

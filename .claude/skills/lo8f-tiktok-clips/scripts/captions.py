@@ -16,7 +16,7 @@ key = sys.argv[1]
 os.chdir(sys.argv[2] if len(sys.argv) > 2 else '.')
 FONT = os.environ.get('MANROPE', '/home/user/fonts/manrope/Manrope.ttf')
 START = float(os.environ.get('CAPTION_START', '3.0'))
-SIZE, STROKE, SW, SH, MAXW, BASELINE = 140, 14, 1080, 360, 1000, 216
+SIZE, STROKE, SW, SH, BASELINE = 140, 14, 1080, 360, 216
 MAXW = int(os.environ.get('CAPTION_MAXW', '840'))     # a word wider than this shrinks: 840 keeps it clear of the right-hand buttons (120 px) on TikTok, Reels and Shorts
 MIN_MATCH, MAX_HOLD = 0.80, 1.5
 
