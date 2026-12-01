@@ -54,7 +54,8 @@ d = ImageDraw.Draw(canvas)
 size = int(S * 0.112)
 while True:
     f = load(size); bbs = [d.textbbox((0, 0), t, font=f) for t in lines]
-    if max(b[2] - b[0] for b in bbs) <= int(S * 0.76) or size < 150: break
+    if max(b[2] - b[0] for b in bbs) <= int(S * 0.76): break
+    if size < 150: print('WARNING: a headline line is still wider than the cover at', size, 'px: shorten it'); break
     size -= 6
 lh = int(size * 1.12); top = int(S * 0.24 - lh * len(lines) / 2) + int(size * 0.05)
 for i, t in enumerate(lines):
@@ -73,5 +74,6 @@ final = canvas.convert('RGB')
 for q in (92, 88, 84, 80):
     final.save(out, quality=q, subsampling=0)
     if os.path.getsize(out) < 2_900_000: break
-final.resize((750, 750), Image.LANCZOS).save(out.replace('.jpg', '_prev.jpg'), quality=74)
+if os.path.getsize(out) >= 2_900_000: print('WARNING: still', os.path.getsize(out), 'bytes at quality 80: over Spotify\'s 3 MB limit, reduce it by hand')
+final.resize((750, 750), Image.LANCZOS).save(os.path.splitext(out)[0] + '_prev.jpg', quality=74)
 print(out, final.size, os.path.getsize(out), 'bytes, quality', q, 'weight', WEIGHT, 'font', size)

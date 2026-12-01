@@ -10,7 +10,8 @@ EP63 = {'guest': (0.578, 0.092, 0.467), 'david': (0.534, 0.916, 0.388)}
 im = cv2.imread(sys.argv[1]); h, w = im.shape[:2]
 det = cv2.FaceDetectorYN.create('/home/user/models/yunet.onnx', '', (w, h), 0.5, 0.3, 50)
 _, f = det.detect(im)
-f = sorted([r for r in f if r[3] > 0.25 * h], key=lambda r: r[0])
+f = sorted([r for r in (f if f is not None else []) if r[3] > 0.25 * h], key=lambda r: r[0])
+if len(f) < 2: sys.exit(f'found {len(f)} large face(s), need two: cannot compare with episode 63')
 for r, tag in zip((f[0], f[-1]), ('guest', 'david')):
     got = (r[3] / h, (r[0] + r[2] / 2) / w, (r[5] + r[7]) / 2 / h); ref = EP63[tag]
     print(f'{tag:5s} face h {got[0]:.3f} (ep63 {ref[0]:.3f})   centre x {got[1]:.3f} (ep63 {ref[1]:.3f})   eye y {got[2]:.3f} (ep63 {ref[2]:.3f})')

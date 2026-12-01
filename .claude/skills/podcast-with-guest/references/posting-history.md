@@ -1,14 +1,21 @@
 # Posting through Metricool — what the first runs taught
 
-Word for word from the skill as it stood on Oct 26 2026 (recovered Nov 30 2026). It explains why things are done the way
-SKILL.md says. Three things have changed since, and SKILL.md is right where they differ:
+Word for word from the skill as it stood on Oct 26 2026 (recovered Nov 30 2026). It is history: it explains why things
+are done the way SKILL.md says, and **SKILL.md is right wherever the two differ**. What has changed since:
 
-- Every post is created as a **draft** and released only on David's yes (Nov 16 2026). The "on his go" posting below
-  predates that.
-- The Metricool Instagram is now @davidrdinardo, so Reels go through Metricool as drafts too. The Ottawa location still
-  cannot be set there.
-- Clip files are now finished in the sandbox and uploaded to Higgsfield (`put.sh` in `lo8f-tiktok-clips`); the `media`
-  of a post is that CloudFront link, not the Descript download link.
+- Every post is created as a **draft** and released only on David's yes (Nov 16 2026). "On his go" and "propose the
+  calendar, then post" below predate that.
+- The Metricool Instagram is now @davidrdinardo, so Reels go through Metricool too ("Instagram Reels are David's for
+  now" below is over). The Ottawa location, the collaborator and the guest tag are still added by hand.
+- Clip files are finished in the sandbox and uploaded to Higgsfield (`put.sh` in `lo8f-tiktok-clips`); the `media` of a
+  post is that CloudFront link, not the Descript download link.
+- **"Long-form through Metricool too" below was episode 62, a short SOLO episode (a 510 MB file).** A full guest episode
+  does not go that way: SKILL.md, "Posting".
+- `firstCommentText` stays empty. The later line that uses it for the pinned comment was never done.
+- The thumbnail is a JPEG, not a PNG.
+- **Still true and easy to miss: the scheduled task "Descript Shorts → YouTube queue" is live** (checked Dec 1 2026: enabled,
+  every two hours). It queues for YouTube any single-composition Descript project under three minutes whose name contains
+  "reel", "short" or "done". SKILL.md, "Standing rules", says how to stay out of its way.
 
 ## Posting — Metricool (connected 2026-10-22), as written on Oct 26 2026
 

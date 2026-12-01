@@ -15,6 +15,13 @@ Writes the JPEG (q92), a 960x540 _prev.jpg and a _zoom.jpg of David's hairline -
 inspect both via image_paths -- and prints the gap between every text line (from
 text_boxes.json) and each face. Spec: every gap >= 60 px; the type never touches a
 face. If a gap is smaller, re-run thumb_layers.py with 0.40 or push the faces out.
+
+Added Nov 30 - Dec 1 2026 (environment variables; the positional defaults above are the OLDER Oct 23 layout):
+  THUMB_MATCH_EP63=1     place each face on the face boxes measured on the episode 63 thumbnail (the approved layout).
+                         The size and x arguments are then ignored. Stops if no face is found in a cut-out.
+  THUMB_DEGREEN_GUEST=1  run the plant/hairline cleanup on the guest too (only when green shows behind the guest's hair).
+  THUMB_DEGREEN_DAVID=0  skip it on David (a clean cut-out: the cleanup nibbles dark hair).
+The _zoom.jpg always shows the right-hand (David's) hairline, whichever side was cleaned.
 """
 import sys, json, os
 from PIL import Image, ImageEnhance
@@ -104,6 +111,7 @@ def face_box(im):
     k = 1000 / max(rgb.shape[:2]); small = cv2.resize(rgb, None, fx=k, fy=k)
     det = cv2.FaceDetectorYN.create('/home/user/models/yunet.onnx', '', (small.shape[1], small.shape[0]), 0.6, 0.3, 50)
     _, f = det.detect(cv2.cvtColor(small, cv2.COLOR_RGB2BGR))
+    if f is None: sys.exit('THUMB_MATCH_EP63=1: no face found in a cut-out (profile, hand over the face, or too small). Build without it and pass the size and positions by hand.')
     f = max(f, key=lambda r: r[2] * r[3]) / k
     return f[3], f[0] + f[2] / 2, (f[5] + f[7]) / 2   # face height, face centre x, eye line y, in cut-out pixels
 for path, flip, degreen, cx, toph, tag in [(jpath, jflip, GUEST_DEGREEN, GCX, 0.03, 'guest'), (dpath, dflip, DAVID_DEGREEN, DCX, 0.10, 'david')]:
@@ -129,8 +137,9 @@ for path, flip, degreen, cx, toph, tag in [(jpath, jflip, GUEST_DEGREEN, GCX, 0.
     print(f'{tag}: head_w={hw} scale={s:.3f} head centre x={cx * W:.0f} placed at ({x},{y}) size={im2.size}')
 canvas.alpha_composite(text)
 final = canvas.convert('RGB'); final.save(out, quality=92, subsampling=0)
-final.resize((960, 540), Image.LANCZOS).save(out.replace('.jpg', '_prev.jpg'), quality=72)
-final.crop((1180, 40, 1920, 460)).resize((740, 420), Image.LANCZOS).save(out.replace('.jpg', '_zoom.jpg'), quality=70)   # David's hairline
+stem = os.path.splitext(out)[0]   # not out.replace('.jpg', ...): a name without a lowercase .jpg would overwrite the thumbnail itself
+final.resize((960, 540), Image.LANCZOS).save(stem + '_prev.jpg', quality=72)
+final.crop((1180, 40, 1920, 460)).resize((740, 420), Image.LANCZOS).save(stem + '_zoom.jpg', quality=70)   # David's hairline
 print(out, os.path.getsize(out), 'bytes')
 # --- gap check: the type never touches a face
 if os.path.exists('text_boxes.json'):

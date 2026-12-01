@@ -3,16 +3,18 @@
 **The generator is `scripts/carousel.py`, rebuilt on Dec 1 2026 for episode 68** from the spec and notes below (the first
 script was lost with the first skill). `python3 scripts/carousel.py <spec.json> <outdir>`: the spec holds the names, the
 two photos, the four cover lines, eight lessons, the closing quote and the call to action (the shape is in the script's
-docstring); keep it outside the repo. It writes ten 2160x2700 JPEGs, the 1080x1080 Instagram squares, `carousel.pdf`
+docstring); keep it outside the repo until the episode is public, then save it in `references/copy/` beside the copy file. It writes ten 2160x2700 JPEGs, the 1080x1080 Instagram squares, `carousel.pdf`
 (img2pdf from the JPEGs) and `sheet.jpg` to look at. `pip install img2pdf` first; the Liberation fonts stand in for
 Arimo, Tinos and Cousine (same metrics). It stops when a cover line is too wide or a lesson is too long for the slide.
 
-Episode 68 as built: the cover band is the selfie cropped to the two faces (about 2:1); the odd slides sit over one studio
+Episode 68 as built: the cover band is the selfie cropped to the two faces (about 2:1); the odd-numbered lessons (01, 03, 05, 07: slides 2, 4, 6, 8) sit over one studio
 frame of the guest (a 864x1080 crop of the recording, eyes open, looking toward the host; a frame with the eyes down was
-thrown out); the even slides are solid with a large faint numeral; slide 08 is David's own take, in the first person;
+thrown out); the even slides are solid with a large faint numeral; lesson 08 (slide 9) is David's own take, in the first person;
 the closing quote is the guest's sticky-note answer. Delivered: the PDF, a zip of both slide sets, a preview sheet and a
 captions file (LinkedIn document title, caption, first comment; Instagram caption with five hashtags). **David has not
 yet said whether this rebuild matches the episode 61 and 63 look**: if he corrects it, change the script and note it here.
+
+**Getting the photos and delivering the files.** The script runs in the cloud session, but the photos start in the Higgsfield sandbox (the selfie band, a frame of the guest cropped from the recording). Save each as a JPEG under 512 KiB there, return it through `sandbox_exec` `image_paths` (one or two per call), and copy it from the session's `tool-results` folder next to the spec. The PDF, the two zips of slides, the preview sheets and the captions file go to David with `SendUserFile`. He posts both carousels by hand: LinkedIn through "Add a document", Instagram by uploading the ten squares in order.
 
 ## Episode 63, the newest approved carousel (Oct 29-30 2026)
 
@@ -26,6 +28,8 @@ white; the cover's red and white text was "very blurry" until it was set at 39 p
 images, and a file with the LinkedIn caption and first comment.
 
 ## The spec as it stood on Oct 26 2026 (word for word)
+
+History, kept for the rules that were learned. Where it differs from the top of this file or from `scripts/carousel.py`, the script wins: the script now takes a spec file (there is nothing to edit at its top), draws upright pure-white body text at twice the size, and uses the Liberation fonts with DejaVuSerif-Bold for the cover. `thumb/twoshot.py`, named below for the no-selfie route, was not recovered: build that two-shot by hand from the `*_prep.png` cut-outs with the numbers given.
 
 ### The carousel (the highest-leverage deliverable)
 
