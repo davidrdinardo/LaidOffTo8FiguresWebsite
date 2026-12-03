@@ -108,3 +108,11 @@ The cloud container cannot fetch cloudfront or Descript media hosts, only `stora
 
 ## Reporting
 A short table: clip, hook, length, TikTok time, YouTube time, and whether each is a draft or live. Mention which speaker name is on the tag, any lines reused from earlier clips, and the list from step 6.
+
+## Lessons from the second batch of episode 68 (Dec 3 2026)
+
+- **A clip can open on the wrong camera.** One clip showed the host for its first 0.8 s (24 frames) before cutting to the guest. That is one cut, not a flash, so the old check passed it. `framecheck.py` now fails on any picture cut inside the first or last second; look at the cuts sheet, and only then pass `FRAMECHECK_OK=1`. Repair without Underlord: replace the bad opening frames with the next frames of the right camera played in reverse (same frame count, audio untouched).
+- **Underlord may mute a filler word instead of cutting it**, or cut a word the reference still has. After every render, compare an independent transcript of the render with the reference text and fix whichever is wrong before captioning.
+- **Framing drifts between pieces.** `facecheck.py` per 4 s: eyes should sit about 16-24 % from the top and 45-55 % across. Eyes at 13 % or a face at 37 % across needs a small position job in Underlord (about 6-10 credits each), then republish and finish again.
+- **Do not chain `put.sh` after `finish.sh` in one background command**: the upload then runs before the sheets have been looked at.
+- Five clips cost about 140 Descript credits including the repairs.

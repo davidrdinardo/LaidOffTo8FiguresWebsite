@@ -8,11 +8,14 @@ usage: python3 framecheck.py <file.mp4> [sheet.jpg]
 2. Flashes: two picture cuts less than 1.0 s apart mean a few frames of another camera (the switched recording cut to the
    listener for a reaction, or a piece starts or ends a few frames early). Episode 68 had a 7-frame and a 2-frame flash of
    the host inside guest clips; a contact sheet every half second does not show them.
+   A cut inside the first or last second counts too: on the second batch of episode 68 a clip opened on the host's camera
+   for 0.8 s, which is one cut, not two, and passed.
 3. Every cut is printed, and with a second argument a sheet is written with the frame before and after each cut plus the
    first and last frame, so each camera change can be looked at.
 Run it on the cut WITHOUT overlays (the Descript render or a repaired copy): on a finished TikTok file the white title
 boxes disappearing at 3.0 s read as a picture cut and give a false flash.
-Exits 1 on bars or a flash.
+Exits 1 on bars, a flash or a cut near either end. FRAMECHECK_OK=1 turns those into a printed note, for use only after
+the sheet has been looked at and every cut shows the right speaker on both sides.
 """
 import sys, os, subprocess, re, numpy as np
 p = sys.argv[1]; sheet = sys.argv[2] if len(sys.argv) > 2 else None
@@ -38,6 +41,11 @@ if barred:
     bad.append(f'letterboxed from {barred[0]:.1f} s to {barred[-1] + 1 / FPS:.1f} s ({len(barred)} samples)')
 for a, b in flashes:
     bad.append(f'flash: cuts at {a:.2f} s and {b:.2f} s are {round((b - a) * 30)} frames apart (another camera?)')
-if bad:
-    sys.exit(f'{p}: ' + '; '.join(bad) + '. Look at the frames, fix the cut, then caption.')
+for c in cuts:
+    if c < 1.0: bad.append(f'the picture cuts {c:.2f} s after the start: the clip may OPEN on another camera (frame 0 is the cover)')
+    if dur - c < 1.0: bad.append(f'the picture cuts {dur - c:.2f} s before the end: the clip may CLOSE on another camera')
+if bad and os.environ.get('FRAMECHECK_OK') == '1':
+    print(f'{p}: accepted by FRAMECHECK_OK=1 after a look: ' + '; '.join(bad))
+elif bad:
+    sys.exit(f'{p}: ' + '; '.join(bad) + '. Look at the frames, fix the cut, then caption. If the frames show the right speaker on both sides of every cut, run again with FRAMECHECK_OK=1.')
 print(f'{p}: fills the frame, no flashes')
