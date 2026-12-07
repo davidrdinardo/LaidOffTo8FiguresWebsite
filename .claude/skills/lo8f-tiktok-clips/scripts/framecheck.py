@@ -11,11 +11,13 @@ usage: python3 framecheck.py <file.mp4> [sheet.jpg]
    A cut inside the first or last second counts too: on the second batch of episode 68 a clip opened on the host's camera
    for 0.8 s, which is one cut, not two, and passed.
 3. Every cut is printed, and with a second argument a sheet is written with the frame before and after each cut plus the
-   first and last frame, so each camera change can be looked at.
+   first and last frame, so each camera change can be looked at. The sheet has eight frames to a row and as many rows as
+   the cuts need (it used to stop at 16 frames, which hid the later cuts of a clip with eight or more).
 Run it on the cut WITHOUT overlays (the Descript render or a repaired copy): on a finished TikTok file the white title
 boxes disappearing at 3.0 s read as a picture cut and give a false flash.
-Exits 1 on bars, a flash or a cut near either end. FRAMECHECK_OK=1 turns those into a printed note, for use only after
-the sheet has been looked at and every cut shows the right speaker on both sides.
+Exits 1 on bars, a flash or a cut near either end. FRAMECHECK_OK=1 turns a flash or an end cut into a printed note, for use
+only after the sheet has been looked at and every cut shows the right speaker on both sides. Bars are never waived: a
+letterboxed stretch has to be repaired.
 """
 import sys, os, subprocess, re, numpy as np
 p = sys.argv[1]; sheet = sys.argv[2] if len(sys.argv) > 2 else None
@@ -31,14 +33,17 @@ print(f'{p}: {dur:.2f} s, {len(fr)} frames checked for bars, picture cuts at {[r
 if sheet:
     ts = [0.0] + [max(0.0, c + d) for c in cuts for d in (-0.07, 0.04)] + [max(0.0, dur - 0.07)]
     files = []
-    for i, t in enumerate(ts[:16]):
-        f = f'/tmp/_fc{os.getpid()}_{i:02d}.jpg'
+    for i, t in enumerate(ts):
+        f = f'/tmp/_fc{os.getpid()}_{i:03d}.jpg'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.3f}', '-i', p, '-frames:v', '1', '-vf', 'scale=216:384', '-q:v', '6', f]); files.append(f)
-    subprocess.run(['convert'] + files + ['+append', '-quality', '70', sheet])
-    print(f'  wrote {sheet}: frames at {[round(t, 2) for t in ts[:16]]}')
-bad = []
+    cmd = ['convert']
+    for r in range(0, len(files), 8): cmd += ['('] + files[r:r + 8] + ['+append', ')']
+    subprocess.run(cmd + ['-background', 'black', '-append', '-quality', '70', sheet])
+    for f in files: os.remove(f)
+    print(f'  wrote {sheet}: {len(ts)} frames, eight to a row, at {[round(t, 2) for t in ts]}')
 if barred:
-    bad.append(f'letterboxed from {barred[0]:.1f} s to {barred[-1] + 1 / FPS:.1f} s ({len(barred)} samples)')
+    sys.exit(f'{p}: letterboxed from {barred[0]:.1f} s to {barred[-1] + 1 / FPS:.1f} s ({len(barred)} samples). Repair the cut (SKILL.md, "Repairing a cut without Underlord"); FRAMECHECK_OK=1 does not waive bars.')
+bad = []
 for a, b in flashes:
     bad.append(f'flash: cuts at {a:.2f} s and {b:.2f} s are {round((b - a) * 30)} frames apart (another camera?)')
 for c in cuts:

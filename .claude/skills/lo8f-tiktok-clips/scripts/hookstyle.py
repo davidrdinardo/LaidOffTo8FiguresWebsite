@@ -28,7 +28,7 @@ def yt_overlay(lines, red_word, out, size=118, y_center=None):
         widest = max(d.textlength(ln, font=f) for ln in lines)
         if widest <= YT_MAX or size <= 86: break
         size -= 2
-    if widest > YT_MAX + 60: raise SystemExit(f'YouTube line too wide even at {size}px ({widest:.0f}px): split it onto another line')
+    if widest > YT_MAX: raise SystemExit(f'YouTube line too wide even at {size}px ({widest:.0f}px, the limit is {YT_MAX}): split it onto another line')
     lh = int(size * 1.12)
     total = lh * len(lines); y = int(H * y_center - total / 2)
     sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
@@ -47,7 +47,7 @@ def yt_overlay(lines, red_word, out, size=118, y_center=None):
     return size, widest
 
 def tt_overlay(lines, out, size=92, y_center=None, label=None):
-    """DOAC style: one white rounded box per line, black uppercase bold text. Keep each line <= ~19 characters."""
+    """DOAC style: one white rounded box per line, black uppercase bold text. A box holds about 13 characters (840 px); a wider line stops with an error."""
     if y_center is None: y_center = 0.70 if len(lines) <= 3 else 0.685
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     f = ImageFont.truetype(INTER + 'Bold.ttf', size); lh = int(size * 1.28); pad = int(size * 0.32)
@@ -72,7 +72,8 @@ def label_overlay(label, out, ly=110):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); draw_label(d, label, ly); im.save(out)
 
 if __name__ == '__main__':
-    # usage: python3 hookstyle.py <key> "<TT line 1>|<TT line 2>[|line 3][|line 4]" "<YT line 1>|<YT line 2>|<YT line 3>" "<red word>[|<red word>]" "<Speaker Name>" [outdir]
+    # usage: python3 hookstyle.py <key> '<TT line 1>|<TT line 2>[|line 3][|line 4]' '<YT line 1>|<YT line 2>|<YT line 3>' '<red word>[|<red word>]' '<Speaker Name>' [outdir]
+    # SINGLE quotes, always: inside double quotes the shell reads "$30,000" as the variable $3 followed by "0,000" and the amount is lost.
     key, tt, yt, red, name = sys.argv[1:6]; outdir = sys.argv[6] if len(sys.argv) > 6 else '.'
     tt_overlay(tt.split('|'), f'{outdir}/hook_{key}_tt.png')
     yl = yt.split('|')

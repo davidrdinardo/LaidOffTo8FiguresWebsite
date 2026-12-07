@@ -13,6 +13,8 @@ are done the way SKILL.md says, and **SKILL.md is right wherever the two differ*
   does not go that way: SKILL.md, "Posting".
 - `firstCommentText` stays empty. The later line that uses it for the pinned comment was never done.
 - The thumbnail is a JPEG, not a PNG.
+- **There is no standing cadence.** "One clip per day, Tue/Wed/Thu" below is gone: propose times for each batch and David decides (SKILL.md, "Posting").
+- **The episode link comes from David**, not from `getScheduledPosts`: he uploads the full episode himself, so Metricool never sees it. "After the main video is live" below describes the one solo episode that went through Metricool.
 - The scheduled task "Descript Shorts → YouTube queue" described below was **switched off on Dec 1 2026** at David's request.
   It still exists; SKILL.md, "Standing rules", says what to check.
 

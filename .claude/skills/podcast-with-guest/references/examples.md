@@ -3,8 +3,11 @@
 ## Contents
 - A real guest package (episode 63)
 - Clip copy that was posted
+- Guest clip brief for Underlord (and the framing fix)
 - Trailer briefs for Underlord
+- The plan message
 - Approval message
+- The final report
 - Metricool request bodies
 - Website transcript from a cloud session
 
@@ -128,7 +131,50 @@ TikTok (same clip). Title: "$25 million raised. Zero VCs." Text: "$25 million ra
 ~$5M in grants and $20M+ from angels for Quantropi. All from his network. His rule: adjust your sails, and hire people
 smarter than you. / Full episode link in bio. / #LaidOffTo8Figures #OttawaBusiness #Fundraising #AngelInvestors #Entrepreneur".
 
-More hooks and captions, with the two burned-in title looks, are in `lo8f-tiktok-clips/references/examples.md`.
+These two are from before the hashtag rule (they carry the podcast's tags on TikTok and no `#Shorts`). All ten clips of episode 68, word for word as posted on the three networks, are in `copy/lo8f-ep68-copy.md`: copy that shape. More hooks, with the two burned-in title looks, are in `lo8f-tiktok-clips/references/examples.md`.
+
+## Guest clip brief for Underlord
+
+The brief that produced the second batch of episode 68 (five clips, Dec 3 2026), with the names taken out. The first
+batch used a looser one and came back with flashes of the other camera, a letterboxed piece and a wrong first frame; the
+paragraphs on framing, camera changes and "cut, do not merely mute" are what fixed that. One job per clip, one job at a
+time. Pass `client_model` with this session's own model id. Ask first, in a read-only question (`query_project_agent`),
+how the recording changes between cameras and what each person looks like, and put the answer in the first sentence.
+
+```
+This project is a <NN>-minute two-person podcast recording that cuts between camera angles: a medium shot of the guest <Guest> (<how to recognise them: glasses, beard, jacket>), a medium shot of the host David DiNardo (<what he is wearing>), and a wide two-shot <where it appears>. <N> vertical Shorts already exist; build another the same way. NEVER modify the original composition "<name>" (<original id>) or any existing composition: copy from the original only. All work goes into ONE NEW composition and every edit call must target its id.
+
+New composition name: "Short <N> – <Title>". Canvas 1080x1920 (9:16), 30 fps.
+Content: copy these pieces of the original into the new composition, in THIS order, joined with hard cuts. All are <Guest> speaking, between about <hh:mm:ss> and <hh:mm:ss>.
+Piece 1 (about <hh:mm:ss>) — starts on "<first words>" and runs through "<...>", and ends on "<last words>". (Skip "<lead-in>" before it: the Short must START on the word "<word>". Skip "<tail>" after it.)
+Piece 2 (about <hh:mm:ss>) — "<exact words>" (Skip "<...>" before it and "<...>" after it. The Short ENDS on "<last words>".)
+Cleanup inside the pieces only: CUT (remove from the timeline, do not merely mute) filler words ("like", "you know", "uh", "right?") and false starts (for example "<as spoken>" becomes "<as it should read>"); remove David's short interjections ("Yeah", "Right", "Absolutely") wherever they fall; shorten any pause of 0.6 s or longer to about 0.3 s. Keep "<a filler-looking phrase that belongs>". Do not cut any real words. Target length 26–32 s; if it comes out over 34 s, tell me the duration and which sentence could be dropped, and do not trim it yourself.
+Framing: every clip of camera video must FILL the whole 1080x1920 canvas (fill mode, not fit), with no black bars above or below on ANY piece. Static 9:16 crop on <GUEST> at scale 1.3 with their eyes at the horizontal centre and about 22% from the top of the frame, position set per piece from the face-tracking data<, once a clip has worked: (on the other Shorts the correct position was x between <a> and <b>, y between <c> and <d>)>. Apply the same scale and fill to EVERY piece.
+Camera changes: the recording sometimes cuts to David's camera for a fraction of a second, especially when David reacts. Check the first and last half-second of EVERY piece for a camera change, and check the frames around every cut you make. If the picture is on David's camera or the wide shot for even one frame, move that piece's edge so only <Guest>'s medium camera is used, without cutting a word, and tell me. The very first frame of the Short must show <Guest>. David must never be in the vertical frame.
+Audio: Studio Sound on at 70%.
+Do NOT add captions, titles, text layers, music, b-roll or transitions. Do not publish.
+
+Report: the new composition id; the final duration; the words of each piece as they now read; the scale and position of each piece; every camera change you found and what you did; and confirmation that the original composition and the other Shorts were not touched.
+```
+
+Episode 68's numbers, for scale only (they hold for that room and those cameras): scale 1.3, position x between -0.11 and
++0.06, y between -0.09 and -0.01. For a clip of David, swap the names and say the guest must never be in the frame.
+
+**Framing fix** (6 to 10 credits; used when `finish.sh` marks a block `LOOK` and the sheet agrees):
+```
+One small framing fix on the composition "Short <N> – <Title>" (<id>) ONLY. Do not touch any other composition, and do not change any words, cuts, timing or audio.
+
+In the render <Guest> sits too far LEFT in the frame. Measured on the published file: their eyes are at about <x1>% of the frame width during Piece 1 (0 s to about <t> s, "<first words> ... <last words>") and at about <x2>% during Piece 2 (about <t> s to the end, "<...>"). They should be at 50%.
+
+Keep scale 1.3, fill mode and y as they are. Change only the horizontal position so the picture moves RIGHT:
+- Piece 1: position x from about <old> to about <new>.
+- Piece 2: position x from about <old> to about <new>.
+If the pieces share one video layer or one scene, split the layout at the join (about <t> s, the hard cut between the pieces) so each piece can carry its own x; do not move the cut or change its timing. In another Short of this project a larger x moved <Guest> to the right in the frame; if you find the opposite here, use the direction that moves them RIGHT and tell me.
+
+Report the old and new x for each piece, confirm the duration is unchanged (about <d> s) and that nothing else was edited. Do not publish.
+```
+On episode 68 a change of 0.12 in x moved the eyes about 13 % of the frame width. After every job: `get_project`, and the
+original composition's length must be what it was.
 
 ## Trailer briefs for Underlord
 
@@ -145,7 +191,7 @@ Content: copy these pieces of the original recording into the new composition, i
 Piece 1 (<speaker>) — "<first words> ... <last words>"
 Piece 2 (<speaker>) — "<...>"
 ...
-Cleanup inside the pieces only: remove filler words and false starts; mute the other person's short interjections ("Yeah", "Right", "Mm"); shorten any pause of 0.6 s or longer to about 0.3 s. Do not cut any real words. Target length 30–45 s; tell me the duration, and if it is over 45 s tell me which piece could be dropped. Do not trim it yourself.
+Cleanup inside the pieces only: remove filler words and false starts; mute the other person's short interjections ("Yeah", "Right", "Mm"); shorten any pause of 0.6 s or longer to about 0.3 s. Do not cut any real words. Target length 28–33 s; tell me the duration, and if it is over 35 s tell me which piece could be dropped. Do not trim it yourself.
 Framing: the camera video must FILL the whole canvas, no black bars. On every piece the frame is a static crop on the person who is speaking, centred and tight (hair top about 8–10 % from the top, chin about 42 %); the other person must not be in the frame. If the picture changes camera angle inside a piece, split there and set the crop for that part so the speaker stays the same size and centred. Read the crop values back per piece.
 Audio: Studio Sound on at 70 %.
 Do NOT add captions, titles, text layers, music, b-roll or transitions. Do not publish.
@@ -153,7 +199,7 @@ Report: the new composition id, final duration, the first and last words of each
 ```
 
 **16:9 trailer**: the same brief with composition name "Trailer – <Guest>", canvas 1920x1080, and the framing paragraph
-replaced by "Keep the camera picture exactly as it is in the original: full frame, no crop, no zoom."
+replaced by "Keep the camera picture exactly as it is in the original: full frame, no crop, no zoom.", and the target length changed to 30–45 s (over 45 s: say which piece could be dropped).
 
 **Cold open on the full episode**
 ```
@@ -164,6 +210,33 @@ Report: the new composition id, its total duration, the time at which the origin
 ```
 Its total length must equal the trailer plus the original; every chapter time moves later by the trailer's length, and the
 first chapter becomes "00:00 Cold open". David publishes this composition himself.
+
+## The plan message
+
+One message, before anything is built or any credit is spent. Short enough to read on a phone.
+
+```
+Episode <NN> with <Guest> (recording "<project name>", <date>, <length>). Here is what I will build. Nothing is edited, spent or posted until you say yes.
+
+Title: <First Last: Hook>   (alternates: <...> / <...>)
+Thumbnail headline: "<Line 1> / <Line 2> / <Line 3>"   (or: "<...>", "<...>")
+Clips (about 30 s each, tag reads <Guest>):
+ 1. <hook> — <what is said, in a line> — <mm:ss in the recording>   ← the Reel for launch day
+ 2. <hook> — ...
+ 3. <hook> — ...
+Carousel: eight lessons, cover photo from <the selfie / a wide frame of the recording>.
+Trailer: <not planned / 30 s, lines listed below>.
+Cost: about <N> Descript credits (25 to 30 a clip, 6 to 10 for a framing fix) and <N> Higgsfield credits (2 per face upscale).
+To check with you: <anything that should not go out, with a recommendation>.
+
+I need from you:
+- <Guest>'s name, title and company as they should be spelled: I have "<...>".
+- Their website, LinkedIn link, Instagram and TikTok handles.
+- Episode number: the site says the next one is <NN>. Right?
+- When does the full episode go live, and are you publishing the recording as it is or a version with something added on the front? (The chapter times depend on it.)
+- <A selfie with the guest, if none has arrived.>
+- <Whether Descript can render yet: say so here if the test render was refused.>
+```
 
 ## Approval message
 
@@ -190,6 +263,32 @@ Yours to do: upload the full episode from Descript with the title, description a
 Say yes, or give changes. On your yes I release the clips at those times and push the transcript to the website once the episode is live. A Short that goes out before the episode is live has no "Full episode:" line (set its Related video by hand); the rest get the link as soon as you send it. The Reels say "Comment EPISODE": that reply needs the episode live and your AutoDM pointed at it.
 ```
 
+## The final report
+
+After the last post is live and the transcript is on the site. One message.
+
+```
+Episode <NN> with <Guest> is out.
+
+Live: <table: clip, YouTube link, TikTok link, Instagram link or "file ready">
+Website: <episode page link>
+Descript credits used: <N> of the <N> estimated.
+
+Yours to do:
+- Each Reel: add @laidoffto8figures as collaborator, tag <guest handle>, set the location to Ottawa.
+- Stan Store: the "EPISODE" auto-reply should point at this episode.
+- YouTube Studio: set "Related video" on each Short to the full episode, and pin a comment with the link.
+- LinkedIn: post the carousel PDF through "Add a document", link in the first comment, tag <Guest>.
+- Instagram: post the ten square slides with the carousel caption.
+- Spotify: the same file, the Spotify description and the square cover.
+- TikTok: bio link to the episode or the site.
+- Descript: these transfer projects can be deleted: <names>.
+- Send <Guest> the clip links so they can reshare.
+
+Not done, and why: <only if something was skipped>.
+I will look at how the clips did on <date, three days after the last post> and send you the numbers per platform.
+```
+
 ## Metricool request bodies
 
 `createScheduledPost` with `blogId "7590780"`, `date "<YYYY-MM-DDTHH:MM:SS±HH:MM>"` and `info` as a JSON string. Every body
@@ -209,7 +308,7 @@ update gives the post a new `id`; the `uuid` stays.
 ## Website transcript from a cloud session
 
 The account-level `lo8f-website-transcript` skill describes the route through David's Mac. From a cloud session with this
-repo attached, pushing works (episodes 60, 61, 63, 65 and 67 went up that way). The session's own branch is not the default
+repo attached, pushing works (episodes 60, 61, 63, 65, 67 and 68 went up that way). The session's own branch is not the default
 branch, so the commit is made in a separate worktree:
 
 1. `export_transcript` of the composition that was published: `format txt`, `include_speaker_labels changes`, `timecodes {on_paragraphs: true, on_speakers: true}`. Save the text exactly as returned, outside the repo, and fix the captioner's spellings with `sed -i` ("Taxify" → "Taxifi", the guest's name and company).

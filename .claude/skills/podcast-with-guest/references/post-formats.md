@@ -32,7 +32,7 @@ Tags: 15–20 comma-separated terms on a separate line.
 Title:            hook only, never the guest's name first (guest and solo clips alike)
 Description:      2–3 sentences in David's voice + "Full episode: [link]" + 5 hashtags + #Shorts
 Pinned comment:   one line + episode link (added manually after it's live)
-Frame-one hook:   burned-in on-screen text for 0:00, caps, under 8 words
+Frame-one hook:   the title burned into the first three seconds, in the two looks of the lo8f-tiktok-clips skill
 Set Related video → full episode.
 
 ## Instagram — Reel (same clip)

@@ -6,12 +6,23 @@ first part wins.
 
 ## What changed since (read first)
 
+- **Two kinds of choice, two kinds of name.** *Headline options* are numbered (Headline 1, 2, 3) and shown first, as quick
+  previews on any pair of cut-outs. *Frame pairings* are lettered: A is the guest mid-sentence with David listening, a hand
+  at his temple (his pick on episodes 61 and 68); B is the guest laughing with David looking at the camera. Files are named
+  `lo8f-epNN-thumbnail-A.jpg` and `-B.jpg`. Settle the headline first, then show A and B with that headline.
+- **Text width: one rule.** Start at 0.40, where lines of up to 11 characters land at 126 px. When the longest line has 12
+  or 13 characters the type comes out smaller: raise the width in steps (0.42, 0.44, 0.47) until it is at least 110 px,
+  read the gap print after each (every gap 60 px or more), and move the block toward the side with more room with
+  `THUMB_TEXT_DX` before giving up size. Episode 68: 13 characters, 0.47, `THUMB_TEXT_DX=50`, 122 px, smallest gap 94 px.
+  Reword the headline rather than go past 0.47 or under 110 px. (The 0.42 in the old recipe below was for the lighter weight.)
+- **The upscaler is for small faces only.** A face about 350 px wide or more in the source (any phone photo) is used as it
+  is, with only the cut-out's edge taken from the upscaled copy. A face from a 1080p video frame is smaller and needs it.
 - **Episode 63 is the newest approved thumbnail, and it is bolder than the Oct 23 spec.** David, Oct 28-29 2026: "Make the
   title bigger a bolder so its more visual appealing everything else remains the same from the thumbnail". As built:
   Montserrat **Black**, 126 px, faces at 0.09 / 0.91 instead of 0.11 / 0.89. (Claude's reading: this is how he wants the
   title from now on. Build with these values, hold the result against the published episode 63 thumbnail at
   `https://i.ytimg.com/vi/7wCXH1C-47A/maxresdefault.jpg`, and keep the 60 px gap rule.) Commands:
-  `THUMB_WEIGHT=900 python3 /home/user/skill/guest/thumb_layers.py "Every Rule" "You Follow" "Is Optional" 2 0.40`, then
+  `THUMB_WEIGHT=900 python3 /home/user/skill/guest/thumb_layers.py 'Every Rule' 'You Follow' 'Is Optional' 2 0.40` (single quotes: a headline with a dollar amount in double quotes loses the amount to the shell), then
   `THUMB_MATCH_EP63=1 python3 /home/user/skill/guest/thumb_compose.py guest.png david.png lo8f-epNN-thumbnail-A.jpg <mirror guest> <mirror David> 0.27 0.09 0.91`.
   Always pass `THUMB_WEIGHT=900` and `THUMB_MATCH_EP63=1`: with neither, and with the positions left off, the scripts fall back to the older Oct 23 look (weight 800, faces at 11 % and 89 %).
   A text width of 0.40 with the Black weight lands on 126 px for lines of 10 to 11 characters (checked Nov 30 2026); 0.42 gives 134 px.
@@ -20,8 +31,10 @@ first part wins.
   put `THUMB_TEXT_DX=<px>` in front of the `thumb_layers.py` command (positive moves right) before shrinking the type.
 - **A square cover goes with it.** On episode 63 David asked for "both version for spotify too" and got a 3000x3000 cover in
   the same style (headline on top, both heads below, badge bottom-centre). After `thumb_compose.py`:
-  `THUMB_WEIGHT=900 python3 /home/user/skill/guest/thumb_square.py "Line 1" "Line 2" "Line 3" 2 lo8f-epNN-spotify-cover.jpg`.
+  `THUMB_WEIGHT=900 python3 /home/user/skill/guest/thumb_square.py 'Line 1' 'Line 2' 'Line 3' 2 lo8f-epNN-spotify-cover.jpg`.
   The script that made the episode 63 cover was lost; `thumb_square.py` was written on Nov 30 2026 to match it.
+  It reads `guest_prep.png` and `david_prep.png`, which the last `thumb_compose.py` run wrote: run it straight after
+  composing the pairing he picked, not after a later experiment with other frames.
 - **Scripts live in the repo now** and are installed by `sandbox_sync.sh` into `/home/user/skill/guest/`. Where the text
   below says `scripts/thumb_….py` or "copy them in with a heredoc", use that folder instead.
 - **The whole recording is easier to get than it was.** Step 1 below fetches HLS segments one by one. On episode 63 the full
@@ -32,7 +45,7 @@ first part wins.
 - **Mirroring is per frame, not a rule.** The 1 1 in the example mirrored both episode 61 frames so they faced inward. Look
   at each frame: mirror only the person who is looking away from the middle.
 - **Headline choices.** David changes his mind on headlines (episode 63 went from "AI Replaces / Lawyers, Not / Plumbers" to
-  "Every Rule / You Follow / Is Optional"). Offer two or three headlines as A, B, C previews before polishing one.
+  "Every Rule / You Follow / Is Optional"). Offer two or three headlines as Headline 1, 2, 3 previews before polishing one.
 - **Re-run on Nov 30 2026**: `thumb_layers.py`, `thumb_compose.py`, `thumb_square.py`, `thumb_measure.py` and the Higgsfield
   `upscale_image` and `remove_background` steps ran on episode 68 (below). `thumb_sharpest.py` and the frame-grab steps did
   not: there were no frames to grab.
@@ -68,9 +81,9 @@ The commands that produced the accepted thumbnail (headline of three lines, the 
 ```
 export THUMB_WEIGHT=900 THUMB_MATCH_EP63=1 THUMB_TEXT_DX=50
 export THUMB_DEGREEN_GUEST=1   # this episode only: the selfie had a plant behind the guest's hair. Leave it off for a clean cut-out, where it nibbles dark hair.
-python3 /home/user/skill/guest/thumb_layers.py "<Line 1>" "<Line 2>" "<Line 3>" 2 0.47        # 122 px
+python3 /home/user/skill/guest/thumb_layers.py '<Line 1>' '<Line 2>' '<Line 3>' 2 0.47        # 122 px
 python3 /home/user/skill/guest/thumb_compose.py guest.png david.png lo8f-epNN-thumbnail.jpg 1 1 0.27 0.09 0.91   # min gap 94 px
-python3 /home/user/skill/guest/thumb_square.py "<Line 1>" "<Line 2>" "<Line 3>" 2 lo8f-epNN-spotify-cover.jpg
+python3 /home/user/skill/guest/thumb_square.py '<Line 1>' '<Line 2>' '<Line 3>' 2 lo8f-epNN-spotify-cover.jpg
 ```
 With `THUMB_MATCH_EP63=1` the last three numbers of `thumb_compose.py` are ignored. A 13-character line lands at 110 to
 122 px; only lines of 11 characters or fewer reach episode 63's 126 px. Move the block with `THUMB_TEXT_DX` toward the side
@@ -127,7 +140,7 @@ Every full episode gets one. **Thumbnails are made with Higgsfield's tools, neve
 1. **Get the footage into the sandbox.** From the long-form `publish_project` result, the `download_url` is an HLS→MP4 proxy; its `url=` query parameter decodes to an HLS playlist of ~400 `.ts` segments (signed Google Storage URLs, 12-hour expiry). Fetch segments individually (`segs/0001.ts …`) with curl — never `ffmpeg -c copy` straight off the playlist, that produced corrupt NAL units. Only the segments where each person is on camera alone (the close-up shots) are needed.
 2. **Pick the frames.** `ffmpeg -ss <t> -i segs/NNNN.ts -frames:v 1 pick/p_NNNN_t.png` at 1-second steps through the candidate segments, then `python3 scripts/thumb_sharpest.py 'pick/p_NNNN_*.png'` picks the frame with the highest edge variance (sharpest face). What to look for: **guest mid-sentence (energy), David listening with a finger at his temple** — that pairing is the one David chose; the alternate is guest laughing + David looking straight at camera. Mouth-open-mid-word frames are fine for the guest, not for David. Make two picks per person so David gets an A and a B.
 3. **Crop and upscale.** Crop each chosen frame to **800×760** around head and shoulders (face centred, ~60–80 px clear above the hair). `media_upload` the crops (small PNGs — the PUT works from the sandbox), `media_confirm`, then `upscale_image` (bytedance, 4k → 4096×3894), then `remove_background` on each upscale. `curl` the cutouts back into the sandbox as `thumb/<person>.png` (RGBA).
-4. **Type layer.** `python3 scripts/thumb_layers.py "$25 Million" "Raised With" "No VCs" 2 0.42` → writes `bg.png`, `text.png` and `text_boxes.json` (arguments: three lines, 0-based index of the boxed line, max text width as a fraction of the frame — 0.42 is the spec) and prints the font size and block top/bottom. The font is at `/usr/share/fonts/truetype/higgsfield/Montserrat-ExtraBold.ttf` in the sandbox.
+4. **Type layer.** `python3 scripts/thumb_layers.py '$25 Million' 'Raised With' 'No VCs' 2 0.42` (single quotes, or the shell eats `$25`) → writes `bg.png`, `text.png` and `text_boxes.json` (arguments: three lines, 0-based index of the boxed line, max text width as a fraction of the frame — 0.42 is the spec) and prints the font size and block top/bottom. The font is at `/usr/share/fonts/truetype/higgsfield/Montserrat-ExtraBold.ttf` in the sandbox.
 5. **Composite.** `python3 scripts/thumb_compose.py guest.png david.png lo8f-epNN-thumbnail-A.jpg 1 1 0.27 0.11 0.89` (args: guest cutout, David cutout, output, mirror-guest, mirror-David, head-width fraction, guest head-centre x, David head-centre x). It writes the JPEG plus `_prev.jpg` (960×540) and `_zoom.jpg` (David's hairline), and prints the gap between every text line and each face — **if any gap is under 60 px (a raised hand, big hair, a wide smile), drop the text width to 0.40 or push the faces out another 1–2 %; never let the type overlap a face.** The first James render had the type 100 px into both faces; this check is what catches it. The script's `clean()` step exists because **the studio plant sits directly behind David's head and survives background removal**: it deletes anything green in the top 45 % of his silhouette, fits a robust parabola to the hairline and cuts everything above it (40 px margin at 4k), softens the hairline, and keeps only the largest connected component. Pass `_prev.jpg` and `_zoom.jpg` through `image_paths` and look before uploading — dark plant residue above David's hair is the failure mode that was caught twice; a flat-topped head means the dome fit clipped hair (raise the margin).
 6. **Upload and deliver — as a file, not just a link.** `media_upload` with the output filenames, `curl -X PUT` in the sandbox, `media_confirm` → `https://d2ol7oe51mr4n9.cloudfront.net/<user>/<media_id>.jpg` (the permanent copy and the id the skill records). Then **get the bytes into the session through `image_paths`**: a `sandbox_exec` call with `image_paths: ["thumb/lo8f-epNN-thumbnail-A.jpg"]` (any PNG/JPEG, ≤ 512 KiB total — the composite is ~350 KB) returns the image to the model *and the harness writes it to disk byte-for-byte* at the path shown in the result (`[Image: source: …/tool-results/mcp-Higgsfield-blob-….jpg]`). Check its size/md5 against the sandbox copy, `cp` it into the scratchpad as `lo8f-epNN-thumbnail.jpg`, and `SendUserFile` it — David gets a download card on every device ("let me be able to download the thumbnail", 2026-10-23; confirmed identical md5, 1920×1080). Once he has picked A or B, send that one; the CloudFront link is the backup. The same file goes to YouTube and Spotify.
 

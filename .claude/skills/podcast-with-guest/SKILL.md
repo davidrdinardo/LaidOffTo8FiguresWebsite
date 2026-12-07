@@ -13,6 +13,42 @@ David DiNardo hosts *Laid Off to 8 Figures* (founders who were laid off or walke
 
 **These files are public.** The repo is public and GitHub Pages serves `.claude/` on laidoffto8figures.com. Write nothing here David would not want a stranger to read: no credentials, no private numbers, nothing about a guest or an episode that has not been released.
 
+## Run sheet: from "I uploaded one" to the results review
+
+Work down this list; each step names the section that holds the detail. Keep a state file in the scratchpad (`ep<NN>-state.md`: project and composition ids, job ids, media ids, links, post uuids, credits spent) and add to it as things appear. After a restart, read it before doing anything.
+
+1. **Read first:** `lo8f-tiktok-clips/references/results.md` (what worked on each platform, and the test planned for this batch) and "Not recovered, not yet proven" at the end of this file.
+2. **Preflight, before the plan** (free, a few minutes):
+   - `list_triggers`: "Descript Shorts → YouTube queue" must read `enabled: false`. If it is on, tell David before anything else.
+   - `getBrandSettings`: Instagram and TikTok read `davidrdinardo`, and YouTube is linked.
+   - Higgsfield `balance`. Descript's AI credits cannot be read from here: the plan gives the estimate so he can check.
+   - Find the recording (`list_projects`, newest first) and name it back to him with its date and length.
+   - Ask Descript for one private 1080p render of the original composition ("Clips", first bullet). If it is refused, the plan says so and the thumbnail falls back to a photo.
+   - The episode number ("Verification").
+3. **Read the whole transcript** and map it: title options, chapters, every clip candidate ranked against the reference clip, eight carousel lessons, anything that should not go out.
+4. **Send the copy package at once** (YouTube and Spotify; it needs no approval), then **the plan message** with the questions only he can answer ("What to ask David"; template in `references/examples.md`). Wait for his yes.
+5. **Build** in this order, so a restart costs the least: the sandbox install ("Before the first sandbox job") → the recording into the sandbox → an echo check of each clip's stretch → the thumbnail (headline previews, then the two frame pairings: no Descript credits, so it goes first) → the clips, one Underlord job at a time, each finished, checked and uploaded before the next → the carousel → the trailer, if he asked for one.
+6. **Drafts in Metricool and the approval message** ("Posting"; template in `references/examples.md`), with the copy file, the thumbnail and the cover as file cards.
+7. **On his yes:** release the drafts, and schedule two one-off check-ins: one for just after the last slot (report the live links) and one for three days later (the results review).
+8. **When he sends the YouTube link:** check that it is public (in the sandbox, `curl -s -o /dev/null -w '%{http_code}' 'https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json'` prints 200), add the `Full episode:` line to the Shorts still in draft, publish the website transcript, and save the copy file and the carousel spec in `references/copy/`.
+9. **The final report** (`references/examples.md`): what is live, and the list of what only he can do.
+10. **The results review,** three days after the last clip (`lo8f-tiktok-clips`, step 7).
+11. **Update this skill** with what the episode taught and push it to both branches ("Keeping this skill current").
+
+## What to ask David
+
+He uploads and says a line or two; everything else is asked once, in the plan message, not in pieces. Nothing he has already said is asked again.
+
+- **The guest:** full name, title and company as they should be spelled (the transcript is not a source), their website, LinkedIn link, Instagram and TikTok handles, and a book or offer to link.
+- **A selfie with the guest,** or any photo of the two of them. It is the carousel cover, and the guest's half is the fallback for the thumbnail when Descript cannot render. (His own half is never used on the thumbnail.)
+- **The episode number,** put as "the site says the next one is NN".
+- **The release:** the day the full episode goes live, and whether he publishes the recording as it is or a composition with something on the front. The chapter times and the `Full episode:` line depend on it.
+- **How many clips and Reels,** only if he has not said. The default is three clips, each to YouTube and TikTok, and one Reel on launch day.
+- **Anything to keep out:** raise what you found (names, numbers, a deal in progress) and ask whether there is more.
+- **The auto-reply:** "Comment EPISODE" in his Stan Store has to point at the new episode before the first Reel goes out.
+- **Descript still uploading:** if the test render was refused, ask him to leave Descript open on the computer that holds the recording until the upload finishes.
+- A trailer is planned only when he raises it.
+
 ## Weekly rhythm (David, 2026-10-26)
 
 **Every Monday: a solo episode. Every Wednesday: a guest episode.** The deliverable list below **will change week to week**: when David adds, drops or reshapes something, update this file in the same session and push it to the default branch so the next episode starts from the new state. Nothing is on a schedule (his call, "do not put it on a schedule yet"): each episode is produced in a session when he uploads the recording.
@@ -21,8 +57,8 @@ David DiNardo hosts *Laid Off to 8 Figures* (founders who were laid off or walke
 
 1. **YouTube copy:** title `First Last: Hook` with two or three alternates, description (hook paragraphs, chapters, Connect with the guest, Get in Touch, Powered by, disclaimer, 5 hashtags) and a Tags line. **David uploads the full episode himself from Descript** (why: "Posting").
 2. **Spotify copy:** identical title, description with → bullets, no hashtags, no links.
-3. **Thumbnail and square cover:** the two-face composite cut from the real footage, as file cards (variants A and B, then the one he picks), with CloudFront links as backup. The 1920×1080 JPEG serves YouTube and Spotify; since episode 63 he also gets a 3000×3000 square cover.
-4. **Three clips,** each built with `lo8f-tiktok-clips` as three files (TikTok, YouTube Shorts and an Instagram Reel file with its own layout), each with a YouTube Short package, an Instagram Reel caption and a TikTok caption, plus the recommendation of which Reel promotes the episode on launch day (the one that makes the thumbnail's promise, and the guest's own win so they reshare it). More clips when he asks; episode 63 ended with fourteen, episode 68 had five.
+3. **Thumbnail and square cover:** the two-face composite cut from the real footage, as file cards (two or three headline previews, then frame pairings A and B, then the one he picks), with CloudFront links as backup. The 1920×1080 JPEG serves YouTube and Spotify; since episode 63 he also gets a 3000×3000 square cover.
+4. **Three clips,** each built with `lo8f-tiktok-clips` as three files (TikTok, YouTube Shorts and an Instagram Reel file with its own layout), each with a YouTube Short package, a TikTok caption and an Instagram Reel caption. Every clip goes to YouTube and TikTok. **One Reel goes out on launch day: the clip closest to the reference clip** in the clips skill (the viewer's own hidden money problem, with a number in the first line). That replaces the older rule of picking the guest's own win so they reshare it: on episode 68 the clip about the guest's own story was near the bottom on every platform. More clips and more Reels when he asks; episode 63 ended with fourteen clips, episode 68 with ten clips and four Reels.
 5. **LinkedIn and Instagram carousel:** the 10-slide PDF for LinkedIn with its caption, document title and first comment, and a separately laid-out set of ten 1080×1080 squares for Instagram with its own caption. On episode 68 he asked for the two one after the other ("now do the linkedin carousel", then "now do the instagram carousel"): deliver both in one go.
 6. **Trailer,** when he asks for one (added Nov 30 2026; see "Trailer").
 7. **Website transcript** pushed to the site repo under the live YouTube video ID.
@@ -34,13 +70,13 @@ The episode is not done until every item exists, whatever he asked for first. He
 ## Standing rules
 
 - **Packaging is a read job; deliver it straight away.** A title, a description, a caption: he "expects the package immediately, formatted for copy-paste". No plan, no preamble.
-- **Anything that edits in Descript, spends credits or posts gets his yes first.** His words: "tell me what you are going to do before you start creating so I can approve it" (episode 64) and "I want to approve them before they go out" (Nov 16 2026). He has also said "I don't want to have to approve each time". (Claude's reading: one plan before building, one approval before posting, and no more questions in between; make the call and say what was decided.) The plan is one message: the recording and its length, the episode number, the guest and the spelling to confirm, the title and thumbnail headlines, each clip (hook, source, speaker), the trailer lines if there is one, the expected Descript credits (25 to 30 a clip: episode 68's five clips and one fix came to about 150) and the questions only he can answer.
+- **Anything that edits in Descript, spends credits or posts gets his yes first.** His words: "tell me what you are going to do before you start creating so I can approve it" (episode 64) and "I want to approve them before they go out" (Nov 16 2026). He has also said "I don't want to have to approve each time". (Claude's reading: one plan before building, one approval before posting, and no more questions in between; make the call and say what was decided.) The plan is one message (template: `references/examples.md`, "The plan message"): the recording and its length, the episode number, the guest and the spelling to confirm, the title and thumbnail headlines, each clip (hook, source, speaker), the trailer lines if there is one, the expected Descript credits (25 to 30 a clip: episode 68's first five clips and one fix came to about 150, the second five with their repairs about 140) and the questions only he can answer.
 - **Treat his Descript drive as read-only unless he asked for an edit**, and never edit the original composition: every Underlord call targets a NEW composition's id. Underlord edits the original by default and has done so by accident. After every Underlord job, `get_project` and compare the original composition's length with what it was: on episode 68 a job that was told to copy from the original also took 1.1 seconds out of it, and a second job had to put it back.
 - **Look for what should not go out.** Other companies, named people, deals in progress, money figures, politics, swearing. Raise each with a recommendation. A guest's story about a third party is the guest's to tell; a clip or thumbnail that headlines it is David's choice and worth a check with the guest.
 - **Working renders are private**: `access_level: "private"` on every `publish_project` call.
 - **Nothing on a recurring schedule.** One-off scheduled posts and one-off check-ins only.
 - **Sandbox calls end at 60 seconds** (120 with `timeout_seconds: 120`), and a `background: true` job is stopped at 15 minutes: split longer work into chunks. Poll a background job's log and exit file. A call that "timed out" may have finished: look before repeating it.
-- **The old auto-poster is switched off.** The scheduled task "Descript Shorts → YouTube queue" used to queue for YouTube any Descript project with exactly one video composition under three minutes and "reel", "short" or "done" in its name. David had it disabled on Dec 1 2026 ("switch off the old auto-poster"); it still exists and could be turned back on. Check `list_triggers` once at the start of an episode: if it is enabled again, never create a single-composition Descript project with one of those words in its name (name a transfer project like "LO8F ep68 transfer 1"). The uploader on his Mac mini that the task fed still runs hourly and posts whatever is already in its queue folder.
+- **The old auto-poster is switched off.** The scheduled task "Descript Shorts → YouTube queue" used to queue for YouTube any Descript project with exactly one video composition under three minutes and "reel", "short" or "done" in its name. David had it disabled on Dec 1 2026 ("switch off the old auto-poster"); it still exists and could be turned back on. Check `list_triggers` at the start of every episode and tell him if it reads enabled. **Whether it is on or off, never create a single-composition Descript project with one of those words in its name**: name a transfer project like "LO8F ep68 transfer 1". The uploader on his Mac mini that the task fed still runs hourly and posts whatever is already in its queue folder.
 - **Tool names**, since they load on demand (`ToolSearch`, `select:<names>`): Descript `list_projects`, `get_project`, `export_transcript`, `publish_project`, `prompt_project_agent` (this is Agent Underlord), `wait_for_job`, `import_media`; Higgsfield `sandbox_exec`, `media_upload`, `media_confirm`, `upscale_image`, `remove_background`; Metricool `createScheduledPost`, `updateScheduledPost`, `getScheduledPosts`, `getBrandSettings`; one-off check-ins `mcp__claude-code-remote__send_later`.
 - **Expect the session to restart.** Descript jobs and sandbox background jobs survive it. Note every job id, composition id, media id and link as it appears.
 
@@ -102,9 +138,9 @@ AI-powered bookkeeping, tax & payroll for incorporated Canadian businesses. Visi
 ### YouTube — clips/Shorts
 Four things per clip: **Title**, **Description** (2–3 sentences + `Full episode: <link>` + 5 hashtags + `#Shorts`), **Pinned comment** (one line + link; added by hand after it is live), and the **hook text** burned into the first three seconds. Set Related video → full episode.
 
-**Short-form titles never start with the guest's name.** On Shorts, Reels and TikTok the viewer doesn't know the guest, so a name in the title is dead space where the hook should be. The channel's own numbers bear this out: hook-only Shorts like "Their Best People Are 17 to 22" ran 1.1–1.9K while guest-named clips from the same episodes sat at 15–300. The Short title, the Reel caption's first line, the TikTok title and the hook text all lead with the line itself. The guest is still credited: in the description, the caption body, the LO8F tag on the clip, and the guest tag.
+**Short-form titles never start with the guest's name.** On Shorts, Reels and TikTok the viewer doesn't know the guest, so a name in the title is dead space where the hook should be. The channel's own numbers bear this out: hook-only Shorts like "Their Best People Are 17 to 22" drew many times the views of the guest-named clips from the same episodes. The Short title, the TikTok title and the hook text all lead with the line itself; on a Reel the caption opens with the "Comment EPISODE" trigger and the line comes straight after it. The guest is still credited: in the description, the caption body, the LO8F tag on the clip, and the guest tag.
 
-**Clips ship as a set: one cut, three files** (TikTok, YouTube Shorts, Instagram Reel). Write all three packages in one response even when David names only one. Every clip is posted to YouTube and TikTok; a Reel is posted for the clips he asks for (episode 68: three of the five). They are written separately from the same clip, because the CTA mechanics differ (a link on YouTube, a comment trigger on Instagram, "link in bio" on TikTok).
+**Clips ship as a set: one cut, three files** (TikTok, YouTube Shorts, Instagram Reel). Write all three packages in one response even when David names only one. Every clip is posted to YouTube and TikTok; one Reel goes out on launch day and more when he asks (episode 68: four of the ten). They are written separately from the same clip, because the CTA mechanics differ (a link on YouTube, a comment trigger on Instagram, "link in bio" on TikTok).
 
 ### Spotify
 Same title as YouTube, exactly. Hook in the first two lines. "In this episode:" with `→` bullets. No hashtags. Links don't reliably work: say "search [name] on Laid Off to 8 Figures" instead of a URL. Same Powered by and disclaimer tail, with no Connect or Get in Touch block (links do not work there). 4,000 character limit. Always deliver the art with it: the thumbnail JPEG (under 3 MB) and the square cover.
@@ -135,7 +171,7 @@ The three lines are the episode's claim, 2–3 words each, number-led when there
 **What episode 68 settled (Nov 30 2026).** Three rounds of feedback, in his words: "looks very AI generated clean it up", then, pointing at the episode 63 thumbnail, "I like how that one is laid out for the podcast guest", then of a posed portrait against studio frames, "I like the 2nd or third one as its more real life". What follows from that:
 - **David's side is a candid studio frame of him**, mid-conversation: listening with a hand at his temple, or looking toward the guest. Not his half of a selfie (he holds the phone, so his face is closest to the lens and distorts: "[the guest] looks great mine does not"), and not a posed smiling portrait. First choice is a frame from the episode itself; when the recording cannot be reached, the approved studio frames of him in his Higgsfield library are listed in `references/thumbnail.md`. Tell him which recording the frame is from.
 - **The guest may come from a selfie or a photo David sends** when there are no frames; that half was approved straight away.
-- **Do not run the AI upscaler on a face that is already big enough.** A phone photo has the face at 400 px or more; upscaling it made the skin waxy and over-saturated, which is what read as AI. Use the photo's own pixels and take only the cut-out's edge from the upscaled copy. Small faces from 1080p video frames still need the upscaler, as on episodes 61 and 63.
+- **Do not run the AI upscaler on a face that is already big enough.** A face that is already about 350 px wide in the source (any phone photo) has all the detail the thumbnail needs; upscaling it made the skin waxy and over-saturated, which is what read as AI. Use the photo's own pixels and take only the cut-out's edge from the upscaled copy. Small faces from 1080p video frames still need the upscaler, as on episodes 61 and 63.
 - **Match the layout to episode 63 by measurement, not by eye.** `THUMB_MATCH_EP63=1` in front of `thumb_compose.py` places each face on the face boxes measured on that thumbnail, and `thumb_measure.py` prints how close a finished thumbnail is. The older head-silhouette rule drifts on anything that is not a studio close-up.
 - **When he does not like his side, show him two or three different frames of himself at once** instead of one new guess at a time.
 
@@ -163,15 +199,15 @@ Hand over to `lo8f-tiktok-clips` (format approved Nov 1 2026: "the TikToks are p
 - **About 30 seconds** each (David, Nov 18 2026), one idea, ending on the punchline. The tag reads the guest's name; David's name when the clip is his story.
 - Map the whole conversation before cutting and tell him the ceiling. Three for release week unless he asks for more.
 
-**What episode 68's five clips taught (Nov 30 2026).** Each cut cost 15–35 Descript credits and took about three minutes; five clips plus one fix came to about 150.
+**What episode 68's clips taught (five on Nov 30, five more on Dec 3 2026).** Each cut cost 15–35 Descript credits and took about three minutes; the first five plus one fix came to about 150, the second five with their repairs about 140. The brief that the second batch used, and that came back clean, is in `references/examples.md` ("Guest clip brief for Underlord"): start from it.
 
-- **Frame 0 can be the wrong camera.** On a switched recording a sentence often starts a few frames before the picture cuts to the speaker, so a piece opened on David's camera for 0.2 s while the guest spoke, and frame 0 is the TikTok cover. Tell Underlord to check the first and last half-second of every piece for a camera change and say what it did; then look at frame 0 of each finished clip yourself. Repair without another Underlord job: grab the first good frame and overlay it on the opening (`ffmpeg -i raw.mp4 -i first.png -filter_complex "[0:v][1:v]overlay=enable='lt(t,0.2)'" -c:a copy fixed.mp4`), then run `finish.sh <key> fixed.mp4`. At the end of a piece Underlord trims the tail instead, which is fine when no words are lost.
+- **Frame 0 can be the wrong camera.** On a switched recording a sentence often starts a few frames before the picture cuts to the speaker, so a piece opened on David's camera for 0.2 s while the guest spoke, and frame 0 is the TikTok cover. Tell Underlord to check the first and last half-second of every piece for a camera change and say what it did; `framecheck.py` now stops on any picture cut inside the first or last second, and the cuts sheet shows frame 0. The repair, without another Underlord job, is in the clips skill under "Repairing a cut without Underlord" (the next frames of the right camera played backwards; the older trick of laying a still frame over the opening froze the picture and is retired). At the end of a piece Underlord trims the tail instead, which is fine when no words are lost.
 - **Underlord's crop positions are estimates.** One clip came back with the guest sliding out of the left edge on the later pieces. Look at the whole sheet from `finish.sh` (frames at 0, 1, 2.5, 3.4, 8, 14, 22 and 30 s, nothing in between) and at `<key>_cuts.jpg`, not only the hook frames, and send a fix job with a position per piece. Giving the range that worked on the other clips ("position x was between -0.11 and +0.05") made the later clips land first time.
-- **The caption shows the reference text, not what was heard.** `captions.py` aligns `<key>_ref.txt` to the audio and stops only below a 0.80 match (this clip scored 0.96), so one or two words that are not in the cut still get burned in. When Underlord's report words a line differently from the transcript, or the heard count differs from the reference count, transcribe that second or two on its own (`WhisperModel('small.en')` on an `ffmpeg -ss … -t 3` slice) and correct the reference before finishing. On this episode a two-word aside from the transcript was not in the cut and would have been captioned.
+- **The caption shows the reference text, not what was heard.** `captions.py` aligns `<key>_ref.txt` to the audio and stops only below a 0.80 match (this clip scored 0.96), so one or two words that are not in the cut still get burned in. It now prints a `CHECK` line for every word where the two differ: settle each one on every clip, transcribing that second or two on its own when in doubt (`WhisperModel('small.en')` on an `ffmpeg -ss … -t 3` slice), and correct the reference before uploading. On this episode a two-word aside from the transcript was not in the cut and would have been captioned.
 - **The same evening's audit found more.** A second look at every picture cut found a 7-frame and a 2-frame flash of David's camera inside two clips and three letterboxed seconds in a third, all in files that had already been uploaded as drafts. `framecheck.py` in the clips skill now checks every cut and the whole clip for bars, and that skill's "Repairing a cut without Underlord" and "Platform fit" sections hold the fixes and the per-platform layout. Run the full check before the approval message, not after.
 - **A cut can come back short.** Asked for 26–34 s, one came back at 20 s and Underlord said so instead of padding. A complete thought at 20 s was kept.
-- **Upload slots:** ask `media_upload` for at most four files per call (each slot is a 2,000-character URL) and only when the renders exist; `put.sh` proves each landed.
-- **Reels:** three Reels were published through Metricool with `collaborators: []` and went live on time. Collaborators with a guest handle are still untried; David adds the collaborator, the guest tag and the Ottawa location by hand.
+- **Upload slots:** ask `media_upload` for one clip's three files per call (each slot is a 2,000-character URL) and only when the renders exist; `put.sh` proves each landed. Upload the Instagram file of every clip, planned Reel or not.
+- **Reels:** four Reels were published through Metricool with `collaborators: []` and went live on time. Collaborators with a guest handle are still untried; David adds the collaborator, the guest tag and the Ottawa location by hand.
 
 ## The carousel (the highest-leverage deliverable)
 
@@ -193,13 +229,27 @@ Ten slides, 1080×1350, near-black, red headlines: a cover with the guest's SURN
 
 The first runs, word for word, are in `references/posting-history.md`.
 
+## When something goes wrong
+
+Each of these has happened. None of them needs a question to David unless it says so.
+
+- **Descript will not render** ("have not finished uploading"). Clips and frames wait; the copy package, the plan and the carousel text do not. Tell him in the plan, ask him to leave Descript open, and try the render again every hour or so. The thumbnail can be built from a photo meanwhile.
+- **Underlord changed the original composition.** After every job, `get_project`: the original's length must be what it was at the start (write that number in the state file). If it moved, send one job that names the original's id and its correct length and asks for the change to be undone and nothing else touched; check the length again before any more cutting.
+- **A cut comes back with a flash of the other camera, black bars, the wrong first frame or a drifting crop.** `finish.sh` stops or marks it. The repairs that need no credits are in the clips skill ("Repairing a cut without Underlord"); a crop that drifts takes the framing-fix brief in `references/examples.md`.
+- **Underlord says the credits have run out.** Stop cutting, tell David what is finished and what is not, and wait for him.
+- **The session restarts.** Read the state file. Descript compositions, Higgsfield uploads and Metricool drafts all survive; a sandbox background job usually does too. If the sandbox has been wiped (a day idle), run the install again; the finished files are on the CDN links in the state file, and a raw cut comes back with a private `publish_project` of its composition, which costs nothing.
+- **A message arrives twice.** After a restart the last request can be delivered again in the middle of the work. It is the same request: check the state file and `getScheduledPosts` before building or posting anything a second time.
+- **A post did not go out, or a clip has to change after its draft exists.** Clips skill, step 4.
+- **The YouTube link he sends does not answer 200** on the check in step 8 of the run sheet: the video is private, scheduled or mistyped. Tell him, and hold the transcript and the `Full episode:` lines until it does.
+- **A Short is live with no row in Metricool's analytics** (one of ten on episode 68): confirm it with the same check and name it to him in the results review.
+
 ## Verification — do this every time
 
 Descript mangles proper nouns constantly. **Never** publish a name straight from a transcript. Confirmed misfires so far: "NetLibby" (Netlify), "Taxify" (Taxifi), "Peter Gilligan" (Peter Gilgan), "Martin Dezza/Desza" (Martin DeSouza, handle @martindesza), Jean-Luc Boissoneault vs. Boissonneault, "529 Society" / "Five2nine" (5to9 Society, Christine Song's company), "Involt" / "Involta" (Envolta, David's first firm), "Carbon" (Karbon, the practice software), "Somure" (Saumure).
 
 Before delivering, flag for David:
 1. **Guest name spelling and handle**: critical for carousels, where the surname is on all 10 slides.
-2. **Episode number**: the highest `num` in `episodes.json` on the default branch plus one; say it is a guess so he can correct it.
+2. **Episode number**: the highest `num` in `episodes.json` on the default branch plus one (`git fetch origin claude/laidoffto8figures-website-u7z4sl && git show FETCH_HEAD:episodes.json | grep -o '"num": *[0-9]*' | grep -o '[0-9]*' | sort -n | tail -1`; the session's own branch may not have the file). The site numbers episodes in the order they went up on YouTube, so a solo episode released in between moves it: ask him to confirm, because the number is printed on every carousel slide.
 3. **Burned-in captions** for tool and brand names in any clip that mentions them.
 4. **Composition vs. source duration**, whenever the transcript came from Descript.
 5. **Any number that appears in only one place** in the transcript; attribute contested stats to the speaker ("Chris's number") rather than stating them flat.
@@ -214,7 +264,7 @@ Once the full episode is on YouTube (he sends the link, or says "I just released
 
 ## Before the first sandbox job
 
-Commit and push, then in the repo run `bash .claude/skills/podcast-with-guest/scripts/sandbox_sync.sh` and run the one command it prints with `sandbox_exec` (`timeout_seconds: 120`; it takes about half a minute). This is the one to run for a guest episode, whatever the clips skill says about the solo one: both install the clips scripts, and only this one adds the thumbnail scripts. It installs the clips scripts in `/home/user/skill/scripts` and this skill's in `/home/user/skill/guest`, verified against this checkout. The sandbox is wiped after about a day idle. `wait_for_job` with `wait_seconds: 45`, repeated.
+Commit and push, then in the repo run `bash .claude/skills/podcast-with-guest/scripts/sandbox_sync.sh` and run the one command it prints with `sandbox_exec` (`timeout_seconds: 120`; it takes about half a minute). For a guest episode run this one, not the solo skill's: both install the clips scripts, and only this one adds the thumbnail scripts. It installs the clips scripts in `/home/user/skill/scripts` and this skill's in `/home/user/skill/guest`, verified against this checkout. The sandbox is wiped after about a day idle. `wait_for_job` with `wait_seconds: 45`, repeated.
 
 ## Scripts
 
@@ -225,7 +275,7 @@ Commit and push, then in the repo run `bash .claude/skills/podcast-with-guest/sc
 | `thumb_layers.py` | Background, the three-line headline and the badge. | Recovered; `THUMB_WEIGHT=900` added for the episode 63 title (it makes the badge Black too; that is how episode 68's accepted thumbnail was built). **Without it the script draws the older, lighter title.** |
 | `thumb_compose.py` | Puts the two cut-outs on it, cleans the plant and hairline, measures the gap between type and faces. | Recovered; saves the prepared cut-outs. Added: `THUMB_MATCH_EP63=1`, `THUMB_DEGREEN_GUEST=1`, `THUMB_DEGREEN_DAVID=0`. Ran on episode 68. **Without `THUMB_MATCH_EP63=1` and explicit positions it builds the superseded Oct 23 layout**: copy the commands in `references/thumbnail.md`. |
 | `thumb_measure.py` | Prints where the two faces sit on a finished thumbnail, beside the episode 63 values. | New on Nov 30 2026; ran on episode 68. |
-| `thumb_square.py` | The 3000×3000 cover from the same cut-outs. | New on Nov 30 2026, matched to the episode 63 cover. Places by head outline, not by `THUMB_MATCH_EP63`, and ignores `THUMB_TEXT_DX`: look at the preview. |
+| `thumb_square.py` | The 3000×3000 cover from the same cut-outs. | New on Nov 30 2026, matched to the episode 63 cover. Places by head outline, not by `THUMB_MATCH_EP63`, and ignores `THUMB_TEXT_DX`: look at the preview. It reads the cut-outs that the LAST `thumb_compose.py` run prepared, so run it straight after composing the pairing he picked. |
 | `checksheets.sh` | Time-stamped contact sheets of a video. `bash checksheets.sh <video.mp4> <outdir> "" ""` gives the overview sheet of a whole recording (the two quoted lists are b-roll and card times from the solo edit: leave them empty). | A copy of the solo script; its header describes the solo use. |
 | `loudnorm2.py` | Two-pass loudness fix for a 16:9 render: `python3 loudnorm2.py <in.mp4> <out.mp4> [-14]`. | A copy of the solo script. |
 | `carousel.py` | The ten-slide carousel: the 4:5 set and PDF for LinkedIn, a separately laid-out square set for Instagram. Runs in the cloud session itself, no sandbox needed (`pip install img2pdf`). | Rebuilt Dec 1 2026 for episode 68. |
@@ -235,7 +285,7 @@ Commit and push, then in the repo run `bash .claude/skills/podcast-with-guest/sc
 - `carousel.py` was rebuilt for episode 68; David has not yet confirmed that the rebuild matches the carousels he approved on episodes 61 and 63.
 - `shorts_angle_check.py` (measured the camera-angle switches inside a Short): lost. `facecheck.py` in the clips skill covers the same check.
 - Instagram collaborators through Metricool on a guest Reel: not yet tried.
-- The Instagram clip layout (`_ig` file) and the five-hashtag Reel caption were introduced by Claude on episode 68; David posted with them and has not commented on either.
+- The Instagram clip layout (`_ig` file) and the five-hashtag Reel caption were introduced by Claude on episode 68. Four Reels went out with them, one of which became his best clip so far; he has not commented on the layout or the hashtag count in words.
 - Pushing a full guest episode to YouTube through Metricool from a compressed file: measured, started, called off (see "Posting").
 - A thumbnail built entirely from the episode's own frames has not been made since the rebuild: episode 68's used a selfie for the guest and a library frame for David because the recording could not be rendered.
 - The trailer on episode 68 was cut (33 seconds, six lines, about 41 Descript credits for the 16:9 cut alone) and then dropped before David saw it play; the format is still unapproved.
@@ -244,4 +294,14 @@ Commit and push, then in the repo run `bash .claude/skills/podcast-with-guest/sc
 
 - A cloud session works on its own branch, and new sessions read the repo's default branch (`claude/laidoffto8figures-website-u7z4sl`; there is no `main`). A change that stays on the session branch is lost to every later session.
 - After each guest episode, write down what it taught while it is fresh: what happened, on which episode and date, and the fix. Quote David where his words set a rule, and mark your own interpretations as yours. Move a "not yet proven" item out of that list once it has run.
-- Save each episode's copy file as `references/copy/lo8f-ep<NN>-copy.md` once it is live, with the carousel spec beside it. The first skill was lost with no copy kept anywhere. Episode 68's are there.
+- **Write the copy file as the episode goes**, in the scratchpad (`lo8f-ep<NN>-copy.md`: the YouTube and Spotify copy, the carousel captions, then every clip's three captions as they are posted), and send it to David as a file card whenever it changes: the scratchpad can be cleared by a restart, the card in the chat cannot. It stays out of the repo until the episode is public. Then save it as `references/copy/lo8f-ep<NN>-copy.md` with the carousel spec beside it. The first skill was lost with no copy kept anywhere. Episode 68's are there, with all ten clips as posted.
+- **Getting a change onto the default branch** from a cloud session, after it is committed and pushed on the session's own branch (no pull request: David asked for the skills to go straight there):
+  ```
+  git fetch origin claude/laidoffto8figures-website-u7z4sl
+  git checkout -q -B default-sync FETCH_HEAD
+  git cherry-pick <commit> [<commit> ...]
+  git push origin default-sync:claude/laidoffto8figures-website-u7z4sl
+  git checkout <session branch> && git branch -D default-sync
+  ```
+  Then check that the two agree: `git fetch origin claude/laidoffto8figures-website-u7z4sl && git diff --stat HEAD FETCH_HEAD -- .claude` prints nothing.
+- **Nothing private goes in.** Results are written as ranks and multiples of the median, never as counts. A guest's details stay out until the episode is public.

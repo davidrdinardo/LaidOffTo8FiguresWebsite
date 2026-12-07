@@ -15,10 +15,11 @@ Shorts 12–14 are the first ones with the tag on for the full clip; 9–11 only
 - Say the claim, not the topic: "No Good Story Starts In The Office", not "Craig on careers".
 - Numbers and names pull: $50K, $1 Billion, Matt Damon.
 - Red word = the twist or the number. One word, two at most ("$1 Billion?").
-- TikTok lines ≤ 19 characters; break at the natural pause. Three lines are fine when two overflow ("INNOVATORS, IMITATORS" was too wide).
+- TikTok lines of about 13 characters at most (a box may be 840 px wide since Dec 1 2026, and `hookstyle.py` stops on a wider one); break at the natural pause and use three or four lines. The two-line hooks in the tables on this page were made before that limit and would be split today: "THE CORPORATE / LADDER IS / TERRIBLE".
 - The title should still make sense to someone who never plays the sound.
 
 ## Caption copy that was used
+These show the voice. The hashtag sets are older than the rule in SKILL.md, step 4, which is the one to follow.
 TikTok (Short 13): "You checked every box. Now what? No good story starts with 'I was in the office at 9:30.' Craig Gauthier on Laid Off to 8 Figures. #mindset #entrepreneur #career #motivation #podcast"
 
 YouTube (Short 13): "You checked every box. School, house, family, career. Now what? Craig Gauthier on the people who followed the guide they were handed and are now asking whether they have any stories. No good story starts with 'I was in the office at 9:30.'" + blank line + "Full episode: https://youtu.be/7wCXH1C-47A" + blank line + "#LaidOffTo8Figures #Entrepreneurship #Mindset #RulesOptional #Shorts"
