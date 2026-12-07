@@ -3,6 +3,8 @@
 usage: python3 facecheck.py <file.mp4> [t0 t1]     (t0 t1 = optional window in seconds to report on its own, e.g. a side-camera stretch)
 Prints the eye line (x, y as % of the frame) and the eye-to-mouth distance (% of frame height) overall, per 4 s block, and for the window.
 The eye-to-mouth distance should stay within about 5 % across the clip; a block that drops 10-15 % is a wider camera angle that needs its own framing.
+A block is marked LOOK when the eyes sit outside 45-55 % across or 16-24 % from the top, or when the face is 10 % bigger or smaller than
+in the clip as a whole. It is a prompt to look at the sheet, not a failure: finish.sh runs this on every cut and carries on.
 """
 import cv2, sys, subprocess, numpy as np
 p = sys.argv[1]; win = (float(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) > 3 else None
@@ -16,7 +18,11 @@ for i in range(n):
     rows.append((i / 5, (r[4] + r[6]) / 2 / 5.4, (r[5] + r[7]) / 2 / 9.6, ((r[11] + r[13]) / 2 - (r[5] + r[7]) / 2) / 9.6))
 a = np.array(rows)
 if not len(a): sys.exit('no face found')
-def line(name, c): print('%s eyes (%.1f, %.1f)  eye-to-mouth %.2f  n=%d' % (name, np.median(c[:, 1]), np.median(c[:, 2]), np.median(c[:, 3]), len(c)))
+ALL = float(np.median(a[:, 3]))
+def line(name, c):
+    x, y, m = np.median(c[:, 1]), np.median(c[:, 2]), np.median(c[:, 3])
+    why = [w for w, bad in (('across', not 45 <= x <= 55), ('height', not 16 <= y <= 24), ('face size', abs(m / ALL - 1) > 0.10)) if bad]
+    print('%s eyes (%.1f, %.1f)  eye-to-mouth %.2f  n=%d%s' % (name, x, y, m, len(c), '   LOOK: ' + ', '.join(why) if why else ''))
 line('whole clip  ', a)
 for t0 in np.arange(0, a[:, 0].max(), 4.0):
     c = a[(a[:, 0] >= t0) & (a[:, 0] < t0 + 4)]

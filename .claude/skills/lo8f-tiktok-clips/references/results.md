@@ -54,5 +54,5 @@ What it showed:
 
 Tests for the next batch (one per platform):
 - **Instagram:** give the slot to the clip closest to the reference and write its hook as a confession in the first person. Confirmed if it passes 5 times the median.
-- **TikTok:** open at least two clips with a first-person confession about money, posted at the same hour as two statistic hooks. Confirmed if the confessions lead again.
+- **TikTok:** take two clips about money in the owner's own pocket, open one with a first-person confession and the other with a statistic, and post them at the same hour on consecutive days (say so in the proposed times: it is the one exception to spreading clips across the day). The remaining clips are free. With five clips or more, two of each. Confirmed if the confession leads again.
 - **YouTube Shorts:** title every Short with two numbers set against each other where the clip has them. Confirmed if those titles take the top half again.

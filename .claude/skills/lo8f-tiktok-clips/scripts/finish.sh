@@ -4,7 +4,9 @@
 # The Descript cut must carry NO captions and NO text layers: this script adds the captions, the hook title and the tag.
 # Produces <key>_tt.mp4, <key>_yt.mp4 and <key>_ig.mp4 (TikTok, YouTube Shorts, Instagram Reel; captions from 3.0 s, hook over 0-3.0 s, tag for the whole clip, audio at about -14 LUFS),
 # plus <key>_cuts.jpg, <key>_sheet.jpg and <key>_ytsheet.jpg (YouTube frames, then Instagram frames). It does NOT upload: look at the sheets first, then run put.sh.
-# Stops with an error when any part of the cut is letterboxed or flashes another camera (framecheck.py; look at <key>_cuts.jpg), when the reference text does not match the audio, or when the loudness misses the target.
+# Stops with an error when any part of the cut is letterboxed, flashes another camera or cuts inside its first or last second (framecheck.py; look at <key>_cuts.jpg),
+# when the reference text does not match the audio, or when the loudness misses the target. FRAMECHECK_OK=1 in front of the command accepts a flash or an end cut after a look; never bars.
+# Also prints, without stopping: every word where the reference and the audio differ (captions.py), where the face sits in each 4 s block (facecheck.py) and the echo strength.
 set -e; K=$1; SRC=$2; HERE="$(cd "$(dirname "$0")" && pwd)"; cd "${3:-/home/user/shorts}"
 case "$SRC" in http*) curl -sL -o ${K}_raw.mp4 "$SRC";; *) [ "$SRC" -ef ${K}_raw.mp4 ] || cp "$SRC" ${K}_raw.mp4;; esac
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 ${K}_raw.mp4)
@@ -39,4 +41,5 @@ for s in (5,20):
     ac=np.correlate(seg,seg[:n-ml],mode='valid'); ac=ac/ac[0]; lags=np.arange(len(ac))/sr*1000; m=(lags>30)&(lags<90); i=np.argmax(ac[m])
     print('echo t=%d lag %.1f ms strength %.3f  (clean < 0.15, echo > 0.3)'%(s,lags[m][i],ac[m][i]))
 PY
-echo "FINISHED $K: view ${K}_cuts.jpg, ${K}_sheet.jpg and ${K}_ytsheet.jpg, then put.sh $K"
+python3 "$HERE/facecheck.py" ${K}_raw.mp4 || echo "facecheck could not run: look at the framing on the sheets"
+echo "FINISHED $K: read the CHECK and LOOK lines above, view ${K}_cuts.jpg, ${K}_sheet.jpg and ${K}_ytsheet.jpg, and only then run put.sh $K (as its own command)"
