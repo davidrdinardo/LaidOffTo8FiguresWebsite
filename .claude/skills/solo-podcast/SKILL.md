@@ -103,7 +103,7 @@ Write one file, `lo8f-ep<NN>-copy.md`, and send it with `SendUserFile`. Formats 
 
 ## 5. Shorts
 
-Hand over to `lo8f-tiktok-clips`: three by default, more only if the length supports it. Every Short, Reel and TikTok runs about 30 seconds (David, Nov 18 2026); state the planned length of each in the plan. Give it the camera stretches and framing numbers from step 1. The cuts go in the same Descript project, one Underlord job at a time, and each can run while the previous one publishes; a single-piece Short took about a minute and 12–16 credits. Use `/home/user/ep<NN>/shorts` as the work folder (third argument of `finish.sh`, second of `put.sh`). Leave the "Full episode:" line out of the YouTube Shorts drafts until the link exists, so a placeholder can never go live.
+Hand over to `lo8f-tiktok-clips` (read its `references/results.md` first: it records what has worked on each platform): three by default, more only if the length supports it. Every Short, Reel and TikTok runs about 30 seconds (David, Nov 18 2026); state the planned length of each in the plan. Give it the camera stretches and framing numbers from step 1. The cuts go in the same Descript project, one Underlord job at a time, and each can run while the previous one publishes; a single-piece Short took about a minute and 12–16 credits. Use `/home/user/ep<NN>/shorts` as the work folder (third argument of `finish.sh`, second of `put.sh`). Leave the "Full episode:" line out of the YouTube Shorts drafts until the link exists, so a placeholder can never go live.
 
 ## 6. Drafts, approval, posting (Metricool brand 7590780, America/Toronto)
 
@@ -121,6 +121,8 @@ Hand over to `lo8f-tiktok-clips`: three by default, more only if the length supp
 - Publish the transcript, following "Website transcript from a cloud session" in `references/recipe.md`. In short: replace any generic-only names first, commit `transcripts/<videoId>.json` in a separate worktree at the head of the default branch, push it there, then trigger the "Sync YouTube episodes" workflow so the page appears within a minute. The workflow's own schedule ran five hours after episode 65 went live. Confirm the live page from the sandbox with `curl`.
 
 **Second check-in, after the last post:** every post shows `PUBLISHED` with a `publicUrl`. On episode 65 only the long-form had a check-in and the Shorts were confirmed a day later. If a post failed, report its `detailedStatus` and ask; recreating it blind risks a double post.
+
+**Third check-in, three days after the last post: the results review.** Follow `lo8f-tiktok-clips`, step 7: pull the Reels, TikTok and Shorts numbers from Metricool, compare each platform with itself, add the entry to that skill's `references/results.md` and send David the short per-platform review with the one change planned for the next batch (David, Dec 7 2026: "always check the results so we can keep on tweaking the clip"). Schedule it with the other two check-ins.
 
 **Final report:** what is live with links, what is still scheduled, the loudness numbers, credits used, anything that failed, and the list only David can do: Spotify upload (give him the link to the loudness-fixed file, not the Descript export, and tell him to download it soon), LinkedIn post, pinned comment and "Related video" on each Short in YouTube Studio, Ottawa location and the "Comment EPISODE" auto-reply on the Reel, TikTok bio link, deleting any duplicate Descript project.
 

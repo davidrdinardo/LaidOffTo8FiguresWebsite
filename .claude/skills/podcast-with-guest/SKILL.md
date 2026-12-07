@@ -189,6 +189,7 @@ Ten slides, 1080×1350, near-black, red headlines: a cover with the guest's SURN
   - When he publishes from Descript, tell him the recording's loudness if it is far below -14 LUFS, so he can turn on Studio Sound or raise the level.
 - **After the full episode is live** he sends the link. Put the id into `Full episode: https://youtu.be/<id>` on the YouTube Shorts drafts and use it for the website transcript.
 - After the scheduled time, `getScheduledPosts` shows each post's `status`; report a link only when it reads `PUBLISHED` with a `publicUrl`.
+- **Three days after the last clip, review the results on each platform** (`lo8f-tiktok-clips`, step 7, and its `references/results.md`): schedule that one-off check-in when the clips go live. David, Dec 7 2026: "always check the results so we can keep on tweaking the clip to see what resonates with the users on each specific platform". Read that file before choosing the clips for the next episode.
 
 The first runs, word for word, are in `references/posting-history.md`.
 
