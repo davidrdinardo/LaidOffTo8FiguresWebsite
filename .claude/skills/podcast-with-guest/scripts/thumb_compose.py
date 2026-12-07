@@ -150,6 +150,6 @@ if os.path.exists('text_boxes.json'):
         cols = np.where(masks['david'][b[1]:b[3] + 1, :].any(0))[0]; gr = cols[0] - b[2] if len(cols) else 9999
         worst = min(worst, gl, gr)
         print(f'gap "{e["line"]}": guest {gl}px, David {gr}px')
-    print(f'min gap {worst}px -> ' + ('OK' if worst >= MIN_GAP else f'TOO CLOSE (spec >= {MIN_GAP}px): shrink the text width or push the faces out'))
+    print(f'min gap {worst}px -> ' + ('OK' if worst >= MIN_GAP else f'TOO CLOSE (spec >= {MIN_GAP}px): move the type with THUMB_TEXT_DX toward the side with more room, then shrink the text width (with THUMB_MATCH_EP63=1 the face positions are fixed)'))
 else:
     print('text_boxes.json missing -- run thumb_layers.py first; gap check skipped')

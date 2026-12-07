@@ -10,6 +10,7 @@ src = sys.argv[1]; t0 = float(sys.argv[2]); t1 = float(sys.argv[3]) if len(sys.a
 sr = 16000
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(t0), '-t', str(t1 - t0), '-i', src, '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True).stdout
 x = np.frombuffer(raw, np.float32); worst = 0.0
+if len(x) < sr * 4: sys.exit(f'no audio read from {src} between {t0} and {t1} s (wrong path, or the stretch is past the end): nothing was measured')
 for s in range(0, max(1, int(len(x) / sr) - 3), 8):
     seg = x[s * sr:(s + 8) * sr]
     if len(seg) < sr * 4: continue

@@ -67,7 +67,7 @@ print(' '.join(f'{w}@{t:.1f}' for w, t in zip(ref, start)))
 if diffs:
     print(f'CHECK {len(diffs)} place(s) where the reference and the audio differ (the caption will show the reference):')
     for at, r, h in diffs:
-        print(f'  at {at:.1f} s  reference: {r or "(nothing)"!r}  heard: {h or "(nothing)"!r}')
+        print(f'CHECK  at {at:.1f} s  reference: {r or "(nothing)"!r}  heard: {h or "(nothing)"!r}')
 else:
     print('reference and audio agree word for word')
 json.dump([[round(t, 2), w] for w, t in zip(ref, start)], open(f'{key}_words.json', 'w'))

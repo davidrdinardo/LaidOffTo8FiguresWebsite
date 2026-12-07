@@ -53,4 +53,4 @@ if bad and os.environ.get('FRAMECHECK_OK') == '1':
     print(f'{p}: accepted by FRAMECHECK_OK=1 after a look: ' + '; '.join(bad))
 elif bad:
     sys.exit(f'{p}: ' + '; '.join(bad) + '. Look at the frames, fix the cut, then caption. If the frames show the right speaker on both sides of every cut, run again with FRAMECHECK_OK=1.')
-print(f'{p}: fills the frame, no flashes')
+print(f'{p}: fills the frame' + ('' if bad else ', no flashes, no cut near either end'))

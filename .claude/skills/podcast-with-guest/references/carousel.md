@@ -38,7 +38,7 @@ images, and a file with the LinkedIn caption and first comment.
 
 ## The spec as it stood on Oct 26 2026 (word for word)
 
-History, kept for the rules that were learned. Where it differs from the top of this file or from `scripts/carousel.py`, the script wins: the script now takes a spec file (there is nothing to edit at its top), draws upright pure-white body text at twice the size, and uses the Liberation fonts with DejaVuSerif-Bold for the cover. `thumb/twoshot.py`, named below for the no-selfie route, was not recovered: build that two-shot by hand from the `*_prep.png` cut-outs with the numbers given.
+History, kept for the rules that were learned. Where it differs from the top of this file or from `scripts/carousel.py`, the script wins: the script now takes a spec file (there is nothing to edit at its top), draws upright pure-white body text at twice the size, and uses the Liberation fonts with DejaVuSerif-Bold for the cover. `thumb/twoshot.py`, named below for the no-selfie route, was not recovered and is no longer needed: `thumb_frames.py band` (top of this file) makes the two-person photo.
 
 ### The carousel (the highest-leverage deliverable)
 
