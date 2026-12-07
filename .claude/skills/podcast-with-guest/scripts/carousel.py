@@ -18,6 +18,8 @@ Two sets are laid out separately, not scaled from one another:
 spec.json (keep it OUTSIDE the repo until the episode is public):
 { "ep": 68, "first": "First", "surname": "SURNAME", "footer": "FIRST SURNAME × DAVID DINARDO",
   "band": "selfie_band.jpg",            two faces, about 2:1 wide; cropped to the cover band
+  "band_instagram": "band_square.jpg",  optional: a 2.5:1 photo for the square cover only, heads in its top 60 % (the square
+                                        cover shows a shallower strip, and the name covers its lower third)
   "closeup": "guest_closeup.jpg",       4:5 portrait of the guest for the odd slides
   "lead_red": ["line 1", "line 2"], "lead_white": ["line 3", "line 4"],     about 44 characters a line
   "lessons": [{"head": "Headline", "body": "Paragraph.\\n\\nNext paragraph."}, ... 8 of them],
@@ -98,7 +100,8 @@ def render(square):
     slides = []
     # ---- cover
     im = Image.new('RGB', (W, H), BG)
-    im.paste(faded(spec['band'], (W, band_h), 0.78, 0.10, 0.42, (0.5, 0.12 if square else 0.30)), (0, 104 * S))   # square crops the band's height: keep the tops of the heads
+    band = spec.get('band_instagram', spec['band']) if square else spec['band']
+    im.paste(faded(band, (W, band_h), 0.78, 0.10, 0.42, (0.5, 0.12 if square else 0.30)), (0, 104 * S))   # square crops the band's height: keep the tops of the heads
     d = ImageDraw.Draw(im); y = 104 * S + band_h - 112 * S
     d.text((M, y), spec['first'], font=font(SERIF_I, 70), fill=WHITE); y += 84 * S
     size = cover_max
