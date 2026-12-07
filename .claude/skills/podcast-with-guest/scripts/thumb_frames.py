@@ -3,7 +3,7 @@
 usage:
   python3 thumb_frames.py sheet    <full.mp4> <start s> <end s> <step s> <sheet.jpg>
         A time-stamped contact sheet of a stretch, to choose moments by eye (guest mid-sentence, David listening with a
-        hand at his temple). Keep it to about 40 frames; the sheet is written under 300 KB so it fits image_paths.
+        hand at his temple). Keep it to about 40 frames; the sheet is written under 240 KB, so two fit one image_paths call.
   python3 thumb_frames.py crop     <full.mp4> <t s> <out.png>
         The sharpest frame within 0.4 s of t (sharpness measured inside the face, found with the face model), cropped
         800x760 around head and shoulders: the input the thumbnail recipe expects for upscale_image. Prints the time it
@@ -74,16 +74,17 @@ if cmd == 'sheet':
     for t in times:
         im = grab(src, t)
         if im is None: continue
-        im = cv2.resize(im, (384, 216))
-        cv2.rectangle(im, (0, 0), (118, 26), (0, 0, 0), -1)
-        cv2.putText(im, f'{t:.1f}s', (5, 19), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 1, cv2.LINE_AA)
+        im = cv2.resize(im, (320, 180), interpolation=cv2.INTER_AREA)
+        cv2.rectangle(im, (0, 0), (104, 24), (0, 0, 0), -1)
+        cv2.putText(im, f'{t:.1f}s', (4, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
         tiles.append(im)
+    if not tiles: sys.exit('no frames in that stretch')
     cols = 6; blank = np.zeros_like(tiles[0])
     rows = [np.hstack((tiles[i:i + cols] + [blank] * cols)[:cols]) for i in range(0, len(tiles), cols)]
     sheet = np.vstack(rows)
-    for q in (72, 60, 50, 40):
+    for q in (70, 60, 50, 42, 34, 28):                          # under 240 KB, so two sheets fit one image_paths call
         cv2.imwrite(out, sheet, [cv2.IMWRITE_JPEG_QUALITY, q])
-        if os.path.getsize(out) < 300_000: break
+        if os.path.getsize(out) < 240_000: break
     print(f'wrote {out}: {len(tiles)} frames from {t0} to {t1} s every {step} s, {os.path.getsize(out) // 1024} KB')
 elif cmd == 'crop':
     src, t, out = sys.argv[2], float(sys.argv[3]), sys.argv[4]
