@@ -14,6 +14,15 @@ the closing quote is the guest's sticky-note answer. Delivered: the PDF, a zip o
 captions file (LinkedIn document title, caption, first comment; Instagram caption with five hashtags). **David has not
 yet said whether this rebuild matches the episode 61 and 63 look**: if he corrects it, change the script and note it here.
 
+**No selfie: both photos from the recording** (tested Dec 7 2026 on the episode 68 recording; the cover came out looking
+like a real two-shot). With the recording in the sandbox as `full.mp4` and `T=/home/user/skill/guest/thumb_frames.py`:
+`python3 $T crop full.mp4 <t> pick/david.png` and `... pick/guest.png` (the same crops the thumbnail uses, or new ones with
+both looking toward the other person), then `python3 $T band pick/david.png pick/guest.png pick/band.jpg` puts them side
+by side with a soft seam, in the order the two sat so that both look toward the middle (about 2:1, 150 KB), and
+`python3 $T closeup full.mp4 <t> pick/closeup.jpg` cuts the 864x1080 portrait of the guest for the odd slides (eyes open,
+looking toward the host). Both come back through `image_paths` in one call. This replaces `thumb/twoshot.py`, which was
+lost. A wide two-shot frame is no use for the cover: the faces are about 100 px wide.
+
 **Getting the photos and delivering the files.** The script runs in the cloud session, but the photos start in the Higgsfield sandbox (the selfie band, a frame of the guest cropped from the recording). Save each as a JPEG under 512 KiB there, return it through `sandbox_exec` `image_paths` (one or two per call), and copy it from the session's `tool-results` folder next to the spec. The PDF, the two zips of slides, the preview sheets and the captions file go to David with `SendUserFile`. He posts both carousels by hand: LinkedIn through "Add a document", Instagram by uploading the ten squares in order.
 
 ## Episode 63, the newest approved carousel (Oct 29-30 2026)

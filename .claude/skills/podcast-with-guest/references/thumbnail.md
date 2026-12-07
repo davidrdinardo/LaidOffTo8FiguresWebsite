@@ -37,9 +37,25 @@ first part wins.
   composing the pairing he picked, not after a later experiment with other frames.
 - **Scripts live in the repo now** and are installed by `sandbox_sync.sh` into `/home/user/skill/guest/`. Where the text
   below says `scripts/thumb_….py` or "copy them in with a heredoc", use that folder instead.
-- **The whole recording is easier to get than it was.** Step 1 below fetches HLS segments one by one. On episode 63 the full
-  1080p file was simply downloaded into the sandbox (`curl -sL` on the publish `download_url`; it ended up as a 6835 s
-  `full.mp4`). Try that first; fall back to segments if the download is cut off.
+- **Frames come from one file now, with `thumb_frames.py`** (tested end to end on the episode 68 recording, Dec 7 2026;
+  steps 1 and 2 of the old recipe below, with their HLS segments, are history). `publish_project` the original
+  composition at 1080p, private (about nine minutes for 64 minutes of video), then in the sandbox, as a background job:
+  `mkdir -p /home/user/epNN && cd /home/user/epNN && curl -sL -o full.mp4 '<download_url>'` (5.3 GB arrived in about a
+  minute). Then, with `T=/home/user/skill/guest/thumb_frames.py`:
+  1. `bash /home/user/skill/guest/checksheets.sh full.mp4 check '' ''` writes `check/overview.jpg`, one stamped frame every
+     minute or so of the whole recording (eight seconds to make). It shows which stretches are on the guest's camera, which
+     on David's, and where the wide two-shot is.
+  2. `python3 $T sheet full.mp4 <start> <end> 3 pick/guest_sheet.jpg` and the same for a stretch of David: about forty
+     stamped frames each, both sheets in one `image_paths` call. Choose the moments by eye (what to look for is in step 2
+     of the old recipe: the guest mid-sentence, David listening).
+  3. `python3 $T crop full.mp4 <t> pick/guest.png` takes the sharpest frame within 0.4 s of that time and cuts the 800x760
+     head-and-shoulders crop that `upscale_image` expects. **Look at the crop**: the sharpest frame was a blink on the first
+     test. Give another time, or add `exact` to take the frame at exactly that time. Make two picks per person (pairings A
+     and B). A face in these medium shots is about 220 px wide, so it needs the upscaler.
+  From there the recipe is unchanged: upload the crops, `upscale_image`, `remove_background`, `thumb_layers.py`,
+  `thumb_compose.py`. Those steps last ran on episode 68 from a crop of the same kind; the Dec 7 test stopped at the crops
+  so as not to spend credits. `thumb_sharpest.py` still works (it ran on Dec 7) but assumes the face is in the middle of the
+  frame; `thumb_frames.py` finds the face itself.
 - **The plant can be behind either person.** The cleanup below runs on David's cut-out. On episode 63 the plant sat behind
   the guest: `THUMB_DEGREEN_GUEST=1` in front of the `thumb_compose.py` command runs the same cleanup on the guest.
 - **Mirroring is per frame, not a rule.** The 1 1 in the example mirrored both episode 61 frames so they faced inward. Look
