@@ -92,11 +92,11 @@ JPEG through sandbox_exec image_paths and SendUserFile it (references/thumbnail.
 
 ## What was changed in this sheet since Oct 16 2026 (the lines above already say the new thing)
 
-- **Shorts titles**: hook only, never the guest's name first. SKILL.md has the reason and the channel numbers; it overrides the "Guest: Quoted Hook" line above.
+- **Shorts titles**: hook only, never the guest's name first. SKILL.md has the reason. (The sheet used to say "Guest: Quoted Hook".)
 - **Frame-one hook**: the burned-in title is now the two looks in the `lo8f-tiktok-clips` skill (approved Nov 1 2026), not caps under 8 words.
 - **Clip length**: about 30 seconds on every network (David, Nov 18 2026).
 - **Spotify art**: since episode 63 David also gets a 3000x3000 square cover.
 - **Instagram**: Reels now go through Metricool as drafts; the Ottawa location is still added by hand.
-- **Hashtags on Instagram**: five, not ten, on Reels and carousels since episode 68 (Dec 2026). SKILL.md has the reason; it overrides the counts above.
+- **Hashtags on Instagram**: five, not ten, on Reels and carousels since episode 68 (Dec 2026). SKILL.md has the reason. (The sheet used to say ten.)
 - **Clips ship as three files** (TikTok, YouTube Shorts, Instagram Reel), not a pair: the Reel has its own layout.
 - **Instagram carousel**: its own square layout from `carousel.py`, with a "Comment EPISODE" close.

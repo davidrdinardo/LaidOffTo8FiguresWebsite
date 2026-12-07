@@ -9,7 +9,9 @@ first part wins.
 - **Two kinds of choice, two kinds of name.** *Headline options* are numbered (Headline 1, 2, 3) and shown first, as quick
   previews on any pair of cut-outs. *Frame pairings* are lettered: A is the guest mid-sentence with David listening, a hand
   at his temple (his pick on episodes 61 and 68); B is the guest laughing with David looking at the camera. Files are named
-  `lo8f-epNN-thumbnail-A.jpg` and `-B.jpg`. Settle the headline first, then show A and B with that headline.
+  `lo8f-epNN-thumbnail-A.jpg` and `-B.jpg`. The headline is settled in the plan message, before anything is built; A and
+  B are then both built with it and both go into the approval message, A recommended. Do not stop the build to ask.
+  Compose A last (or again) before `thumb_square.py`, so the cover carries A's faces; rebuild it if he picks B.
 - **Text width: one rule.** Start at 0.40, where lines of up to 11 characters land at 126 px. When the longest line has 12
   or 13 characters the type comes out smaller: raise the width in steps (0.42, 0.44, 0.47) until it is at least 110 px,
   read the gap print after each (every gap 60 px or more), and move the block toward the side with more room with
@@ -42,6 +44,7 @@ first part wins.
   composition at 1080p, private (about nine minutes for 64 minutes of video), then in the sandbox, as a background job:
   `mkdir -p /home/user/epNN && cd /home/user/epNN && curl -sL -o full.mp4 '<download_url>'` (5.3 GB arrived in about a
   minute). Then, with `T=/home/user/skill/guest/thumb_frames.py`:
+  0. `mkdir -p pick` (the commands below write there; `thumb_frames.py` also makes the folder itself).
   1. `bash /home/user/skill/guest/checksheets.sh full.mp4 check '' ''` writes `check/overview.jpg`, one stamped frame every
      minute or so of the whole recording (eight seconds to make). It shows which stretches are on the guest's camera, which
      on David's, and where the wide two-shot is.

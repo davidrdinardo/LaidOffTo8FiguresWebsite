@@ -33,6 +33,8 @@ def yt_overlay(lines, red_word, out, size=118, y_center=None):
     total = lh * len(lines); y = int(H * y_center - total / 2)
     sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
     reds = red_word if isinstance(red_word, (list, tuple, set)) else [red_word]
+    reds = {w.strip(',.!?:') for r in reds for w in r.split()}       # a phrase ('$1 Billion') colours each of its words
+    if not any(w.strip(',.!?:') in reds for ln in lines for w in ln.split(' ')): print(f'WARNING: no word of the title matches the red word(s) {sorted(reds)}: the title will be all white')
     for ln in lines:
         words = ln.split(' '); widths = [d.textlength(w + ' ', font=f) for w in words]
         tw = sum(widths) - d.textlength(' ', font=f); x = (W - tw) / 2

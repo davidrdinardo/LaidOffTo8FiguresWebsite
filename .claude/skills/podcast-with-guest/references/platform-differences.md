@@ -1,4 +1,6 @@
-# LinkedIn vs. Instagram — same slides, different everything else
+# LinkedIn vs. Instagram — same story, different everything else
+
+Since episode 68 the two carousels are also laid out separately: LinkedIn gets the 4:5 slides as a PDF, Instagram its own ten 1080×1080 squares with a "Comment EPISODE" close (`carousel.py` writes both). The text of the lessons is the same.
 
 Read this when packaging a carousel or clip for both platforms, or when David asks
 whether the format differs.
@@ -7,7 +9,7 @@ whether the format differs.
 
 | | LinkedIn | Instagram |
 |---|---|---|
-| File | The **PDF** as a document post | The **10 JPEGs** as a multi-image post |
+| File | The **PDF** as a document post | The **10 square JPEGs** (the `instagram/` set) as a multi-image post |
 | Path | Start a post → "+" → "Add a document" | Create → select all 10, shift-click 01→10 |
 | Fails when | Dragged into composer, or photo button used | PDF uploaded (unsupported entirely) |
 | Extra field | Document title (make it a hook, not a filename) | — |
@@ -25,7 +27,7 @@ whether the format differs.
 
 ## Constant across both
 
-The slides, the core story, and the episode as the destination.
+The eight lessons, the core story, and the episode as the destination.
 
 ## Video
 

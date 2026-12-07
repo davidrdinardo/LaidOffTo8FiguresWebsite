@@ -1,7 +1,7 @@
 """Square 3000x3000 cover in the guest-thumbnail style, for the Spotify upload.
 
 Usage (in the Higgsfield sandbox, cwd = the thumb folder, AFTER thumb_compose.py):
-    python3 thumb_square.py "Every Rule" "You Follow" "Is Optional" 2 lo8f-epNN-spotify-cover.jpg
+    python3 thumb_square.py 'Every Rule' 'You Follow' 'Is Optional' 2 lo8f-epNN-spotify-cover.jpg     (single quotes, as for thumb_layers.py)
 Arguments: the same three lines and 0-based index of the red-bar line given to thumb_layers.py, then the output JPEG.
 Reads guest_prep.png and david_prep.png, the cleaned, mirrored and graded cut-outs thumb_compose.py leaves behind, so the
 faces are exactly the ones on the 16:9 thumbnail. THUMB_WEIGHT is honoured the same way as in thumb_layers.py.

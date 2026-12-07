@@ -191,7 +191,7 @@ Content: copy these pieces of the original recording into the new composition, i
 Piece 1 (<speaker>) — "<first words> ... <last words>"
 Piece 2 (<speaker>) — "<...>"
 ...
-Cleanup inside the pieces only: remove filler words and false starts; mute the other person's short interjections ("Yeah", "Right", "Mm"); shorten any pause of 0.6 s or longer to about 0.3 s. Do not cut any real words. Target length 28–33 s; tell me the duration, and if it is over 35 s tell me which piece could be dropped. Do not trim it yourself.
+Cleanup inside the pieces only: remove filler words and false starts; CUT (remove from the timeline, do not merely mute) the other person's short interjections ("Yeah", "Right", "Mm"); shorten any pause of 0.6 s or longer to about 0.3 s. Do not cut any real words. Target length 28–33 s; tell me the duration, and if it is over 35 s tell me which piece could be dropped. Do not trim it yourself.
 Framing: the camera video must FILL the whole canvas, no black bars. On every piece the frame is a static crop on the person who is speaking, centred and tight (hair top about 8–10 % from the top, chin about 42 %); the other person must not be in the frame. If the picture changes camera angle inside a piece, split there and set the crop for that part so the speaker stays the same size and centred. Read the crop values back per piece.
 Audio: Studio Sound on at 70 %.
 Do NOT add captions, titles, text layers, music, b-roll or transitions. Do not publish.
@@ -245,8 +245,10 @@ One message. Links go on lines of their own so none can be missed.
 ```
 Episode <NN> with <Guest> is ready and sitting in Metricool as drafts. Nothing is live.
 
-Thumbnail ("<Line 1>" / "<Line 2>" / "<Line 3>"): attached, and <CloudFront link>
-Square cover for Spotify: attached, and <CloudFront link>
+Thumbnail ("<Line 1>" / "<Line 2>" / "<Line 3>"), two versions, both attached. I would use A.
+ A (<Guest> mid-sentence, you listening): <CloudFront link>
+ B (<Guest> laughing, you looking at the camera): <CloudFront link>
+Square cover for Spotify (made from A; I redo it if you pick B): attached, and <CloudFront link>
 Trailer (<seconds> s): TikTok <link> · YouTube <link>
 Clip 1, <hook> (<seconds> s, <speaker>): TikTok <link> · YouTube <link> · Instagram <link>
 Clip 2, ...
@@ -299,7 +301,7 @@ episode 64; the guest clips of episodes 61 and 63 went out with the same fields.
 
 - YouTube Short: `providers [{"network": "youtube"}]`, `text` = the description, `youtubeData {"title": "<Hook In Title Case>", "type": "short", "privacy": "public", "tags": [...], "category": "EDUCATION", "madeForKids": false}`, `videoCoverMilliseconds 1000` (or a later clean frame).
 - TikTok: `providers [{"network": "tiktok"}]`, the TikTok render, `tiktokData {"disableComment": false, "disableDuet": false, "disableStitch": false, "privacyOption": "PUBLIC_TO_EVERYONE", "commercialContentThirdParty": false, "commercialContentOwnBrand": false, "title": "<hook as a sentence>", "autoAddMusic": false, "photoCoverIndex": 0}`.
-- Reel: `providers [{"network": "instagram"}]`, the clip's `_ig` file, `instagramData {"type": "REEL", "collaborators": [], "showReelOnFeed": true}`, caption with five hashtags. Three Reels went out this way on episode 68. Sending collaborator handles (`[{"username": "laidoffto8figures"}, {"username": "<guest handle>"}]`) has never been tried through Metricool; David adds the collaborator, the guest tag and the Ottawa location by hand after it is live.
+- Reel: `providers [{"network": "instagram"}]`, the clip's `_ig` file, `instagramData {"type": "REEL", "collaborators": [], "showReelOnFeed": true}`, `videoCoverMilliseconds 1000` (or a later clean frame, as on the Short), caption with five hashtags. Four Reels went out this way on episode 68. Sending collaborator handles (`[{"username": "laidoffto8figures"}, {"username": "<guest handle>"}]`) has never been tried through Metricool; David adds the collaborator, the guest tag and the Ottawa location by hand after it is live.
 
 The reply gives each post an `id` and a `uuid` and replaces `media` with a `static.metricool.com` copy. To release or change
 a post, call `updateScheduledPost` with that `id` and `uuid` and the whole body again (`draft false` to release). Every
@@ -324,7 +326,7 @@ branch, so the commit is made in a separate worktree:
 5. `node scripts/sync-youtube.mjs --offline`, then
    ```
    git add transcripts/<id>.json episodes/ index.html sitemap.xml
-   git commit -m "Transcript + summary for EP <NN>: <title>"
+   git commit -m 'Transcript + summary for EP <NN>: <title>'      # single quotes: a title with $25M in double quotes loses the amount
    git push origin HEAD:claude/laidoffto8figures-website-u7z4sl
    cd <repo> && git worktree remove --force <scratchpad>/site
    ```

@@ -3,7 +3,7 @@
 Usage (in the Higgsfield sandbox, cwd = the thumb folder):
     python3 thumb_layers.py '$25 Million' 'Raised With' 'No VCs' 2 0.42     (single quotes: in double quotes the shell eats $25)
 Arguments: three lines, 0-based index of the line on the red bar, max text width
-as a fraction of the frame width (spec: 0.42 -- keeps the type clear of the faces).
+as a fraction of the frame width (start at 0.40 with THUMB_WEIGHT=900; the rule for longer lines is in references/thumbnail.md).
 Writes bg.png (1920x1080 near-black with radial falloff), text.png (RGBA type
 layer with badge), text_boxes.json (per-line boxes for the gap check in
 thumb_compose.py) and prev_text.jpg; prints the font size and block bounds.

@@ -67,6 +67,12 @@ def window(im, cx, top, w, h):
     return im[y0:y0 + h, x0:x0 + w], (x0, y0)
 
 
+def save(path, im, params=None):
+    """cv2.imwrite returns False instead of raising (a missing folder, a bad extension): make the folder and stop on failure."""
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    if not cv2.imwrite(path, im, params or []): sys.exit(f'could not write {path}')
+
+
 cmd = sys.argv[1] if len(sys.argv) > 1 else ''
 if cmd == 'sheet':
     src, t0, t1, step, out = sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), sys.argv[6]
@@ -85,7 +91,7 @@ if cmd == 'sheet':
     rows = [np.hstack((tiles[i:i + cols] + [blank] * cols)[:cols]) for i in range(0, len(tiles), cols)]
     sheet = np.vstack(rows)
     for q in (70, 60, 50, 42, 34, 28):                          # under 240 KB, so two sheets fit one image_paths call
-        cv2.imwrite(out, sheet, [cv2.IMWRITE_JPEG_QUALITY, q])
+        save(out, sheet, [cv2.IMWRITE_JPEG_QUALITY, q])
         if os.path.getsize(out) < 240_000: break
     print(f'wrote {out}: {len(tiles)} frames from {t0} to {t1} s every {step} s, {os.path.getsize(out) // 1024} KB')
 elif cmd == 'crop':
@@ -94,18 +100,19 @@ elif cmd == 'crop':
     if w < 150: print(f'WARNING: the face is only {w} px wide. This is the wide two-shot, not a close camera: choose another time.')
     # the face box runs from mid-forehead to chin: the hair starts about 0.45 of its height above it
     c, (x0, y0) = window(im, x + w / 2, y - 0.45 * h - 70, 800, 760)
-    cv2.imwrite(out, c)
+    save(out, c)
     print(f'wrote {out}: frame at {tt:.1f} s, face box {w}x{h} at ({x},{y}), crop from ({x0},{y0}). '
-          f'The face is {w} px wide: {"small, use upscale_image" if w < 350 else "large enough, no upscaler"}.')
+          f'The face is {w} px wide: {"small, use upscale_image" if w < 350 else "large enough: keep these pixels and take only the edge of the cut-out from the upscaled copy"}.')
 elif cmd == 'closeup':
     src, t, out = sys.argv[2], float(sys.argv[3]), sys.argv[4]
     tt, im, (x, y, w, h) = sharpest(src, t)
     H, W = im.shape[:2]; cw = int(H * 0.8)
     c, (x0, _) = window(im, x + w / 2, 0, cw, H)
-    cv2.imwrite(out, c, [cv2.IMWRITE_JPEG_QUALITY, 88])
+    save(out, c, [cv2.IMWRITE_JPEG_QUALITY, 88])
     print(f'wrote {out}: {cw}x{H} from the frame at {tt:.1f} s (x from {x0}), {os.path.getsize(out) // 1024} KB')
 elif cmd == 'band':
     a, b, out = cv2.imread(sys.argv[2]), cv2.imread(sys.argv[3]), sys.argv[4]
+    if a is None or b is None: sys.exit('could not read one of the two crops: check both paths')
     hh = min(a.shape[0], b.shape[0])
     a = cv2.resize(a, (int(a.shape[1] * hh / a.shape[0]), hh)); b = cv2.resize(b, (int(b.shape[1] * hh / b.shape[0]), hh))
     ov = 60                                                    # the two pictures cross-fade over 60 px so there is no hard line
@@ -114,7 +121,7 @@ elif cmd == 'band':
     band[:, :wa] = a; ramp = np.linspace(0, 1, ov, dtype=np.float32)[None, :, None]
     band[:, wa - ov:wa] = a[:, wa - ov:] * (1 - ramp) + b[:, :ov] * ramp
     band[:, wa:] = b[:, ov:]
-    cv2.imwrite(out, band.astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 86])
+    save(out, band.astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 86])
     print(f'wrote {out}: {band.shape[1]}x{hh} ({band.shape[1] / hh:.2f}:1), {os.path.getsize(out) // 1024} KB')
 else:
     sys.exit(__doc__)
