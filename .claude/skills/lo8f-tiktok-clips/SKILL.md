@@ -42,6 +42,7 @@ The Higgsfield sandbox is wiped after about a day idle. At the start of every jo
 ### 1. Plan every clip in one pass
 - Get the transcript with timestamps (`export_transcript`, txt, `timecodes on_paragraphs`), or reuse the packaging session's `export.txt`. Read it; don't search keywords only.
 - Map the WHOLE episode to candidate clips before cutting the first one, and tell David the ceiling. About one distinct clip per minute of a solo episode: the six-minute episode 64 gave six clean Shorts, and Shorts 7–9 had to reuse lines.
+- **Rank the candidates against the reference clip first** (section "The reference clip" below): the clips most like it go out first and get the Instagram slot.
 - Choose segments that stand alone: a contrarian claim, a number, a story with a last line. Pick them to land at about 30 seconds after cleanup: roughly 75–90 spoken words at David's pace (the 37 s episode 65 Short was 101 words). If a story needs longer, cut it to its hook and its last line instead of running long, or split it into two clips. Check the Descript project's composition names ("Short N – title") and note which sentences each existing clip uses, so a new batch doesn't repeat them. If it must repeat, say so in the report.
 - **Echo zones.** Some recordings carry room echo (autocorrelation peak at ~35–45 ms, strength > 0.3; clean is < 0.15). Never cut from a bad zone; David hears it instantly ("sounds like it echos"). Filtering doesn't fix it. Ep 63 bad zones: 180–630 s, ~1080 s, 5850 s to the end. `python3 echocheck.py <recording> <start s> <end s>` measures a stretch before a cut is paid for, and `finish.sh` prints the echo strength of every finished cut.
 - **Camera-angle switches.** David's solo recordings are one file that cuts to a wider side camera for a few seconds at a time. A clip that includes such a stretch needs a second framing for it (step 2).
@@ -116,3 +117,26 @@ A short table: clip, hook, length, TikTok time, YouTube time, and whether each i
 - **Framing drifts between pieces.** `facecheck.py` per 4 s: eyes should sit about 16-24 % from the top and 45-55 % across. Eyes at 13 % or a face at 37 % across needs a small position job in Underlord (about 6-10 credits each), then republish and finish again.
 - **Do not chain `put.sh` after `finish.sh` in one background command**: the upload then runs before the sheets have been looked at.
 - Five clips cost about 140 Descript credits including the repairs.
+
+## The reference clip: what David's audience looks for
+
+David, Dec 7 2026, about the episode 68 Reel "1 In 4 Owners Delayed Their Own Pay": "that clip we can use as a reference of what my audience looks for". It is his best clip so far by a wide margin, and the numbers back him on every platform:
+
+- **Instagram:** roughly 25 to 35 times the views of each of the three other episode 68 Reels and of every Reel in the month before it, with the most shares and saves by far and the lowest skip rate in the first three seconds.
+- **TikTok and YouTube Shorts:** the two clips on this same subject ("1 in 4 owners delayed their own pay" and "I held back my own pay. Told no one.") ranked first and second on TikTok, and the second one was the top Short of the episode. So it is the subject that travels, not one lucky post.
+
+What the reference clip has, in the order it seems to matter (the last column is my reading of the numbers, not something David said):
+
+| Trait | In the reference clip | What ranked low without it |
+|---|---|---|
+| It is about the viewer's own hidden problem | Owners holding back their own pay and telling no one | The guest's biography (the campaign he turned down), product and app clips, AI and tech opinions |
+| It says "you are not the only one" | A quiet, slightly shameful habit turns out to be common: this is what gets shared and sent to another owner | Advice and frameworks, which are liked but not passed on |
+| A hard number from original data in the first line | "1 in 4", from a survey of 565 owners; the stat is the hook on screen and the first words spoken | Hooks that are a claim or a question with no number |
+| Money, and the owner's own pocket | Pay, cash flow, who gets paid first | Marketing, speaking, banking systems |
+
+How to use it:
+
+- When mapping an episode, mark every moment where the guest or David names something owners do or feel in private (money first: pay, debt, losses, cash flow; then stress and isolation), and every statistic from the guest's own data. A moment with both is the lead clip.
+- Write the hook as the number or the confession itself ("1 in 4 owners…", "I held back my own pay."), not as a description of the topic.
+- The Instagram slot goes to the clip closest to the reference, even when an earlier Reel covered the same subject. On Dec 3 a different subject was picked to avoid repeating it, and that Reel did a twentieth of the reference; the same-subject clip was the day's best on TikTok and YouTube.
+- One clip is one data point. After each batch, pull the Reels, TikTok and Shorts numbers from Metricool (`reels`, `posts` and `videos published in range` connectors) and correct this section if the pattern stops holding.
