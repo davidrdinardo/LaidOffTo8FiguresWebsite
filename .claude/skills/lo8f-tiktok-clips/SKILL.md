@@ -42,7 +42,7 @@ The Higgsfield sandbox is wiped after about a day idle. At the start of every jo
 ### 1. Plan every clip in one pass
 - Get the transcript with timestamps (`export_transcript`, txt, `timecodes on_paragraphs`), or reuse the packaging session's `export.txt`. Read it; don't search keywords only.
 - Map the WHOLE episode to candidate clips before cutting the first one, and tell David the ceiling. About one distinct clip per minute of a solo episode: the six-minute episode 64 gave six clean Shorts, and Shorts 7–9 had to reuse lines.
-- **Rank the candidates against the reference clip first** (section "The reference clip" below): the clips most like it go out first and get the Instagram slot.
+- **Read `references/results.md` before choosing anything**, and run the results review (step 7) if clips have gone out since its last entry. Then rank the candidates against the reference clip (section "The reference clip" below) and against what that file says works on each platform: the strongest clip for a platform goes out first there, and the one closest to the reference gets the Instagram slot.
 - Choose segments that stand alone: a contrarian claim, a number, a story with a last line. Pick them to land at about 30 seconds after cleanup: roughly 75–90 spoken words at David's pace (the 37 s episode 65 Short was 101 words). If a story needs longer, cut it to its hook and its last line instead of running long, or split it into two clips. Check the Descript project's composition names ("Short N – title") and note which sentences each existing clip uses, so a new batch doesn't repeat them. If it must repeat, say so in the report.
 - **Echo zones.** Some recordings carry room echo (autocorrelation peak at ~35–45 ms, strength > 0.3; clean is < 0.15). Never cut from a bad zone; David hears it instantly ("sounds like it echos"). Filtering doesn't fix it. Ep 63 bad zones: 180–630 s, ~1080 s, 5850 s to the end. `python3 echocheck.py <recording> <start s> <end s>` measures a stretch before a cut is paid for, and `finish.sh` prints the echo strength of every finished cut.
 - **Camera-angle switches.** David's solo recordings are one file that cuts to a wider side camera for a few seconds at a time. A clip that includes such a stretch needs a second framing for it (step 2).
@@ -107,8 +107,36 @@ The cloud container cannot fetch cloudfront or Descript media hosts, only `stora
 - TikTok: the bio link should point at the episode or the site.
 - Pinned comment on each Short.
 
+### 7. Results review: every batch, each platform on its own
+David, Dec 7 2026: "always check the results so we can keep on tweaking the clip to see what resonates with the users on each specific platform". This is part of the job, not an extra. The running record is `references/results.md`.
+
+**When.**
+- When a batch goes live, schedule a one-off check-in (`send_later`) for three days after its last post, with every post uuid in the message. Metricool has no numbers on the day of posting (a same-day pull on Dec 3 came back empty), and a clip is still climbing for a day or two.
+- At the start of the next clip request, before choosing moments, if anything has gone out since the last entry in `references/results.md`.
+- Whenever David mentions how a clip did. His screenshot or number is the cue to pull all of them, not only that one.
+
+**Pull** with `getAnalyticsDataByMetrics` (brand 7590780), from the first post of the batch to today, plus the previous 30 days for a baseline:
+- Instagram Reels (`reels`): `IGRE02` date, `IGRE03` caption, `IGRE06` url, `IGRE23` views, `IGRE11` reach, `IGRE10` likes, `IGRE07` comments, `IGRE21` shares, `IGRE12` saves, `IGRE24` average watch time, `IGRE30` skip rate in the first three seconds.
+- TikTok (`posts`): `TKPO02` date, `TKPO05` caption, `TKPO07` views, `TKPO08` likes, `TKPO10` shares, `TKPO13` full-watch rate (often empty).
+- YouTube (`videos published in range`): `YTVP02` date, `YTVP17` title, `YTVP06` views, `YTVP08` average view duration, `YTVP09` likes. The long-form episode is in the same list: leave it out of the Shorts comparison. A Short that Metricool published but that has no row here gets named to David so he can look at it in YouTube Studio.
+- If the ids are refused, `getAnalyticsAvailableMetrics` with the network and connector lists the current ones.
+
+**Read each platform against itself.** Never compare a Reel's views with a TikTok's.
+- Work out the platform's median views over its last ten or so clips and express every clip as a multiple of it. Three times the median or more is a winner; under half is a miss.
+- Instagram: shares and saves per view say whether people passed it on, and the skip rate says whether the first three seconds held. TikTok: views against the flat floor most clips sit on, then likes. YouTube: views, then average view duration against the clip's length.
+- For each winner and each miss, write down what differs from the middle of the pack: the subject, the kind of hook (a number, a confession in the first person, a question, a claim), who it is about (the viewer, the guest, the product), length, the posting day and hour, the caption. Say which differences are tangled together: two clips posted on different days with different hooks do not tell you which one did it.
+- Line the same clip up across the three platforms. Where it ranks differently, that difference is the platform lesson.
+
+**Tweak one thing per platform in the next batch,** written as a test: what changes, on which platform, and what result would confirm it. Subject choice, hook wording, title, caption, length and posting time are yours to propose in the plan. The approved look (title box, tag, captions) changes only when David asks.
+
+**Record and report.**
+- Add a dated entry to `references/results.md`: the ranking per platform as multiples of the median, what the last test showed, and the next test. Update the "what works here" notes at the top when two batches agree; drop a note when a batch contradicts it. Correct "The reference clip" below if a new clip beats it.
+- The repository is public: write ranks and multiples there, not raw counts, reach, watch time or audience figures. Metricool keeps the raw numbers.
+- Tell David in one short message: one table per platform (clip, views, how many times the median), the one or two things the numbers say, and the test planned for the next batch. Say plainly when a pick of yours was wrong.
+- Nothing already live is deleted, re-posted or moved on the strength of a review. A re-post or an extra Reel is offered and waits for his yes.
+
 ## Reporting
-A short table: clip, hook, length, TikTok time, YouTube time, and whether each is a draft or live. Mention which speaker name is on the tag, any lines reused from earlier clips, and the list from step 6.
+A short table: clip, hook, length, TikTok time, YouTube time, and whether each is a draft or live. Mention which speaker name is on the tag, any lines reused from earlier clips, and the list from step 6. Add the date of the results check-in (step 7), and after that check-in send the per-platform review.
 
 ## Lessons from the second batch of episode 68 (Dec 3 2026)
 
@@ -139,4 +167,4 @@ How to use it:
 - When mapping an episode, mark every moment where the guest or David names something owners do or feel in private (money first: pay, debt, losses, cash flow; then stress and isolation), and every statistic from the guest's own data. A moment with both is the lead clip.
 - Write the hook as the number or the confession itself ("1 in 4 owners…", "I held back my own pay."), not as a description of the topic.
 - The Instagram slot goes to the clip closest to the reference, even when an earlier Reel covered the same subject. On Dec 3 a different subject was picked to avoid repeating it, and that Reel did under a twentieth of the reference; the same-subject clip was the day's best on TikTok and YouTube.
-- One clip is one data point. After each batch, pull the Reels, TikTok and Shorts numbers from Metricool (`reels`, `posts` and `videos published in range` connectors) and correct this section if the pattern stops holding.
+- One clip is one data point. The results review (step 7) runs after every batch; correct this section when a batch contradicts it, and replace the reference when a clip beats it.
