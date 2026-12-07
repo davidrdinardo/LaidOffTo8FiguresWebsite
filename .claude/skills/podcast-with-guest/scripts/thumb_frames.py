@@ -4,10 +4,12 @@ usage:
   python3 thumb_frames.py sheet    <full.mp4> <start s> <end s> <step s> <sheet.jpg>
         A time-stamped contact sheet of a stretch, to choose moments by eye (guest mid-sentence, David listening with a
         hand at his temple). Keep it to about 40 frames; the sheet is written under 240 KB, so two fit one image_paths call.
-  python3 thumb_frames.py crop     <full.mp4> <t s> <out.png>
+  python3 thumb_frames.py crop     <full.mp4> <t s> <out.png> [exact]
         The sharpest frame within 0.4 s of t (sharpness measured inside the face, found with the face model), cropped
         800x760 around head and shoulders: the input the thumbnail recipe expects for upscale_image. Prints the time it
         took, the face box and the face width (a face under about 350 px wide needs the upscaler).
+        LOOK AT THE CROP: the sharpest frame can be a blink or a half-closed eye (it was, on the first test). Then run
+        it again with another time, or with `exact` as a fifth argument to take the frame at exactly t.
   python3 thumb_frames.py closeup  <full.mp4> <t s> <out.jpg>
         A 4:5 portrait (864x1080) of whoever is on camera at t, centred on the face: the carousel's "closeup".
   python3 thumb_frames.py band     <left.png> <right.png> <band.jpg>
@@ -42,10 +44,10 @@ def face(im):
     return [int(v) for v in r[:4]]
 
 
-def sharpest(src, t):
+def sharpest(src, t, exact=False):
     """(time, frame, face box) of the sharpest frame within 0.4 s of t; sharpness is the Laplacian variance inside the face."""
     best = None
-    for dt in np.arange(-0.4, 0.41, 0.1):
+    for dt in ([0.0] if exact else np.arange(-0.4, 0.41, 0.1)):
         im = grab(src, t + dt)
         if im is None: continue
         b = face(im)
@@ -88,7 +90,8 @@ if cmd == 'sheet':
     print(f'wrote {out}: {len(tiles)} frames from {t0} to {t1} s every {step} s, {os.path.getsize(out) // 1024} KB')
 elif cmd == 'crop':
     src, t, out = sys.argv[2], float(sys.argv[3]), sys.argv[4]
-    tt, im, (x, y, w, h) = sharpest(src, t)
+    tt, im, (x, y, w, h) = sharpest(src, t, exact=len(sys.argv) > 5 and sys.argv[5] == 'exact')
+    if w < 150: print(f'WARNING: the face is only {w} px wide. This is the wide two-shot, not a close camera: choose another time.')
     # the face box runs from mid-forehead to chin: the hair starts about 0.45 of its height above it
     c, (x0, y0) = window(im, x + w / 2, y - 0.45 * h - 70, 800, 760)
     cv2.imwrite(out, c)
