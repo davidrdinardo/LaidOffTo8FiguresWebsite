@@ -122,7 +122,7 @@ A short table: clip, hook, length, TikTok time, YouTube time, and whether each i
 
 David, Dec 7 2026, about the episode 68 Reel "1 In 4 Owners Delayed Their Own Pay": "that clip we can use as a reference of what my audience looks for". It is his best clip so far by a wide margin, and the numbers back him on every platform:
 
-- **Instagram:** roughly 25 to 35 times the views of each of the three other episode 68 Reels and of every Reel in the month before it, with the most shares and saves by far and the lowest skip rate in the first three seconds.
+- **Instagram:** more than 20 times the views of any other Reel since early November (the three other episode 68 Reels included), with the most shares and saves by far and the lowest skip rate in the first three seconds.
 - **TikTok and YouTube Shorts:** the two clips on this same subject ("1 in 4 owners delayed their own pay" and "I held back my own pay. Told no one.") ranked first and second on TikTok, and the second one was the top Short of the episode. So it is the subject that travels, not one lucky post.
 
 What the reference clip has, in the order it seems to matter (the last column is my reading of the numbers, not something David said):
@@ -138,5 +138,5 @@ How to use it:
 
 - When mapping an episode, mark every moment where the guest or David names something owners do or feel in private (money first: pay, debt, losses, cash flow; then stress and isolation), and every statistic from the guest's own data. A moment with both is the lead clip.
 - Write the hook as the number or the confession itself ("1 in 4 owners…", "I held back my own pay."), not as a description of the topic.
-- The Instagram slot goes to the clip closest to the reference, even when an earlier Reel covered the same subject. On Dec 3 a different subject was picked to avoid repeating it, and that Reel did a twentieth of the reference; the same-subject clip was the day's best on TikTok and YouTube.
+- The Instagram slot goes to the clip closest to the reference, even when an earlier Reel covered the same subject. On Dec 3 a different subject was picked to avoid repeating it, and that Reel did under a twentieth of the reference; the same-subject clip was the day's best on TikTok and YouTube.
 - One clip is one data point. After each batch, pull the Reels, TikTok and Shorts numbers from Metricool (`reels`, `posts` and `videos published in range` connectors) and correct this section if the pattern stops holding.
