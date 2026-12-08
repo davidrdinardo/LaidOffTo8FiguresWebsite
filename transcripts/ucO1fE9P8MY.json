@@ -1,0 +1,1183 @@
+{
+ "videoId": "ucO1fE9P8MY",
+ "num": 69,
+ "source": {
+  "kind": "descript",
+  "projectId": "ef052018-9a5b-4671-baf9-8f69c827a62a",
+  "compositionId": "a5958308-f58b-4c29-9e88-07d3053fe65c"
+ },
+ "guest": "Rob Saric & Raj Thukral",
+ "summary": "Rob Saric and Raj Thukral, who met at Pythian and now run Caretrics, explain how they help physio, counselling and other allied health clinics collect revenue they have already earned, including one clinic that took its receivables over 90 days from $160,000 to $50,000 in four months. Rob tells how a partner with 51% sold his first startup out from under the founders when he was 22 and what a partnership needs in writing from day one, and Raj lays out why a security breach is a question of when, not if. With David DiNardo they also get into why anything pasted into ChatGPT is written in pen, clinics that bill $3 million a year on a 3 to 4% margin, why distribution is now harder than building, how to price AI products, and whether SaaS is dead.",
+ "takeaways": [
+  "Rob was at university when a partner who owned 51% of his first startup sold it from underneath the founders and it was flipped for $10 million; his rule since is contracts no matter what, even with people you respect, because when it is in black and white there is no \"I thought this was what you said.\"",
+  "Raj's line from the cybersecurity world is that a breach is not a question of if but of when, so the thing to have ready is an incident response plan: who you call, who helps you recover, and which regulators you have to inform.",
+  "In the business email compromise scams Raj has seen, the attacker harvests your login on a fake site, then sits in the inbox for six months to a year until a big transaction comes through, such as a lawyer's escrow wire.",
+  "Rob says a client list uploaded to ChatGPT or Claude is written in pen, not pencil, so a business needs guidelines and guardrails before its staff start pasting data in.",
+  "Rob describes clinics with $3 million in production revenue and a 3 to 4% margin, where the owner is not paid a good salary, carries the whole staff, and sells for a lower multiple than the work deserves.",
+  "One Caretrics clinic took its accounts receivable over 90 days from $160,000 to $50,000 in four months with a disciplined workflow tied to its biller, not a special AI agent; once a claim passes 120 days there is a chance it is never recovered.",
+  "The sticky notes: Raj would tell his younger self to buy one Amazon share, and Rob would write \"understand your cognitive biases\", after years of keeping businesses alive that he says he should have closed much earlier."
+ ],
+ "speakersVerified": false,
+ "segments": [
+  {
+   "start": 0,
+   "speaker": "David DiNardo",
+   "text": "Thanks for joining Welcome... Thank you. Thank you. Thank you for having us. I mean, I've known you now for a couple years. Yeah. Run into you in SaaS North, and you started a new business. Yeah. So before we dive into that new business, why don't you guys give us a one-on-one about who you guys are, how you guys formed a new company, and just a backend story about you, just- Yeah"
+  },
+  {
+   "start": 22,
+   "speaker": "David DiNardo",
+   "text": "You know, a couple minutes. So I grew up in a blue collar city in Windsor. My dad was one of those, the most relenting and optimistic people in the world, and he believed in me. So for a long time, when you grow up in a, in a house that has nothing, you become an entrepreneur and you wanna make money. And I first started my first entrepreneur journey hacking video games."
+  },
+  {
+   "start": 44,
+   "speaker": "David DiNardo",
+   "text": "So I took a, a CD. I modded the games. I added new characters, and then what I ended up doing is selling half of the proceeds at my school, and then I took the rest for myself. I paid for my MCSE, which is, like, Microsoft Certified Systems Engineer, when I was 15, and what now is an MCP, and that was my world into, like, networking essentials."
+  },
+  {
+   "start": 68,
+   "speaker": "David DiNardo",
+   "text": "So from very young age, I was loving, everything to do with technology. It was just something that was core to me. When I went to university, we launched a startup called ATMS, Automated Taxi Management Systems. We built it, worked on it for about eight months, and then a lawyer, who owned 51% of the company sold it from underneath us and flipped it for $10 million."
+  },
+  {
+   "start": 88,
+   "speaker": "David DiNardo",
+   "text": "No kidding. Yeah. And that was like, when you're an entrepreneur and you get to realize, like, how you can build an asset so quickly-... It's really hard to go and then work for a company. And then from there, I started working at larger companies, more established companies, and that's where I met Raj at a company called Pythian, and we've known each other for almost 16, 17 years."
+  },
+  {
+   "start": 110,
+   "speaker": "David DiNardo",
+   "text": "Oh, wow. Yeah. And we've been working on a bunch of different things ever since. So my background is in engineering, physics, and business management, and, now we're building a new startup called Caretrics. But Raj, go ahead, talk a little bit about yourself. Well, I built my first startup back in 2000 with the dot-com boom."
+  },
+  {
+   "start": 129,
+   "speaker": "David DiNardo",
+   "text": "Didn't go anywhere. But I learnt a lot-... And that's when I went and joined Pythian sometime in 2003, and I met Rob, and, from there on, I went on to do some independent consulting, building my chops in the cybersecurity and technology leadership space. Did some digital transformations for a number of clients, implemented, security programs, and then said, \"I wanna start a company again.\""
+  },
+  {
+   "start": 152,
+   "speaker": "David DiNardo",
+   "text": "So Rob and I have been working together for the last seven or eight years on various different companies, and Caretrics is our, latest, foray, based on our work, from the Canadian Digital Adoption Plan. We consulted with a number of healthcare clinics and understood their problems and kind of figured out what they need and built Caretrics on top of that, foundation."
+  },
+  {
+   "start": 176,
+   "speaker": "David DiNardo",
+   "text": "Before we get into Caretrics and the actual business model, you talked about- a deal that didn't go well for you back in the day where someone had 51%. Yes. Yeah. And, you know, sold for 10 million. That was probably the best ler- lesson for you. You know, at such a young- I was 22, yeah... I was, 22 years old."
+  },
+  {
+   "start": 196,
+   "speaker": "David DiNardo",
+   "text": "And I get asked this all the time, like, \"Hey, Dave, I'm going into a partnership. What do I do? How do I, you know, position my shareholder agreement? Like, how does the structure happen?\" Like, now, you know, fast-forward to another partnership, how are, how's your... I mean, I'm happy that the trust is still good to enter a partnership, 'cause that would scare the crap out of me, right, at a early age."
+  },
+  {
+   "start": 221,
+   "speaker": "David DiNardo",
+   "text": "It did. How do you prevent a future partnership from that happening, A? And two, what do you look for now in, you know, yes, you trust Raj and Raj trusts you, but there's a legal requirement that needs to happen. So I made a bunch of mistakes with partnerships. I partnered with a husband and wife. I partnered with someone who was not a business operator because I liked him."
+  },
+  {
+   "start": 248,
+   "speaker": "David DiNardo",
+   "text": "I think that with partnerships, it's, you have an initiation period, so I think you can't false- you can't expedite that process of trust. Yeah. Trust usually takes a lot of time. Now, when you're building a startup, it's really hard to be like, \"Okay, I'm gonna wait three years before I decide if you're a co-founder.\""
+  },
+  {
+   "start": 267,
+   "speaker": "David DiNardo",
+   "text": "However, when you find the right person, there's, there's a speed of alignment and excitement and energy, enthusiasm, and you don't necessarily have to give equity right away. So what we've done, and obviously with Raj and I, we have a long, experienced relationship together, so we have trust implied. So it's, it's much easier when you've known someone for 16 years to go in and build a startup."
+  },
+  {
+   "start": 289,
+   "speaker": "David DiNardo",
+   "text": "Right. And we generally wanna see each other win, but if I were to advise someone in terms of starting a startup, the most important thing I would say is you have to have contracts no matter what, even if they're people that you respect and work with. When it's in black and white, it's official."
+  },
+  {
+   "start": 305,
+   "speaker": "David DiNardo",
+   "text": "There's no, there's no, guessing. It's, it, th- there's no, \"I thought this was what you said.\" Yeah. I think a lot of the problems with, partnerships is expectation management. Yeah. And you hear something early on, and once money comes into play, it's, they hear another thing. Yeah. And I think that's a big part of it, is, like, being very clear about expectations early- Yeah"
+  },
+  {
+   "start": 325,
+   "speaker": "David DiNardo",
+   "text": "And knowing that that doesn't change based on the events of the business that will happen, if it's good or bad. To add to that, I think if you, if you don't start out with the right arrangement in place, like it's gonna hurt you later down the road when you're looking for an exit or looking for investment."
+  },
+  {
+   "start": 343,
+   "speaker": "David DiNardo",
+   "text": "You should have those things done as soon as possible. You can always adjust them over time, but get the paperwork done fast. And when you guys first met and wanted to take this idea to the next level, was there like a few major points where like, \"Okay, we have to be aligned on this before we move forward,\" and there was back and forth?"
+  },
+  {
+   "start": 361,
+   "speaker": "David DiNardo",
+   "text": "Or I'll, I'll start on that one- Yeah... Because I don't think any journey is ever smooth. Yeah. Caretrics has been through a number of iterations as we, launched our product and understood, clinic problems, and I think there's been many discussions back and forth because we all have our own idea of what it should look like and what it should go like."
+  },
+  {
+   "start": 381,
+   "speaker": "David DiNardo",
+   "text": "But at the end of the day, it's, it's what the market is telling us- Yeah... That wins, right? And that's, you gotta be in tune with that. You gotta listen to your clients, and you gotta listen to where the market is resonating or where your marketing material is resonating. So I'd like to say everything was smooth, but- Yeah"
+  },
+  {
+   "start": 397,
+   "speaker": "David DiNardo",
+   "text": "You know, there's always these discussions- Yeah... Where there's back and forth, and we... The good thing about Rob and I is because we've known each other for so long and we have so much trust, I think one of the things we can do is speak freely- Yeah... And really have that trust that it won't be taken negatively, right?"
+  },
+  {
+   "start": 415,
+   "speaker": "David DiNardo",
+   "text": "We're all, we're both, actually all of us are focused on what's best for the company and what's best for us, not, you know, we don't have any vested interest other than the company. Yeah, and we've matured beyond ego. And I think- Yeah... Early in my startups when I was launching, I would say in my ear- early 30s, I had so many cognitive biases."
+  },
+  {
+   "start": 434,
+   "speaker": "David DiNardo",
+   "text": "Like martyrdom, I couldn't, I was jealous. I would see, startups take off like Shopify and how easy it was for them, and it's hard not to look at that and have envy. And as I matured, I started realizing that that won't help me. That's not gonna help me succeed. Yeah. Like, what's gonna help me succeed is actually deep conversations with people that I respect that can challenge me."
+  },
+  {
+   "start": 458,
+   "speaker": "David DiNardo",
+   "text": "You know, one of my startups, Athlete Builder, I fell in love with the startup, but it was a terrible economic model. Right. We couldn't sustain it. We couldn't grow it. But all of us founders were in love with what we were building, and we couldn't be objective. And then I had an accountant come in who looked at our numbers and he's like, \"You can't hire another engineer."
+  },
+  {
+   "start": 474,
+   "speaker": "David DiNardo",
+   "text": "You can't hire a world-class engineer. This business is, you cannot scale this.\" And then having looking at someone who's completely objective to the business tell me that something I've been working so hard for three years is not gonna succeed is hard to eat. And I think with having mature founders and working with someone for so long, Raj can be objective right away."
+  },
+  {
+   "start": 495,
+   "speaker": "David DiNardo",
+   "text": "And I will hold my opinions strongly, but, or I'll hold my strong opinions, but very loosely. And his job and my job is to have a narrative where I'm trying to prove him wrong. And usually if he's built a case, I'm gonna, I'm gonna respect it. I'm gonna, \"Yeah, you're right. Actually, we should change this.\""
+  },
+  {
+   "start": 511,
+   "speaker": "David DiNardo",
+   "text": "And that's hard to do if you don't have that circle of people where you can challenge your thoughts because I'm an idea guy. Raj is very much like a stoic. He's like, he is the most stoic person in the world, but when he does talk, he's on point. Like, he is like, and everyone on our team who's ever had Raj a part of a conversation would be like- Yeah."
+  },
+  {
+   "start": 531,
+   "speaker": "David DiNardo",
+   "text": "Raj didn't say much, but what he said actually mattered, so, a- and you need that. You need someone who's gonna be listening, who's gonna be empathetic, but has a point, and you can respect that point. Even though I'm emotionally charged about proving him that-... This is the way we should go, and he completely was like, \"No, that's not, I don't think that's right.\""
+  },
+  {
+   "start": 545,
+   "speaker": "David DiNardo",
+   "text": "And you mentioned ego. Like, one other point that I have is It's, there's a lot of self-development that needs to happen when you enter a partnership because it is like a marriage at the end of the day- Yeah... Just from a business perspective. When you're young, you might not have that self-development, and then you move forward and just your experiences develop it."
+  },
+  {
+   "start": 564,
+   "speaker": "David DiNardo",
+   "text": "Do you guys assign roles and responsibilities before? Like, \"Hey, Rob, you're amazing at this. You go out and you're the decision-maker on this, and you're the decision-maker on there.\" Or keep those kind of general and, you know, you see the opportunity and go after the opportunity. Like, how much detail do you get in before you actually start the business?"
+  },
+  {
+   "start": 586,
+   "speaker": "David DiNardo",
+   "text": "I- There's two things. So one, you have to play to your strengths when you're small. So we have to have a clear understanding of where I am very strong and where Raj is very strong, and then where you're naturally inclined to want to invest learning and curiosity. Because speed of learning is really, especially in the AI age, if you can't adapt, learn, and adjust a- at a rate that is gonna be competitive, you're, you're gonna be out in the water."
+  },
+  {
+   "start": 611,
+   "speaker": "David DiNardo",
+   "text": "So understanding generally where our strengths are, playing to those strengths, but then also where our interests are. Because, you know, with Raj, he's a, a leader in cybersecurity operations. He's gonna stay on top of cybersecurity better than anyone I know, because he's naturally inclined to it, has a lot of experience and depth in it."
+  },
+  {
+   "start": 629,
+   "speaker": "David DiNardo",
+   "text": "It, we would be, I will h- understand into the periphery, but if I wanna get deep subject matter expertise, I'll go to Raj. If someone, if Raj wants to go to me for, AI product internal knowledge, systems, MCPs, and anything to do with building an AI, he's probably gonna go to me because I'm obsessed with that and I spend so much time on it."
+  },
+  {
+   "start": 647,
+   "speaker": "David DiNardo",
+   "text": "So the most important thing I would say from our perspective is understanding where the strengths are, but also where you really are interested and can dive deep into things, and you're just gonna do it on a Saturday morning and because you're curious and you wanna get better at it. Yeah. And that you can't really teach."
+  },
+  {
+   "start": 661,
+   "speaker": "David DiNardo",
+   "text": "It's something that you just naturally are inclined to, and making sure that your team ha- or is not just focused on the same thing, but diverse enough so that you can actually be, competitive in the market and have u- unique enough diverse strengths so that when you need to use those skills, when you're acquiring customers, you can effectively have the right person doing it."
+  },
+  {
+   "start": 682,
+   "speaker": "David DiNardo",
+   "text": "And when we talk about security, and there's a lot going on right now, cyber attacks all over the world, like, I think the last couple weeks, security has been at the forefront of everything. How are you positioning your business and your mindset and your people and everything around security? 'Cause I think about this in my business, too."
+  },
+  {
+   "start": 703,
+   "speaker": "David DiNardo",
+   "text": "I'm like, one thing that could really take me out is a security breach. Like, it has to be top of mind for every business owner. I'm assuming it's top of mind for you, and what are things that business owners can do today to help with that? So i-i-if you think cybersecurity issues have been big the last few weeks, like, it's only gonna get worse."
+  },
+  {
+   "start": 724,
+   "speaker": "David DiNardo",
+   "text": "Yeah. So yeah, we have to be prepared, right? One of the things we've always said in the cybersecurity world is it's not a question of if, it's a question of when. And, you know, a cybersecurity breach, like, I want to reset the thinking on that a little bit. It may not take you down, right? Like Bell just had a breach, and I read about it on the way here."
+  },
+  {
+   "start": 747,
+   "speaker": "David DiNardo",
+   "text": "They haven't even disclosed how many customers were affected, but the amount of information leaked was, big. So apparently the, the hackers managed to exfiltrate customer names, addresses, email addresses, phone numbers, account details, service details, like pretty much the whole thing other than credit card numbers, right?"
+  },
+  {
+   "start": 767,
+   "speaker": "David DiNardo",
+   "text": "And if you go back in history, like every organization that you can think of has probably had a breach. If they've announced it publicly, great. If they haven't, like, maybe they contained it. So I think in the cybersecurity world, the bigger key is are you prepared for when a breach happens, right? Do you know who to contact?"
+  },
+  {
+   "start": 785,
+   "speaker": "David DiNardo",
+   "text": "Do you know who's gonna come in and help you recover? Do you know what regulators you have to inform? And, in the cybersecurity world, we call that an incident response plan, and one of the biggest things we do internally is, like, plan for that. So what happens when there is a breach? Of course, that doesn't stop you from taking all the precautions, and we have all the right technology and tools in place, to prevent a breach."
+  },
+  {
+   "start": 808,
+   "speaker": "David DiNardo",
+   "text": "But at the same time, we are realistic and say, if a breach happens, we're gonna work quickly to discover it, contain it, rep- you know, remediate it, and move forward. So you even do that as a small business, like- Even as a small business, we are constantly- Talking about it... Talking about it, scanning the world for threats, looking at- Wow"
+  },
+  {
+   "start": 825,
+   "speaker": "David DiNardo",
+   "text": "Others are doing, keeping on top of those things. And that's just, it's just gonna be the way businesses work going forward. Like, you cannot ignore it. It's not an afterthought. Yeah. It's not a bolt on. You gotta build it in from day one. And if someone doesn't have the experience you do- Yeah... You have, like, you're ob- obviously even following it or- Yeah"
+  },
+  {
+   "start": 842,
+   "speaker": "David DiNardo",
+   "text": "You know, you're checking your phone for it. Yeah. Like, what are... Like, hire external company? Like... Start with AI Right? Like AI will give you a lot of good pointers. Get somebody to sani- sanity check it. We can have a whole conversation about what are the, some of the things that you need to put in place, the basic cyber hygiene, like we call it, right?"
+  },
+  {
+   "start": 863,
+   "speaker": "David DiNardo",
+   "text": "So strong passwords, multi-factor authentication, passphrases, use a password manager and unique passwords for each site. Definitely use passkeys if you can. Don't rely on SMS, you know, authenticate, two-factor authentication. And then when it comes to the development world, how are you, developing and deploying your software and making sure it's, it's actually safe?"
+  },
+  {
+   "start": 886,
+   "speaker": "David DiNardo",
+   "text": "So what libraries are you including in that? Have you checked those for vulnerabilities? Are you updating those regularly? If you're auto-updating, how safe are the sources you're getting them from? So in the software world, like the complexity goes up, but the basics still are the same. How do you secure your data?"
+  },
+  {
+   "start": 902,
+   "speaker": "David DiNardo",
+   "text": "How do you encrypt it? How do you make sure, your logins are protected? You know. And Raj and I always had this belief of this, what we call baseline maturity. And I feel within the AI world, and I think this is a good precursor for people that are gonna hire vendors to do something for them. Right."
+  },
+  {
+   "start": 918,
+   "speaker": "David DiNardo",
+   "text": "Y- you're getting super saturated with a lot of solutions that have absolutely no security maturity. Right. And I feel like if vendors were smart, instead of just looking for a SOC 2 or ISO, there needs to be some way to validate even baseline maturity if you're gonna even engage a customer. Yeah."
+  },
+  {
+   "start": 935,
+   "speaker": "David DiNardo",
+   "text": "Because they need to hit a certain threshold before it's even realistic to start working with that organization. Yeah. And I feel like the big change over what's happened before is the only time a small business would introduce, cyber was in the event that it would make them more revenue."
+  },
+  {
+   "start": 953,
+   "speaker": "David DiNardo",
+   "text": "They would never, you know, they would assume we haven't had a breach, there's no concern, and is there an opportunity to get additional revenue? Okay, let's pressure... The sales team is pressuring them to get to that stage. So I think it's very important, for organizations and Taxifi, including Caretrics, where we have to have a little bit of, maturity-"
+  },
+  {
+   "start": 973,
+   "speaker": "David DiNardo",
+   "text": "Before we go outbound, because that maturity is directly tied to trust. Yeah. And I think that that new equation is gonna force a lot of, early stage companies to get past that trust barrier before they're in a stage where they're gonna go out and reach o- reach out with customers. 'Cause you're a liability."
+  },
+  {
+   "start": 989,
+   "speaker": "David DiNardo",
+   "text": "Yeah. You are a liability. And, and without actually doing the necessary work, it's... You're just creating risk for everyone. And what are your policies around employees? Like uploading stuff to Claude and ChatGPT and, like, is there a conversation that they have before they start being an employee? Like- Absolutely."
+  },
+  {
+   "start": 1007,
+   "speaker": "David DiNardo",
+   "text": "Yeah. That's, that's... You hit upon, I think, one of the biggest, challenges in cybersecurity. How do you, how do you secure the human, right? Yeah. So training is a big part of onboarding, making sure they understand the policies, the guidelines that we've laid around, laid out around, proper use of AI."
+  },
+  {
+   "start": 1024,
+   "speaker": "David DiNardo",
+   "text": "Like, we don't wanna slow anybody down, and we don't wanna stop them from using the tools that are there, but we want them to understand how to use them safely and how to, stay safe on the internet, whether it's in their personal lives or in our business. And there's a, there's a huge intersection between the two, right?"
+  },
+  {
+   "start": 1040,
+   "speaker": "David DiNardo",
+   "text": "The same cyber hygiene that's gonna keep you safe at work is also gonna help protect your banking information. So definitely we spend a lot of, time and effort on training people and making sure they understand how to do the job effectively and, and have the tools to do that right as well. Yeah."
+  },
+  {
+   "start": 1057,
+   "speaker": "David DiNardo",
+   "text": "Yeah. And it's interesting. Part of the AI associations I'm with, you have this, you know, and Raj would attest to this, most breaches are just simply because of negligence. So it... Even if you have a SOC 2, there is an opportunity for someone to just be negligent that causes risk. And if you look at the history of cyber, risk, it's usually finding one bad actor that exploited someone through some simple means that could have been prevented."
+  },
+  {
+   "start": 1079,
+   "speaker": "David DiNardo",
+   "text": "Social engineering is still big, and AI-... Just makes it easier. So the more you understand what that is, and you can protect yourself. What is social engineering? So that's using the human psyche to break into an organization, right? So it's tricking you in some way, shape, or form to give up information, or to let people into your systems, or, you know, well, at the end of the day, let go some money that, you know."
+  },
+  {
+   "start": 1104,
+   "speaker": "David DiNardo",
+   "text": "So for instance, you might get a call or your grandparents might get a call saying, \"Hey, you know, I'm in jail. Like, help me. Give me 2,000 bucks. Send it, you know, quickly so I can get out.\" And they create that sense of urgency. And, you know, with AI, they could also imitate your voice. And the poor unsuspecting grandparent wants to get you out of trouble and wires the money off to a, to a fraudster."
+  },
+  {
+   "start": 1130,
+   "speaker": "David DiNardo",
+   "text": "Like, that's social engineering at the, at the very basic level. On a corporate level, they may impersonate a client, they may impersonate, you know, a customer and, initiate an invoice or initiate a bill where the money goes, into a hacker's funds. On a large scale, I have seen a lot of business email compromise scams where somebody will trick you into entering your credentials on a fake site, harvest your credentials, monitor your email accounts, and sit on the email until there's a big transaction."
+  },
+  {
+   "start": 1165,
+   "speaker": "David DiNardo",
+   "text": "And usually you'll see them with, sometimes with lawyers and real estate, transactions as well, where the whole amount of money that the lawyer is supposed to hold in escrow for a client gets wired off to a hacker. And lying dormant. Could be six months, could be a year. Six months, could be a year."
+  },
+  {
+   "start": 1181,
+   "speaker": "David DiNardo",
+   "text": "Like, they wait for the opportunity, the right opportunity to strike and disappear with a lot of money. Yeah. Yeah, and I'm... While you're talking about that, I'm thinking about now you change the mindset to AI right now. Yeah. And you're like, people just wanna go. Yeah. And now you trust everything Claude says and ChatGPT says, and you upload more and more information to it, and it's like- Yeah"
+  },
+  {
+   "start": 1210,
+   "speaker": "David DiNardo",
+   "text": "Where's the, you know, where's the security around all that, right? Yeah. And in regards to AI, like, you're, you're, you're probably in a fortunate situation where you understand both things, right? Right. The AI plus the security. A lot of founders out there probably don't, and they just go. Has it prevented you from scaling faster knowing that like, \"Hey, I sh- should get the security down before we move fast\" type thing?"
+  },
+  {
+   "start": 1241,
+   "speaker": "David DiNardo",
+   "text": "Like, being an entrepreneur, you just wanna move. Right? Like, does that ever cross your mind? So with, with Caretrics, it's a, it's actually our unique differen- differentiator. You- Right... Can't have trust in personally identifiable information if you're not actively treating every account seriously."
+  },
+  {
+   "start": 1263,
+   "speaker": "David DiNardo",
+   "text": "The challenge with AI is the same challenge we had with literacy across the board. I find when we think about things like social media literacy and how it was used to abuse kids and how it was used to manipulate ideologies, you look at financial literacy of how it failed to teach kids about finances."
+  },
+  {
+   "start": 1281,
+   "speaker": "David DiNardo",
+   "text": "Yeah. With AI literacy, it's the same thing. Yeah. You look at those founders who are like, \"Let's build, let's grow.\" I have conferences where the clinic owners are uploading their, their PII into Claude and ChatGPT, and doing it in a means of like, \"No one's gonna find out,\" right? I'm gonna do it because you get so much value in return."
+  },
+  {
+   "start": 1300,
+   "speaker": "David DiNardo",
+   "text": "But you don't understand the consequence of basically putting it in an open forum. Just like people didn't understand the consequence of putting stuff on social media and realize it's not written in pencil, it's written in pen. Yeah. And with AI, it's the same thing. Like, if I upload something that is a list of my clients, that's written in pen."
+  },
+  {
+   "start": 1317,
+   "speaker": "David DiNardo",
+   "text": "That's not your retr- that's not retractable. That's being trained on. There's some things you can do to mitigate it, like ZDR, like zero-day retention, but a lot of this, are baseline principles that when you're in build mode, you're like, \"I'm gonna figure that out later.\" Yeah. But AI, unfortunately, is one of those things where the only time..."
+  },
+  {
+   "start": 1334,
+   "speaker": "David DiNardo",
+   "text": "If you say you're gonna figure it out later, you're gonna end up at risk and your company is gonna be in big trouble. So I'm, I'm very much motivated to coach people on what's the best practice. So yeah, it's okay to use ChatGPT for your business, but there are underlying guidelines and guardrails that you need to apply."
+  },
+  {
+   "start": 1355,
+   "speaker": "David DiNardo",
+   "text": "Yeah. So I'll give you an example for, for our product Caretrics. We know that clinic owners are using ChatGPT. And tell a bit about background about Caretrics. Yeah. Yeah, absolutely. So I'll start with, so we did this Canadian digital adoption program. We got exposed to several small business owners, of which were clinic owner operators."
+  },
+  {
+   "start": 1373,
+   "speaker": "David DiNardo",
+   "text": "So about 50 of the customers we served were, clinician, clinic owner operators. So this ranged from small acupuncturists to multi-location owners And what this program, even though some people had doubts about CDAP, what it allowed us to do is take a critical lens and look at how a, the service scope of a clinic works."
+  },
+  {
+   "start": 1393,
+   "speaker": "David DiNardo",
+   "text": "So you have the marketing aspect of it, you have the intake, which is what you can call sales, which is transition between clients, patients, as well as their, front desk, and then you have delivery. And what we were allowed to do with Caretrics is look at that full scope and understand where your gaps are and where you can do revenue recovery, where you can recover revenue based on the gaps in that scope."
+  },
+  {
+   "start": 1417,
+   "speaker": "David DiNardo",
+   "text": "And, we were very fortunate. I'll give you an example. We had a customer who joined us in June. They had an AR greater than 90, so accounts receivable greater than 90 was- And when you say, clinical, is it a physician, a dental practice, a physiotherapist? We focus on allied health and rehab therapy."
+  },
+  {
+   "start": 1433,
+   "speaker": "David DiNardo",
+   "text": "Okay. So my background is in dental as well, so I worked with a lot of DSOs. But specifically for Caretrics, we're, we're targeting like naturopaths, physiotherapists, acupuncturists. B- a big part of our business is counseling and mental health. It's actually our biggest business. And what we did is the customer comes on board, and we, they had AR greater than 90 days was 160,000, and four months later, they're at 50,000."
+  },
+  {
+   "start": 1464,
+   "speaker": "David DiNardo",
+   "text": "So they've recovered close to $90,000 in less than five months, and that's not because we hired some special AI agent. It's because we built a disciplined workflow routine-... Tied to their biller And in most cases, AI enables the human, but there's a lot of work that goes under wraps that is very hard for someone like a biller to call an insurance company, to spend the line on the phone, manage 60 claims, a week, and maintain all of that in their head."
+  },
+  {
+   "start": 1493,
+   "speaker": "David DiNardo",
+   "text": "So what AI in our tool at Caretrics does is it enables them to help, expedite that process and manage all of the stuff as they're going through recovering claims, dealing with re- rejections, calling back, escalating to supervisors. So it really gives them a s- simplified way to, have context of where these claims are and recover them as fast as possible."
+  },
+  {
+   "start": 1515,
+   "speaker": "David DiNardo",
+   "text": "And AR you mean accounts receivable? Yeah. Okay. Yeah. So- Accounts receivable... A counselor will have $100,000 in accounts receivable. Yeah. You have built an agent or a tool- Yeah... That follows each of that workflow to recover that quicker- Exactly... For cashflow and- Exactly... For bad debt. Yeah, exactly. And the risk with accounts receivable, as you're aware of, once it crosses 120 days, there's a chance it'll never recover."
+  },
+  {
+   "start": 1541,
+   "speaker": "David DiNardo",
+   "text": "Yeah. So there's a delta of time where you need to be very disciplined. Is there a stat on that? Like, after 120 days, like- It really depends on the discipline. Right. Like, some of them, it's just expected that- Right... The insurance company takes longer, but it is significantly higher once you're-- the longer the recovery period- Yeah"
+  },
+  {
+   "start": 1557,
+   "speaker": "David DiNardo",
+   "text": "The less likelihood you're gonna ever recover. And the moment people start caring about this, David, is when it's a year goes by, they're not gonna recover and they gotta do a write-off. That wake-up call where you have to write off $120,000 is like, \"Okay, I actually need to care about my billing.\""
+  },
+  {
+   "start": 1572,
+   "speaker": "David DiNardo",
+   "text": "Yeah. And we've had a few clients where it's like, we're never gonna let this happen again, because it's like, when margins are thin, as most clinics are, it's-- you gotta really focus. And it must pay for itself. I mean, like, you get cashflow earlier. Yeah, exactly. You- Yeah... I mean, can invest and do other stuff with it."
+  },
+  {
+   "start": 1587,
+   "speaker": "David DiNardo",
+   "text": "- Yeah... Just getting it earlier makes even more sense. Yeah. I forget it when- And our tool will go and help identify those cases where the AR is sort of hanging around, but also other opportunities for revenue recovery, like patients who have canceled an appointment and never rebooked, right? That's revenue sitting there waiting to be collected."
+  },
+  {
+   "start": 1607,
+   "speaker": "David DiNardo",
+   "text": "You haven't called the patient back. So we'll-- our tool will actually surface a lot of revenue opportunities like that, AR being one of them. It's the biggest recovery. But a lot of clinic owners will not know what their AR is just because the systems aren't designed that way, right? They are operational systems."
+  },
+  {
+   "start": 1624,
+   "speaker": "David DiNardo",
+   "text": "They will take in all the details, but unless you go to specific reports, unless you look for specific details, you're not gonna find them. And what we do is we surface all of those details for you, prioritize, in a way that you can action and move on and really help your clinic perform its best."
+  },
+  {
+   "start": 1641,
+   "speaker": "David DiNardo",
+   "text": "Yeah. You've done the 50 users. You figured out the workflow. Yeah. You found the problem. Yeah. Now what? Like, you're now, I d- I'm doing the research. Is Jane App is the- Yep. Do you connect to Jane App or...? Yeah, we love Jane App. We've, we've talked to- Good call out Jane App if they're listening. We do."
+  },
+  {
+   "start": 1662,
+   "speaker": "David DiNardo",
+   "text": "We love Jane App. They're a Canadian company. Right. We're, we're a small business Canadian company. The... I'll tell you a very simple reason why Jane A- Jane App came to the forefront. So of the 50 clients we did for clinic owners in CDAP, I would say 40 of them use Jane App. Yeah. Of the, all of our client base, six got acquired All of those that got acquired were on Jane App."
+  },
+  {
+   "start": 1687,
+   "speaker": "David DiNardo",
+   "text": "And what ends up happening is because Jane has won the hearts of practitioners, it's very hard for anyone to move off of Jane because at the end of the day, your core is your people. And with Jane, they've done a very good job of enabling, practitioners tools, that, make their lives easier."
+  },
+  {
+   "start": 1707,
+   "speaker": "David DiNardo",
+   "text": "I would say some of the other tools may be stronger in other aspects, but when it comes to the, the true value of Jane is, like, most practitioners would swear by and not want any other sy- systems. So we had to make a decision on, okay, we're- we need to build this out. We realized that after working with these clinic operators that there's an opportunity for us to help identify these gaps."
+  },
+  {
+   "start": 1729,
+   "speaker": "David DiNardo",
+   "text": "We didn't wanna fill the gap of, like, being more a marketing pipeline and demand generation. We really wanted to figure out ways to make more money with money you've already earned. Like, how do you recover revenue that's already made or you've already earned? So we decided to go with Jane. We went through, a few enterprise security, maturity reviews, so that expedited our security policy and procedures."
+  },
+  {
+   "start": 1754,
+   "speaker": "David DiNardo",
+   "text": "And now we're trying to get to a stage where we can be a Jane development partner. Easier said than bo- than done because there's a lot of organizations competing to get part of that infrastructure. But we do talk to their VP of product partnerships to follow their rules and guidelines. So everything we do at Jane, we never write back into the system."
+  },
+  {
+   "start": 1772,
+   "speaker": "David DiNardo",
+   "text": "We never pull notes. We don't pull personally identifiable information. We work within the confines of what's available, and that's one of the data sources we care about. But to actually get the true picture of helping these clinics grow margin, we also need, like, profit and losses. So we pull in P&Ls."
+  },
+  {
+   "start": 1788,
+   "speaker": "David DiNardo",
+   "text": "We don't have a QuickBooks integration or anything, so that we actually take P&Ls from their bookkeepers or from their accountants, and then we have the production data and we tie that to their expense and operational data to have a picture. And this is where I think there's opportunities for us to work with Taxifi-"
+  },
+  {
+   "start": 1802,
+   "speaker": "David DiNardo",
+   "text": "And figure out how we can m-man- m- like, bridge that gap. But it's, it, for us, really what we've been doing is, giving them a sense of areas they need to-- what needs attention first, where do they fix these areas of issues, and what do they need to do next? I love that so much, and I think business owners really have to think about that prior research of going all in on-- 'cause to develop a relationship, build the, like, go all in on getting yourself into Jane App is a full-time job."
+  },
+  {
+   "start": 1834,
+   "speaker": "David DiNardo",
+   "text": "It's, it's a lot of work- Yeah... And a lot of trust and a lot of whatever. When you said What, six apps got acquired by Jane App? Like you- Six of the clients that we were working with- Right... Were purchased not by Jane App, by, by larger- Okay... Larger clinic groups. Because they were on Jane App. But they were on Jane App."
+  },
+  {
+   "start": 1852,
+   "speaker": "David DiNardo",
+   "text": "Right. Yeah. Like doing that analysis, 'cause there's like w- you know, we talked about marketing in the hallway. There's email marketing, there's partnerships, there's this, there's a million and one avenues. As a small business owner, you can't go after a million and one avenues 'cause there's just not enough time in the day."
+  },
+  {
+   "start": 1870,
+   "speaker": "David DiNardo",
+   "text": "Yeah. Right? The fact that you figured out a strategic move and then now are going all in on it, I think has to be highlighted for all small business. That's how I've done well is partnerships. It's like I go all in, I know what partnership, I know exactly what they do, I go to all their conferences, I do everything I need to do to build that relationship so that I'm in, and it becomes a lead generation tool for me."
+  },
+  {
+   "start": 1894,
+   "speaker": "David DiNardo",
+   "text": "Yeah. It becomes a potential acquirer for me. It becomes all these different things. Well, and you have to speak with authority, right? Yeah. And I can't help a clinic owner that's using this like Jane and not have deep knowledge- Correct... In how it works- Right... What they need to do- That's another good point"
+  },
+  {
+   "start": 1912,
+   "speaker": "David DiNardo",
+   "text": "How they need to do it. Yeah. And I would say arguably we've spent more time in Jane App than m- I would say a vast majority of clinic owners. Yeah. Because we're not just doing it from a clinic operations perspective, an owner perspective, we're also doing it from a technical perspective. So we have such a breadth, and we're doing it from a security perspective."
+  },
+  {
+   "start": 1930,
+   "speaker": "David DiNardo",
+   "text": "So I feel like, you know, when you vest a lot of time into a system, it allows us to then better support the end customer and their issues. And the way we kind of look at AI and what it's doing, it's, it's really changing how you can't really be hands-off anymore. What really healthy companies are doing is they're, they're working with end users, with their clients using AI to serve and drive outcomes."
+  },
+  {
+   "start": 1959,
+   "speaker": "David DiNardo",
+   "text": "And for us, we've, we've kind of taken that wholeheartedly. It's like we can really get in with a clinic owner and find where they're struggling and work with them to achieve better outcomes. A good example is, and I, and I always look at this example as one of the saddest ones, but it's so real, and it happened with my family, it's happened with a lot of our clients."
+  },
+  {
+   "start": 1979,
+   "speaker": "David DiNardo",
+   "text": "They work their butt off for a year. They have 3 million in production revenue, and then they're like, \"We have 3 to 4% margin.\" So they have such a thin margin that they can't, like, protect themself from risk. They sometimes start with a, unfair distribution between their practitioners and the clinic owner."
+  },
+  {
+   "start": 2000,
+   "speaker": "David DiNardo",
+   "text": "A lot of, practitioners don't really understand, how it is to operate a business, just like I'm sure you've had staff that they never really understood that there's lots of cost that goes into operating the business. And then it's like you are not paying yourself well because you're the owner. So for a lot of clinic owner operators, they're stuck in this predicament where they're not paying themselves a good salary, they're responsible for their entire staff, and they wanna grow an asset, but the asset's not big enough because their margins are low."
+  },
+  {
+   "start": 2028,
+   "speaker": "David DiNardo",
+   "text": "So what ends up happening is they sell and they don't get a multiple that they deserve, and they could've been better served just working as a physiotherapist or as a naturopath. So Caretrics works on solving that problem. Like, we really want people that do good to do well. Like, if you enter into care and your life is dedicated to helping people, like, you generally want to help people."
+  },
+  {
+   "start": 2050,
+   "speaker": "David DiNardo",
+   "text": "I know so many people that do businesses that don't help anyone and they make a lot of money. And they've made a killing not really helping humanity. But you look at a practitioner who goes in and says, \"I wanna open up a clinic that helps people,\" and you realize that they've been grinding for 20 years-"
+  },
+  {
+   "start": 2066,
+   "speaker": "David DiNardo",
+   "text": "And they're basically selling their clinic at cost, it makes me sad. Yeah. So, and I think there's small tweaks and systems and support that we can provide them that can change that game completely, and that's where I see AI's help. Yes. 'Cause I'm-- I feel like with small business owners that had had to take the brunt of that effort- Yeah"
+  },
+  {
+   "start": 2084,
+   "speaker": "David DiNardo",
+   "text": "And do it on the back of their shoulders, you can have a team like us and look at the data and do small tweaks that can take that 3 to 4% margin and increase it to probably 15. And, yeah, so that, I get excited about that. Now, when you bill the-- when the client builds-- bills the insurance company, do you s- y- and if you have access to the Jane App, you see all the clients that have been billed, and you cross-reference it with the insurance of how much money- Yes"
+  },
+  {
+   "start": 2113,
+   "speaker": "David DiNardo",
+   "text": "Should be coming? Yeah. They-- so Jane has their own, clearing house. They also use ClaimMD. There's a lot of, contractors that work in that sphere. And each one has a, I would say, a specific purpose. So some might be claim verification, some might be just claim submissions. We kind of work, at the, at the action layer."
+  },
+  {
+   "start": 2134,
+   "speaker": "David DiNardo",
+   "text": "So our entire objective is understanding what activities did the biller have to go through to recover a claim. And we monitor those activities to determine if any of those things can actually be automated through AI. So a good example is, I call it the $8,900 case, where it took 215 touches, meaning that they had to do outreach, they had to escalate it, they had to call back 215 times, I think it was like 219 actually, from-- for over two months to recover $6,500 or $8,500."
+  },
+  {
+   "start": 2168,
+   "speaker": "David DiNardo",
+   "text": "That example is beautiful because when it comes to a biller and clinic owner relationship, a lot of times the biller doesn't get credit But if the biller is, i- if it's transparent about how much effort they're putting into the claims and the recovery, and an owner can see that person spent two- over 200 engagements to recover $8,500 from my clinic, that should be a victory."
+  },
+  {
+   "start": 2189,
+   "speaker": "David DiNardo",
+   "text": "We should all celebrate. We should send a note, and that person recovered a claim that is really hard to recover. That goes under the, under the radar for a lot of operators. Yeah. So for me, it's, you know, what I really love about our system and what we're doing at Caretrics is operate- operators need visibility."
+  },
+  {
+   "start": 2204,
+   "speaker": "David DiNardo",
+   "text": "So the front desk, you need the billers, the care coordinators, they're the, they're the machine that drives a lot of these clinics, and their work is always kind of not visible. So if we can use data and we can use, specific workflows that drive outcomes, and then share that with the team so that- Yeah"
+  },
+  {
+   "start": 2223,
+   "speaker": "David DiNardo",
+   "text": "They can get visibility. And a lot of times what happens, we get comments like, \"Oh my gosh, I didn't know that sh- like 60% of our discovery calls convert into a, a ongoing patient.\" Like, that is a huge thing to know. \"Oh, I didn't know that after our third visit, most of our drop-offs happen for this treatment type.\""
+  },
+  {
+   "start": 2241,
+   "speaker": "David DiNardo",
+   "text": "So the more information that we can support and then allow them to work towards recovering it helps. So yeah. I think one of the things that we do uniquely is we meet with our clients on a regular basis, and we go over some of these data points and some of this information we've gleaned from their systems."
+  },
+  {
+   "start": 2257,
+   "speaker": "David DiNardo",
+   "text": "And I think that goes back to the point you raised about, AI and trust is how do you build trust, and going all in and specializing in something, getting deep into it is definitely helpful. But at the end of the day, it's the human-to-human relationship and the human-to-human, contact that really wins out in this age of AI, I think."
+  },
+  {
+   "start": 2278,
+   "speaker": "David DiNardo",
+   "text": "And to add to that, as I'm building Taxifi, I'm seeing-- I'm doing the same thing. I'm working with the clients to give me features. What I have to also do while the client tells me the features is like separate, like, the wants and the, like, the musts type of thing. Yeah. Like, they want everything. Yep."
+  },
+  {
+   "start": 2299,
+   "speaker": "David DiNardo",
+   "text": "And now you can build it- Yeah... But it changes your product completely if you just keep on building features- Yeah... That only 5% use. Yep. Right? Yeah. So I'm actually saying no - Yeah... 75% of the time, and 25% I'm like, \"Okay, that makes sense to me.\" That moves the res- the operation to a result or, you know, whatever the feature is."
+  },
+  {
+   "start": 2322,
+   "speaker": "David DiNardo",
+   "text": "Yeah. Yeah. Are you guys seeing the same thing? So I'm, I'm gonna actually ask you a counter question on that, David. Yeah, absolutely. Do you think AI actually makes it so we can build all those features and have them tailored for each individual person? I think that's a great question to have. Yes."
+  },
+  {
+   "start": 2343,
+   "speaker": "David DiNardo",
+   "text": "However, what's your... Who's in your business that can support it all, too? Yeah. Like, so if you have a big team that you potentially don't want, you wanna keep, and you wanna build all those features, but building a feature is one thing. What's the distribution of that? So, like, let's say I build uploading a receipt- Yeah"
+  },
+  {
+   "start": 2364,
+   "speaker": "David DiNardo",
+   "text": "For transactions. Okay. Well, that's a feature that maybe not everyone's gonna use 'cause they're not gonna take pictures of the receipt and uploading them to Taxifi. How do I distribute that? Like, do I now sell that as a meta ads? Like, how do I get more clients that are specific for that? Yeah."
+  },
+  {
+   "start": 2383,
+   "speaker": "David DiNardo",
+   "text": "Versus, well, someone needs bookkeeping, someone needs their sales tax. That's a huge market that I only have capacity for. Yeah. Focus on that first, then move on to it. So yes, you can tailor to it, but also that tailors to a lot of different customers. Right. Right? So I guess the tailoring problem comes after the distribution problems."
+  },
+  {
+   "start": 2407,
+   "speaker": "David DiNardo",
+   "text": "Right. Right? What's your distribution? What's your distribution? Yeah. And I think that's a common problem all of us founders are facing. We can build a product, we can probably build it faster and more secure now with all the tools we have. How do we get it to market? How do we distribute? How do we actually make it sell?"
+  },
+  {
+   "start": 2424,
+   "speaker": "David DiNardo",
+   "text": "Yeah. Yeah. Well, and it's interesting, I think we talked about this before, where I previously loved to build products where I can be in the shadows and let- Yeah... The product speak for itself. Unfortunately, now you can't do that. Yeah. Because now you're competing with commoditized products where- Yeah"
+  },
+  {
+   "start": 2439,
+   "speaker": "David DiNardo",
+   "text": "Commoditized- Yeah... Value o- offers. Yeah. So people can clone your product, people can create one example of a product that already exists. So now we have this super saturated world of everyone has offers that are crossover. You know, I think about Caretrics, just within Ottawa alone, there's like four or five different companies-"
+  },
+  {
+   "start": 2459,
+   "speaker": "David DiNardo",
+   "text": "That are kind of doing different things- Something... That are somewhat the same. Yeah. And when it comes down to, you know, do you wanna compete? No. No. It makes no sense to compete. The reality is, how can you drive outcomes better, and how can you actually serve the end customer- Yeah... That you're trying to build it for?"
+  },
+  {
+   "start": 2474,
+   "speaker": "David DiNardo",
+   "text": "And I feel like distribution is really hard. That's why it's like the good thing with AI, the outcome is like it forces authenticity. It forces us to have real conversations. It forces us to be real. It forces our brand to actually be tied to people versus this arms-length relationship we used to have."
+  },
+  {
+   "start": 2491,
+   "speaker": "David DiNardo",
+   "text": "So I think there's gonna be, much more, requirement for people to be supporting what they're building versus kind of just this invisible brand that- Yeah... Doesn't have anyone behind it. 'Cause how do you trust? How do you... Like, the new marketing is trust. Yeah. Right? It's no longer this account-based marketing."
+  },
+  {
+   "start": 2509,
+   "speaker": "David DiNardo",
+   "text": "It's like, how fast can you build trust- Yeah... For that person who's gonna look at your brand in six seconds and believe that that's something I should spend my time on? I totally agree. Does that answer the question online? It does. Yeah. And I was gonna ask a follow-up. Sure. Why, how, what's your approach to solving the distribution problem?"
+  },
+  {
+   "start": 2526,
+   "speaker": "David DiNardo",
+   "text": "Bu- well, building in public has been huge- Yeah... Huge for me. And just, like, being open about the wins, the losses, the features, the development. Like, honestly, I haven't spent a dollar on marketing, and we're acquiring clients like crazy. And then it's the referral game, right? Like, what... You know, how do you build this referral engine- This is my motto Who owns the trust bridge?"
+  },
+  {
+   "start": 2558,
+   "speaker": "David DiNardo",
+   "text": "Whoever owns that trust bridge, audiences have big time relationships with them. For example, one of, in SaaS North, a Stanley game, right? Yeah. They are a distribution factor to creators and solopreneurs. Yeah. How do you build trust with Stanley, Jane App, all these apps, where now you're connected with them in the partnership community, where now their clients trust them, and then they trust you?"
+  },
+  {
+   "start": 2588,
+   "speaker": "David DiNardo",
+   "text": "Go through people. Selling directly anymore, I think it's completely gone. That old sc- that type of mentality is not there. There's too much noise, right? Going back to the human, the handshaking, the conferences, like, all of that I think are gonna s- explode even more. And the good thing is, or bad thing, is there's gonna be a lot of technical founders now that might not wanna do that whole distribution channel."
+  },
+  {
+   "start": 2619,
+   "speaker": "David DiNardo",
+   "text": "On the opposite side is the non-technical founder. You still have to be somewhat technical to build the app and make sure that the security and all that's around it. So whoever's, like, in between I think is gonna have a huge impact on it. Whoever wants to dive into AI is gonna have a huge impact on it, but you're gonna need both."
+  },
+  {
+   "start": 2640,
+   "speaker": "David DiNardo",
+   "text": "You're gonna need to- Totally... Get out of your comfort zone and do speaking engagements, do podcasts, do all of the things that are not normal for people. Yeah. For sure. When you guys, started your business, are you guys looking to, like, raise money now? Do you think you need to raise money? Is, like, has that whole venture tech development changed in your guys' mindset?"
+  },
+  {
+   "start": 2664,
+   "speaker": "David DiNardo",
+   "text": "Capital is an interesting dilemma because there's, there's a right time to raise capital, there's a right type of company to raise capital, there's, there's momentum that you build when you can raise capital, and then there's also companies that you can build that don't necessarily need capital. So we've bootstrapped."
+  },
+  {
+   "start": 2680,
+   "speaker": "David DiNardo",
+   "text": "I think that from our perspective, the only time we would wanna raise capital is when we're at an inflection point where we have leverage, that it makes sense, and we've built a formula of input outputs that are, can justify that need for growth capital. W- the distribution problem is exactly where I would say if we've solved this, and we can say this"
+  },
+  {
+   "start": 2703,
+   "speaker": "David DiNardo",
+   "text": "And this is actually the bigger challenge now with venture capital is the, the ac- customer acquisition equations are really hard. Because before it would be like, \"I can invest this much on ads. I can invest this much on, on media spend. I can invest this much on outbound for emails, and I can assume that this is my cost to acquire customer and this is how much I'm making."
+  },
+  {
+   "start": 2722,
+   "speaker": "David DiNardo",
+   "text": "This is my gross margins.\" That game's changed, right? So that, you can still build businesses where you can have unit economics behind it-... But the scale is much less determined, deterministic. Simply because AI is getting better, which means that there's more saturation coming from people- Yeah... Who are just never existed, who are now pumping stuff into the market."
+  },
+  {
+   "start": 2741,
+   "speaker": "David DiNardo",
+   "text": "So, it's one of those things that how do you build leverage in a game of AI? So that's something we talk about all the time. Like what is a moat? Like this magic word of moat-... In AI is a very hard discussion because, you know, at the end of the day, you look at companies that will stay around forever, it's because they are so sticky and so valuable to their customers that those customers will never wanna leave."
+  },
+  {
+   "start": 2765,
+   "speaker": "David DiNardo",
+   "text": "Doesn't matter what the cost is. So how do you become so valuable to a customer that it just doesn't make sense for them to leave? I always look at the Shopify equation. Shopify, if you sell $20,000 of inventory on a Shopify store, why would you ever leave? The cost for the s- the store relative to your output doesn't make sense, so I would just stay with Shopify forever."
+  },
+  {
+   "start": 2784,
+   "speaker": "David DiNardo",
+   "text": "Their product keeps on improving. It stays with the market. They have a extr- incredibly sticky product because of it. So, you know, how do other companies, and this is what we think about with Caretrics, how do we do the same thing? And once we have that proof, because we're- we've only launched in August of 2025, so we're relatively young."
+  },
+  {
+   "start": 2800,
+   "speaker": "David DiNardo",
+   "text": "How do we have that three to five-year, retention rate that is what, you know, VCs look for, or even angel investors? And then on top of that, the bigger thing I would say is like, how do you grow your accounts? So for us, we have a SaaS model where we charge, let's say $200 a month. Most healthy organizations now have this, this growth model where each account you can, you can increase the amount of money you're, you're raising or you're, you're, you're collecting from them based on the value you're creating."
+  },
+  {
+   "start": 2829,
+   "speaker": "David DiNardo",
+   "text": "So in our case, there's always an opportunity where we can do, you know, potentially helping them make more revenue. And is there a way for us to make a small percentage of that gain? We don't know, but those are things we think about. So the game has changed a lot. It's a much different, Much a different approach to building businesses."
+  },
+  {
+   "start": 2849,
+   "speaker": "David DiNardo",
+   "text": "And sorry, just to your point, a lot of senior software developers don't wanna be in this game. It's interesting, like a lot of my tenured friends who have been senior incredibly smart developers are kind of not liking this because it's that same thing where their core competence is become commoditized."
+  },
+  {
+   "start": 2868,
+   "speaker": "David DiNardo",
+   "text": "And now they need to be a different version of themselves. Yeah. They can be very good at it, but it's, it, what their skill set and what they were kind of their claim to fame has changed. Yeah. So it's like now they have to be more product manager centric than actually deep coders. And the question to the moat, I think about this a lot too, what happens if there isn't a moat?"
+  },
+  {
+   "start": 2890,
+   "speaker": "David DiNardo",
+   "text": "Like, everyone is thinking about that big Shopify thing. Yeah. But if you could just build features and products and, you know, maybe it is a one, two, three year get the product where you can just sell it, move on to the next one. Like, it's not a 100-year business anymore. Like, and that's how I'm also thinking about everything now too."
+  },
+  {
+   "start": 2913,
+   "speaker": "David DiNardo",
+   "text": "It's like The moats are changing every day, right? Like, the vision of, data before ChatGPT was like, data's everything. Now, ChatGPT, Claude, all the AIs, they own all the data, right? You own a portion of a portion of the data that probably will get replicated in the next X amount. Jane App owns all the data, right?"
+  },
+  {
+   "start": 2938,
+   "speaker": "David DiNardo",
+   "text": "We own a portion of it. So I'm curious, like, I'm coming from someone that has their MBA, went through, you know, 15 years of entrepreneurial. I'm thinking about, like, how can I turn business upside down now? Because that's how I feel it is. Like, everything I think about now, I'm like, \"Yeah, that was how I was pre-wired five years ago.\""
+  },
+  {
+   "start": 2960,
+   "speaker": "David DiNardo",
+   "text": "What is it now? Yeah. And what is it in the future? Does that go through your guy's mind or... Absolutely. I, although I think you hit upon a point that, you really need to think about it's, is the value of the data. 'Cause ChatGPT doesn't have all the data and Jane App doesn't have all the data. What you have, the data you have about your business and your operations and your product and your customers is unique to you, and how do you actually make use of that, right?"
+  },
+  {
+   "start": 2991,
+   "speaker": "David DiNardo",
+   "text": "What are the insights you can get from that, and what are the, what is the value you can get from that? And I think you're gonna start to see a lot of value being put on niche data collections like that-... That are very unique to you- Yeah... And your client base and your operations. Yeah, I love that."
+  },
+  {
+   "start": 3007,
+   "speaker": "David DiNardo",
+   "text": "And that's, that's one of the things that I think in this AI world people are not thinking enough about. Yeah. And as you go and put that data into Claude, you're almost giving it away for free. Yeah. Right? And I think it brings us to another topic of conversation that Rob and I have is what is the future of LLMs as they exist today, right?"
+  },
+  {
+   "start": 3028,
+   "speaker": "David DiNardo",
+   "text": "And the difference between public and private LLMs and on-prem LLMs and, you know, custom-built LLMs that are gonna analyze your data with your context without exposing it to the world. Right? And I think there's, there's a certain value that's gonna be derived from having... 'Cause if you're a business that's been in operation for any length of time, you've accumulated very valuable insights and information and really data that you've collected over the years that are gonna help you get an edge over someone else who's just starting out."
+  },
+  {
+   "start": 3062,
+   "speaker": "David DiNardo",
+   "text": "So AI's gonna help them build the tool, but it's not gonna make up for the lack of 10 years of real operational data that you have gathered. Yeah. I, I love this because I think about there's, clinic owners that are 35 years they've been operating a clinic. That operational context is ideally what ChatGPT and Claude wants."
+  },
+  {
+   "start": 3081,
+   "speaker": "David DiNardo",
+   "text": "Yeah. There's organizational context, which is a little bit easier to capture, but operational context is, like, experience, lived-... Experience of trial and error through learnings, through, just raw effort and trials and error, and I would be very careful as a clinic owner where that goes, right?"
+  },
+  {
+   "start": 3100,
+   "speaker": "David DiNardo",
+   "text": "Because that is your, part of your asset. I think data, for example, like the source data from operational systems like Jane are extremely valuable, but y- you have to think about it from a, a holistic context perspective. So organizational context, production context, which is like Jane, then you have operational context, and then you have financial context."
+  },
+  {
+   "start": 3124,
+   "speaker": "David DiNardo",
+   "text": "The, the speed to context is really what a lot of these LLMs are aiming for. They wanna capture as much context so h- they can inform themselves as much to give you back as much information as possible. But people need to be very careful about how much context they give to LLMs simply because they w- what is once your best friend is gonna become your fastest competitor."
+  },
+  {
+   "start": 3144,
+   "speaker": "David DiNardo",
+   "text": "And on the, and on the pricing, you mentioned SaaS pricing. I went to another conference, or another seminar at SaaS North, and they talked about outcome pricing, fixed price pricing, SaaS pricing. There's like four-- three panelists, and everyone's doing it differently. I do not know how to price clients right now."
+  },
+  {
+   "start": 3164,
+   "speaker": "David DiNardo",
+   "text": "Yeah. Like, and that's why I'm so heavy on the onboarding 'cause I'm trying to figure out what are my true token costs. Those are going up. What is my labor cost? That's going up. You know, subscription, like I don't have a number at all to what pricing is. Yeah. What's, what's your guys' input on pricing? So, and Raj, you can talk to this."
+  },
+  {
+   "start": 3184,
+   "speaker": "David DiNardo",
+   "text": "It is a har- it's a very, this is an existential challenge, right? Yeah. Because even by just saying you're doing SaaS pricing, you're kind of following to the, \"I'm, the SaaS is dead\" model, right? Yeah. I feel SaaS pricing worked because it's predictable. Yeah. So if I'm purch- if I'm a purchaser and I know I have a fixed cost annually that is controlled, what is my investment versus my ROI?"
+  },
+  {
+   "start": 3206,
+   "speaker": "David DiNardo",
+   "text": "That's what I like SaaS pricing about, it's predictable. Tokens on the other hand, you look at large enterprises, I have friends, some work in the military, some work at other enterprises, and they talk just about their Claude spend. They're talk... It, it increases all the time. They don't have a cap on it."
+  },
+  {
+   "start": 3224,
+   "speaker": "David DiNardo",
+   "text": "They don't have parameters on what, what good use versus bad use is. Right. They're not using local models. I think what's gonna happen is there's gonna be a come to Jesus moment where they realize that this is not the way we should be operating, because a lot of people are riding on, \"We need to use AI or else we're gonna be left behind\" mindset."
+  },
+  {
+   "start": 3242,
+   "speaker": "David DiNardo",
+   "text": "I think that outcome-based product pricing is interesting. The problem really, and I'll just use Caretrics as an example, let's say we drive 5% revenue for your clinic. At what baseline, what's, what, like, how do we look at your expenses? You have contracts. There's, there's... E- every outcome is not transactional, right?"
+  },
+  {
+   "start": 3261,
+   "speaker": "David DiNardo",
+   "text": "Yeah. So when you look at a organization and I'm looking at your profit margins at the end of the year, it's really hard for me to say, \"I'm gonna take 5% of that and that's gonna be ours.\" So I, I think there's gonna be a lot of business model innovation that happens over the next few years. I'm hoping that I'll, I'll stay, like, on top of it and be able to price it accordingly."
+  },
+  {
+   "start": 3280,
+   "speaker": "David DiNardo",
+   "text": "But right now for me, it's just the easiest to kind of stick with w- how people have been used to paying. You know, this whole idea of like utilish- utilization-based pricing where you have a token and you can take a little bit on top of the token, I like. I like that from an economics perspective. But from a customer perspective, where they have a ever-growing amount of spend, it's, it's a little bit risky and eventually it's gonna get to the point where people are not gonna wanna pay for it."
+  },
+  {
+   "start": 3303,
+   "speaker": "David DiNardo",
+   "text": "Yeah. I think pricing models evolve over time, but at the end of the day, it's a very simple equation. What value are you bringing to your clients? And if you're bringing value commiserate to what you're charging them, you're viable, and that's it, right? So it's, it's as simple as that. How do you actually price that out?"
+  },
+  {
+   "start": 3321,
+   "speaker": "David DiNardo",
+   "text": "How do you make sure you're bringing value? That is the bigger question, in my mind. I'm gonna pose a question to both you guys. Do you think SaaS is dead? I think SaaS as it stands today is definitely, you know, going to be rethought. I don't think the days of just putting a software out there and letting people use it is gonna fly."
+  },
+  {
+   "start": 3346,
+   "speaker": "David DiNardo",
+   "text": "Two reasons. One, you can, you can build almost anything yourself with a little bit of AI today, right? So why wouldn't you build something that is more customized and more suited for you? But then you run into the life cycle management problems. So you're not-- you're kind of on that fence, and that'll open the door to a lot of smaller operations that can build more customized offerings, that can work closely with you, that you trust."
+  },
+  {
+   "start": 3374,
+   "speaker": "David DiNardo",
+   "text": "So I think that the days of the big SaaS as they stand are, you know, definitely, it's gonna be rethought. But then coming back to sort of the small person or small company that's building something with you, y- they're also developing a trust factor, and they're meeting with you regularly. And that's something we do at Caretrics, is meet with our clients regularly as well, just because you have to build that trust, and you have to provide value beyond what the software can give you these days to be able to build that trust and deliver, what the clients expect."
+  },
+  {
+   "start": 3409,
+   "speaker": "David DiNardo",
+   "text": "So I think this whole SaaS business is going to change. There might be still big players, but on top of that, there's gonna be a service layer, the human element, the customization, the hyper, localization, if you will, that I think is gonna factor in, to a lot of these SaaS products Yeah, and I look at like Airtable was a darling."
+  },
+  {
+   "start": 3430,
+   "speaker": "David DiNardo",
+   "text": "Yeah. Got sold for a lot less than their, their- Yeah. And the CEO clearly said, \"We don't know how predictable the future's gonna be in terms of SaaS products.\" So that's a very telling sign that, like you said, these large SaaS players that acquired a large part of the market share now have so much competition that they no longer can have these large VC funds putting money in."
+  },
+  {
+   "start": 3451,
+   "speaker": "David DiNardo",
+   "text": "They... There has to be a different way. I feel that exactly like Raj said, SaaS to me is a... The idea where you have an onboarding tool that is self-run by a user and they cr- extract value out of it is probably not gonna happen anymore. I feel even with how we build products, you know, when you... Like, a product should answer questions, and how those questions are answered, especially with AI, no longer is just a dashboard or a report or a single screen."
+  },
+  {
+   "start": 3485,
+   "speaker": "David DiNardo",
+   "text": "Now you have to meet people where they're at. So the concept of SaaS was developed around screens, and even before you had mobile, you had desktops. So I think SaaS will evolve just like interfaces. You know, the c- conversations we have about how do you serve customers, now it's like voice, it's, it's multimodal, it's, it's through different distribution means."
+  },
+  {
+   "start": 3505,
+   "speaker": "David DiNardo",
+   "text": "It's in your car. It's like meeting them where they're at. So fundamentally, just that alone is gonna change how people interact and experience your product and answer the questions they need. So how do you price that, and how do you offer that? I think that, you know, my biggest belief with the direction of where SaaS is going is, you know, Andreessen Horowitz had this SaaS software in a service, versus software as a service."
+  },
+  {
+   "start": 3531,
+   "speaker": "David DiNardo",
+   "text": "Yeah, absolutely. And I feel like- Every, because we're going back to this feeling of humans, right? People want people. They wanna talk to people. They don't want agents. Like, there's gonna be kind of two ec- economies. There's gonna be the agent and agent interaction economy, which will be incredible."
+  },
+  {
+   "start": 3547,
+   "speaker": "David DiNardo",
+   "text": "There's gonna be lots of money to be made. And then there's gonna be the, the new human-led driven SaaS products where it's su- support with experts, economy. These experts will still be using AI, driving their workflows, and making great things out of it, but it's still gonna be what humans want is me talking to you."
+  },
+  {
+   "start": 3567,
+   "speaker": "David DiNardo",
+   "text": "Like, I don't want to talk to a computer. Yeah. I wanna talk to David- Yeah... When I do my taxes. Yeah. Even though you use 95% of it is enabled- I agree... So I think the two new economies are gonna be agent to agent communication where you're building tools that can live within this queuing system, and then how do I talk to people that are gonna use the tools and the breadth of knowledge they have to drive my outcomes, and what's that?"
+  },
+  {
+   "start": 3590,
+   "speaker": "David DiNardo",
+   "text": "Is it so- software and a service? Whatever the case may be, it will still be something that, will live, like no matter what. I, I don't want outside of that, you know? I want to be able to talk to people. I want them to drive my outcomes. I don't know- So are you considered software and a service? Y- at this point, yeah."
+  },
+  {
+   "start": 3606,
+   "speaker": "David DiNardo",
+   "text": "Yeah. Yeah, because we do w- monthly coaching calls. We do review, revenue recovery, sessions. I think it's, it's crucial because, getting a hold- So your app does the legwork of getting the data, and then you guys as humans analyze that data and then articulate it to the clinician. I- yeah. It's-"
+  },
+  {
+   "start": 3627,
+   "speaker": "David DiNardo",
+   "text": "Kinda like you get a diagnostic. The diagnostic tells you, \"Here's the areas you need to focus,\" and then if you wanna get in deep in the weeds, well, you have to find out, okay, talk to us and we can coach you through what's the best way to fix this. Yeah, we bring our experience and expertise to bear-"
+  },
+  {
+   "start": 3642,
+   "speaker": "David DiNardo",
+   "text": "On top of that data that we have. So we're talking to the data, which is like, that's the proof. Then we're not trying to sell them- Yeah... This is your problem. This is literally your problem. And then the conversation comes around, okay, what's your capacity planning? Like, do you have people internally that can work on this?"
+  },
+  {
+   "start": 3656,
+   "speaker": "David DiNardo",
+   "text": "Are there any fundamental gaps? Yeah. Making things a- aware that sometimes when you look in the mirror of your organization, it's hard to accept, but data helps you immediately make that visible, and then how do you actually use tools, obviously supported by AI, that can drive those outcomes? And I think that to me is going to be a healthier way of doing business."
+  },
+  {
+   "start": 3677,
+   "speaker": "David DiNardo",
+   "text": "The problem is the margins, right? So if I'm gonna be doing services and I'm selling something for 200 bucks an hour, or sorry, 200 bucks a month, and I'm spending three hours, there's no margins. Yeah. So these are, so what's the eco- economics around, like supporting 100 customers- Yeah... Having some human involvement while you're still trying to build a profitable business?"
+  },
+  {
+   "start": 3699,
+   "speaker": "David DiNardo",
+   "text": "Those are the economics I'm still U- unaware of. Even though I can do much more with AI and the throughput- Yeah... Is much more, it's still taking a lot of time. Yeah. Yeah. And you can have one client that just eats a whole week up. Like- Yeah... You gotta, there's no- 100%... Variance around that. Yeah, and how do you have the discipline to be like, \"No, this is how far we go.\""
+  },
+  {
+   "start": 3716,
+   "speaker": "David DiNardo",
+   "text": "Right. And I think that's just, is the best business practices, I'm sure. Yeah, I'm going through the same thing. And in my mind too is like, is that, is it a race to the bottom too? Is it like, you know, the actual platform, instead of $200 a month, is it free? And then the coaching is $1,500 an hour. Like"
+  },
+  {
+   "start": 3736,
+   "speaker": "David DiNardo",
+   "text": "So it, I thought about those things, right? So we even talk about do we have high-ticket items- Right... Or high-ticket offers? And is the high-ticket offer something that you try to sell only a small amount- Yeah... And it becomes your steady cashflow and your marketing wedge is the lower t- ticket offer."
+  },
+  {
+   "start": 3752,
+   "speaker": "David DiNardo",
+   "text": "I would say that y- if you create value charge- Yeah... People will pay for it. I feel like i- if I had the distribution equation solved, I'm so confident in the delivery of our product-... That it's like, I don't think charging less is smart. Like, I, I'm, I'm so beyond the... We even started with a $1 diagnostic."
+  },
+  {
+   "start": 3774,
+   "speaker": "David DiNardo",
+   "text": "And again, perception of value is huge. When, and a lot of people actually wanted to pay versus us charging a minimum fee because-... They thought it's- I agree with you... It's triple value. And it's funny, even when the earlier clients, I'm like, \"Try the software for free. Give me feedback. I don't, I'm not gonna charge you.\""
+  },
+  {
+   "start": 3793,
+   "speaker": "David DiNardo",
+   "text": "Never get feedback. No. No skin in the game. And there's no skin in the game. There's no value. You charge something- Yeah... And you're getting responses back. And I don't know the psychology around it or whatever, but it's a real thing having a, a stamp of whatever that dollar is. Yeah. Right? Absolutely. Yeah."
+  },
+  {
+   "start": 3811,
+   "speaker": "David DiNardo",
+   "text": "Yeah. Those are all the th- things I'm going through. I guess from a resource perspective, are you, how are you, are you just talking to colleagues, like bouncing ideas off each other? Like, what are other small business or founders should do that you guys are doing? I think one of the things, and you alluded to this earlier, was get out there, build in public, go to conferences, talk to people."
+  },
+  {
+   "start": 3835,
+   "speaker": "David DiNardo",
+   "text": "I think that's been a huge source of input for us and also, you know, exchanging, exchange of ideas and just talking to people like you and understanding what's going on in the market, because things are changing so quickly. Like, this is... You can't build in isolation now at all. Like, you have to see what's going on, you have to talk to others, you have to meet people, you have to build in public so you can get quick feedback on what you're doing and pivot if you need to."
+  },
+  {
+   "start": 3866,
+   "speaker": "David DiNardo",
+   "text": "So we're, we're definitely going out to a lot of conferences, getting as much input as we can. I think in the last month I've been to at least three conferences. Yeah. Yeah, and talked to I don't know how many people and, you know. And it's, it's unexpected what you will learn- Yeah... At those conferences or who you will run into."
+  },
+  {
+   "start": 3884,
+   "speaker": "David DiNardo",
+   "text": "We have gone in with zero expectations and ended up with referrals and clients and things we were not expecting, you know, from a technical conference or a, or a conference that's not focused, say, on our business area, right? Yeah, and I think, like, when, where we saw each other at SaaS North- People wanna talk."
+  },
+  {
+   "start": 3905,
+   "speaker": "David DiNardo",
+   "text": "Yeah. People wanna understand that it's... Like, the impression of AI is everyone's killing it. Yeah. And it's, and it's unfortunate because that's not the truth. Building a business has been, is harder than ever. Just because you can build something doesn't mean it's the right thing to build and it- Yeah"
+  },
+  {
+   "start": 3917,
+   "speaker": "David DiNardo",
+   "text": "In the right market and you're gonna make money off of it. So at least what it does is it ground- it felt, made me feel grounded that, you know, I wanna have ambitions of having 1,000 customers, and I'm very ambitious and I have a lot of in- energy, but it allows me to humble myself and be like, \"Yeah, this is a grind.\""
+  },
+  {
+   "start": 3933,
+   "speaker": "David DiNardo",
+   "text": "Yeah. We need to build a business. We need a community to help us. We need to do it together. We need to be, like, sharing war stories and best practices and, and I think that more than anything, like, building in a community like Ottawa, it's, it's helpful, right? Because we have extremely smart people here, and we've, we..."
+  },
+  {
+   "start": 3951,
+   "speaker": "David DiNardo",
+   "text": "What was it? The largest number of unicorns in the country. In the country, yeah. It's like, and it's ex- ext- extremely, much higher than it is in other parts of- Yeah... Of Canada. So trying to figure out ways that, you know, I can help your business, and we're not always just thinking about it as a zero-sum game."
+  },
+  {
+   "start": 3967,
+   "speaker": "David DiNardo",
+   "text": "'Cause I feel like what happens with Claude and ChatGPT and a lot of these frontier labs is they wanna play a zero-sum game. Yeah. Like, that's, that's their model. Their model is to be the commodified intelligence layer, so that it's a utility for everyone, and everyone else is just feeding off their ecosystem."
+  },
+  {
+   "start": 3982,
+   "speaker": "David DiNardo",
+   "text": "And I fundamentally don't believe that that's the best model for,.. I don't think small businesses, if they're at the mercy of a, of one unified intelligence layer, that they're, they're gonna survive. Like, I think that you need to, you need to be able to have open models everywhere that anyone can use based on the need of their business, so."
+  },
+  {
+   "start": 4000,
+   "speaker": "David DiNardo",
+   "text": "I think one of the speakers at, SaaS North, said something that stuck with me, and that was, you know, everybody's looking at what's gonna change with AI- But who stops to ask the question, what's gonna stay the same in 10 years? And if you think around business, like a lot of things will stay the same."
+  },
+  {
+   "start": 4019,
+   "speaker": "David DiNardo",
+   "text": "We've always had these problems. The problem of distribution, the problem of trust, the problem of, delivering customer value. Those don't go away. What changes with AI is the speed at which these things can happen, and they can be tested, and they can be, you know, developed. But the basics stay the same, and I think that's where we are focused is on, you know, building trust, delivering customer value, solving the distribution- Yeah"
+  },
+  {
+   "start": 4044,
+   "speaker": "David DiNardo",
+   "text": "Problem. The core competencies- The core... Stay sa- stay the same. Yeah. And the biggest thing I knew about SaaS North was the year before was all about technical. Yes. This year was all about distribution. Yes. Yeah. Yes. All about distribution. So it's just another core competency moved to the front of the business."
+  },
+  {
+   "start": 4062,
+   "speaker": "David DiNardo",
+   "text": "Yeah. Well, a lot of the traditional distribution mechanisms have kind of been diluted or disappeared, over time with AI, right? Yeah. There's no mass email anymore because everybody's doing it. There's so much noise. You really cannot advertise anywhere. Even Google has switched to AI results, which really hide your sites behind the AI."
+  },
+  {
+   "start": 4085,
+   "speaker": "David DiNardo",
+   "text": "You know, influencers, now there's, there's gonna be more influencers producing content with AI- Yeah... So they're gonna get diluted. So in this day and age, like your traditional marketing as I see it is getting more and more difficult-... And people have to come up with alternate ways of reaching, their customer base, and I think that's, that's where the trust and the human element, come into play."
+  },
+  {
+   "start": 4109,
+   "speaker": "David DiNardo",
+   "text": "And I, it's interesting 'cause I look at the traditional versus the current, and I at SaaS North got targeted so hard by one vendor. Yeah. A- and I won't mention them. They're in cybersecurity. I got five calls, two different emails from different agents, a l- two LinkedIn connections, invited to, an event they're hosting."
+  },
+  {
+   "start": 4128,
+   "speaker": "David DiNardo",
+   "text": "Like, it was so overwhelming, but it's so frictionless for them to do traditional account-based marketing. Yeah. So they think that that's good, and maybe it is successful, but for me, it's like how in- I would never wanna work with that vendor ever. But because it's frictionless, it's so easy to also destroy your brand- Yeah"
+  },
+  {
+   "start": 4147,
+   "speaker": "David DiNardo",
+   "text": "Faster than ever. Yeah. And I think that's another risk with AI. Yeah. Just because you can do it, just because you can pump out content and pump out ways to engage with people and follow the traditional model, sometimes it's better not to do anything and just do a podcast. Yeah. Right? Like, and I, and that's where I'm coming to realization where, like I said before, if I was building a startup, it- I would pl- use my traditional old school playbook."
+  },
+  {
+   "start": 4169,
+   "speaker": "David DiNardo",
+   "text": "Yeah. And oh well, if I message 1,000 people and I only convert 10. Yeah. Now, it's like it's, the, even that is like you're, they're, now you're competing with another, you know, 100 different companies that are trying to do the same thing. You don't want your brand in that. Yeah. You don't want your brand attributed to that laziness."
+  },
+  {
+   "start": 4186,
+   "speaker": "David DiNardo",
+   "text": "Yeah. I to- I totally agree with you. I'm seeing that with this podcast, people that wanna come on it, I'm getting bombarded with emails. I'm at the point where I don't even look at them. Like, it's like, it could be amazing people. I can't even look at them because it's a company that's trying to get a person on the podcast, and the company reaches out, and they're reaching out to 100 different people."
+  },
+  {
+   "start": 4211,
+   "speaker": "David DiNardo",
+   "text": "They j- they're ruining their- Yeah... Their name by doing that. - Well, and you said, like, you've been doing this for a year. It's a long game Yep Like, it's a long game. Like, you have to, like, and you have to treat... Sorry to cut you off. Yeah. You have to treat it like a business. Like, it's what's your website?"
+  },
+  {
+   "start": 4229,
+   "speaker": "David DiNardo",
+   "text": "What's your distribution channels? Like, I w- I've never been on YouTube. Now I'm getting so familiar with YouTube because YouTube does really well with podcasts, and Shorts, and that does better than LinkedIn, for example. LinkedIn video on LinkedIn sucks. I'm a LinkedIn guy. I love LinkedIn, and it's worked for me."
+  },
+  {
+   "start": 4247,
+   "speaker": "David DiNardo",
+   "text": "Two completely different platforms, two completely different algorithms, two completely different things, right? Like, you have to think about distribution as a whole new business model. Yeah. Well, and I think one of the things that has been un- unraveling and why I'm excited to do, to do, like, more speaking with Raj is when you have like-minded interests"
+  },
+  {
+   "start": 4266,
+   "speaker": "David DiNardo",
+   "text": "Like, I can talk to Raj- Yeah... Hour for hours about things. And I, and we always say, \"Why don't we actually just share this- Yeah... And have it recorded?\" Because I think these conversations are typically internal, but we'd love to do it more externally. And I think about you, Dave, it's like you wanna play long-term games with long-term people."
+  },
+  {
+   "start": 4284,
+   "speaker": "David DiNardo",
+   "text": "Like, my dream scenario is the people I'm building businesses with, the community I build- Yeah... We're 85, and you and I are doing a shot of, you know, some sort of good scotch- Yeah... Celebrating all of the stuff we went through over those years. Absolutely. And I think that's a life worth living. Yeah."
+  },
+  {
+   "start": 4299,
+   "speaker": "David DiNardo",
+   "text": "And I feel like, you know, what's gonna happen is it's going to be a lot of builders that are gonna have to realize that they can't do it by themselves. Yeah. They need a collection of people that are motivated, and that's why you have the, you know, Shopify mafia, PayPal mafia that have created so much value."
+  },
+  {
+   "start": 4313,
+   "speaker": "David DiNardo",
+   "text": "It's because these organic kind of nodes that had success, and then it perpetuates. Yeah. It's gonna be more of that. Yeah. Right? It's just gonna have different flavors and different people, and it might not be these massive organizations, but it's gonna be a collection of people that m- believe in each other, that can push things, and go through the grind until they get to a point where you can have an exit or- Yeah"
+  },
+  {
+   "start": 4334,
+   "speaker": "David DiNardo",
+   "text": "Get some sort of distribution. And I gotta admit, even though it's harder to get distribution and all the other stuff that AI has caused, the flip side is the freedom of time-... Of now, like, not needing to be at your computer and- Yeah... You know, going out and you dictate your whole day. And it's like, this morning I was like, \"Oh, I'm all caught up."
+  },
+  {
+   "start": 4356,
+   "speaker": "David DiNardo",
+   "text": "What do I do next?\" And as I messaged you, I'm like, \"Are we going on the podcast?\" 'Cause now I look forward to, you know, meeting people on the podcast and, you know, have a common interest, and that's where my- Yeah... I get my energy, so it's crazy. As we slowly wrap up, w- where do you see the future? Like, what's the vision for your company in the future?"
+  },
+  {
+   "start": 4377,
+   "speaker": "David DiNardo",
+   "text": "Like, where do you guys see it? And anything I missed asking that you'd love an audience to know about you guys, your business, and to help another, you know, founder, small business owner out? So with you, Raj. So it's an interesting question. You know, I started off in the technology world with five-year roadmaps, and then they went down to three I think if you're seeing beyond the next three months or six months- Yeah"
+  },
+  {
+   "start": 4404,
+   "speaker": "David DiNardo",
+   "text": "You're a visionary today, right? So where-- what's our vision for the company? We wanna continue to deliver value to clients, and we wanna grow that value we deliver and make sure we're actually relevant, we stay relevant as things change around us, and we continue to bring, value to clients. But do we have a grand vision that we're gonna be, you know, this in five years and we are building to that?"
+  },
+  {
+   "start": 4427,
+   "speaker": "David DiNardo",
+   "text": "I think AI short-circuits a lot of that. Like we are-- we can build almost anything we want. The question is now how do we deliver value? How do we stay relevant? So, we're, we're really working on short timeframes and trying to do our best to understand what our clients need and how do we adapt to that and how do we deliver."
+  },
+  {
+   "start": 4446,
+   "speaker": "David DiNardo",
+   "text": "And as we are going through that process, what we are finding is our clients' needs are also changing because they are bringing in AI and they're using it in different ways, right? And they're discovering the limitations of what they can do with AI and discovering all the data challenges with AI and uploading patient or private information into AI that we have solved."
+  },
+  {
+   "start": 4467,
+   "speaker": "David DiNardo",
+   "text": "So we're, we're also pivoting as our clients are pivoting to say, \"How do we stay relevant and how do we bring, value?\" so if you ask me what's our grand vision, well, it's to help the clients. You know, I really can't get specific because everything's changing. Yeah. Yeah. And everyone is a builder, right?"
+  },
+  {
+   "start": 4485,
+   "speaker": "David DiNardo",
+   "text": "We've entered this world where, you know, we think about Makerspace when it came out and you had the ability to build objects, and everyone was excited because it created this new pathway. Now, you have clinicians who can build their own tools. You have ways that they can solve their own problems. They have both internal and external professionals, so everyone is a builder."
+  },
+  {
+   "start": 4504,
+   "speaker": "David DiNardo",
+   "text": "And for me, I feel like it won't make it any easier to create, drive outcomes because broken processes with better tools are still broken processes. Yeah. That's true. And I feel like what happens, a lot now is throughput grows, so it's easier to pump things out, but it's eas- easier to pump garbage out."
+  },
+  {
+   "start": 4523,
+   "speaker": "David DiNardo",
+   "text": "Yeah. So what I'm trying to do is still be a professional and allow the people I work with to understand f- first principles. At the end of the day, what are-- what is your workflow? You know, what's the value stream of your organization? You know, what's your scope of services? Let's evaluate your current state and really deeply think about how you're doing things, because AI won't fix broken things."
+  },
+  {
+   "start": 4548,
+   "speaker": "David DiNardo",
+   "text": "Yeah. It will tell you potentially where you're-- through data, where you're broken, but you, you need to actually sometimes actually talk to your people and motivate your staff. You need to believe in your staff. And ultimately for me, it's like if I can help people that do good make a lot of money, and in the future, a lot of people that take care of individuals are doing well, I think society will be better as a whole."
+  },
+  {
+   "start": 4572,
+   "speaker": "David DiNardo",
+   "text": "I also think when I think about our kids, I'm very scared. I think that what I've been doing i- in our family is, like, focusing a lot on analog. I think, I feel like what's gonna happen in society is the people who are poor are not gonna be able to be disconnected, and the people that are wealthy are gonna be able to live in the trees and live on-"
+  },
+  {
+   "start": 4593,
+   "speaker": "David DiNardo",
+   "text": "Go canoeing. Yeah. And it's gonna be a luxury, and that's a crazy thing to think of. I know. But we, our entire society for the last millennia has been a class society. Yeah. So, you know, how do we protect our children from screens, from AI, from this ideological manipulation machine, and still be at the forefront of building these businesses?"
+  },
+  {
+   "start": 4613,
+   "speaker": "David DiNardo",
+   "text": "And I don't wanna be a hypocrite, but it's, it's one of those things that y- like, we have to be cautious about big tech. Yeah. So my thing is, like, as much as I love building with big tech, we have to be aware- Yeah... That their interests are not directly motivated and aligned to ours. Totally agree. So yeah, that's, that's my thing, is build, be ambitious."
+  },
+  {
+   "start": 4632,
+   "speaker": "David DiNardo",
+   "text": "Don't, don't sell yourself short. Anyone is a builder, but just be aware that, like, we wanna create a future for ourselves that we're happy with, not one that is crafted by San Francisco. Yep. We have a closing tradition where I ask one last question. If you left a sticky note on your first laptop before you ever got started, what would it say?"
+  },
+  {
+   "start": 4652,
+   "speaker": "David DiNardo",
+   "text": "As in like 25 years ago? 25 years ago. Buy an Amazon stock. Just one. Not Google, just Amazon? Well, just Amazon. I'd be happy with just one Amazon share. That's it. I- mine would be understand your cognitive biases 'cause I had so many cognitive biases that I spent years in my 30s struggling emotionally because I was immature to understand I had, like, certain complexes that grew from just how I was brought up."
+  },
+  {
+   "start": 4679,
+   "speaker": "David DiNardo",
+   "text": "You grow up from, you know, Eastern European family that loves you, that came from nothing, there's a lot of emotional trauma that you gotta come over and realize, and to no one's fault, there's just, there are things that I was, wasn't aware of, and martyrdom was a big one. Like, I operated a lot of businesses that I should have put a bullet in a lot earlier- Yeah"
+  },
+  {
+   "start": 4698,
+   "speaker": "David DiNardo",
+   "text": "And I fought to keep them alive because I wanted to be a hero at the end of the story. And when you're building a business, it's an objective endeavor. Yeah. Like, the healthiest businesses are ones that are profitable. Everyone who works for you can build a culture around a profitable business."
+  },
+  {
+   "start": 4709,
+   "speaker": "David DiNardo",
+   "text": "Yeah. You can't really build a good culture around a business that's struggling. Yeah. So I would say that just be aware of these biases because I would've spent a lot less time being stressed and depressed because I wasn't aware of my own kind of psyche. Gotcha. Well, thank you both for coming. I really appreciate it."
+  },
+  {
+   "start": 4726,
+   "speaker": "David DiNardo",
+   "text": "I appreciate the honesty of the c- the, the answers, too. Like, you know, for you guys to come on and jump in and, you know, talk about your founder story, it... You know, people listen to this really get a lot of insights because it's people that are doing it and going through the experience, and that's what I'm trying to expose through it, the authenc- authenticity of founders."
+  },
+  {
+   "start": 4749,
+   "speaker": "David DiNardo",
+   "text": "If they can just grab one or two things for their journey, we're winning. Everyone's winning. So thank you guys, all. Thank you both for coming. Where would the best place for people to find you, get ahold of you, your plug? Yeah, so for me, you can go to my personal website, robsaric.com. You can find me there, as well as, on LinkedIn."
+  },
+  {
+   "start": 4770,
+   "speaker": "David DiNardo",
+   "text": "You can just find my name, Rob Saric. Yeah, LinkedIn is the best way to get ahold of me, and you can also go to our website at, caretrics.com, C-A-R-E-T-R-I-C-S. And your full name, just for everyone? Raj. Raj Thukral. That's your LinkedIn name? All right. Perfect. Thanks, guys. Thank you. Amazing. Thank you."
+  }
+ ]
+}
