@@ -34,7 +34,11 @@ plan names the one guest who goes on the thumbnail: the one the headline is abou
    finished episode 69 pair): read it again on the final.
 6. **If an upscale has not come back** when everything else is ready: `python3 $G/thumb_upscale_local.py pick/david_a.png david_a_x4.png`
    (no credits, 20 seconds, softer than Higgsfield's). Use `0.25` as the blend in step 8 and tell David which face it is.
-   Higgsfield's result is the better one whenever it is there.
+   Higgsfield's result is the better one whenever it is there, but do not hold the delivery for it and do not rebuild
+   a delivered thumbnail when it arrives late: on episode 69 David's upscale came back hours after the stand-in had
+   shipped, a copy was rebuilt with it, and side by side it showed a little more skin and beard texture at full size
+   and no difference at the size YouTube shows a thumbnail. (The face also came out 3 % larger and 9 px closer to the
+   headline, so a swap is a new build to check, not a drop-in.)
 7. **Microphone lettering,** on a frame that shows the microphone and will be mirrored (the brand name would read
    backwards): `python3 $G/thumb_mic.py <in.png> <out.png> '<x0,y0,x1,y1[,min brightness]>' ...`, boxes in pixels of the
    800-wide crop (episode 69's are in the script's header). Run it on the upscale, and on the raw crop too when some of
