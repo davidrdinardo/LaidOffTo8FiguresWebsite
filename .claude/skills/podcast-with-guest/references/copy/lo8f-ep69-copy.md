@@ -233,3 +233,28 @@ Comment EPISODE for the full conversation.
 
 #LaidOffTo8Figures · #OttawaBusiness · #SmallBusiness · #CashFlow · #Entrepreneur
 ```
+
+### Clip 3: 6 months in your inbox. Then one wire. (Raj Thukral; Dec 8: Short 18:00, TikTok 18:02 Toronto)
+
+The Short went out with its cover image attached to the post, and the Shorts tab showed the cover thirteen minutes later.
+
+YouTube Short, title "6 Months In Your Inbox. Then One Wire.":
+```
+Raj Thukral on business email compromise: someone gets your password through a fake site, then sits in your email for six months or a year. They wait for one big transaction, and the money gets wired to a hacker.
+
+Full episode: https://youtu.be/ucO1fE9P8MY
+
+#LaidOffTo8Figures #OttawaBusiness #Cybersecurity #SmallBusiness #Fraud #Shorts
+```
+tags: cybersecurity, business email compromise, wire fraud, phishing, small business security, Raj Thukral, Caretrics, Laid Off to 8 Figures, David DiNardo
+
+TikTok, title "6 months in your inbox. Then one wire.":
+```
+6 months in your inbox. Then one wire.
+
+Raj Thukral on business email compromise: they get your password through a fake site, read your email quietly for six months or a year, and wait for one big transaction.
+
+Raj Thukral on Laid Off to 8 Figures.
+
+#entrepreneur #business #podcast #cybersecurity #scam
+```
