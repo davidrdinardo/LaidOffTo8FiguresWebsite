@@ -13,7 +13,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Syntax-check the site scripts
         run: |
@@ -22,7 +22,9 @@ jobs:
           node --check scripts/transcript-from-descript.mjs
 
       - name: Unit tests
-        run: node --test "scripts/*.test.mjs"
+        # Unquoted on purpose: the shell expands the glob, which works on
+        # every Node version (Node 20's test runner doesn't glob by itself).
+        run: node --test scripts/*.test.mjs
 
       # The committed pages are generated; a PR that changes the generator must
       # also commit its output. Re-rendering offline must therefore be a no-op.

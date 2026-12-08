@@ -1,6 +1,6 @@
 /**
  * Unit tests for the pure helpers in sync-youtube.mjs.
- * Run with:  node --test "scripts/*.test.mjs"
+ * Run with:  node --test scripts/*.test.mjs
  * CI runs these on every pull request (.github/workflows/ci.yml).
  */
 import { test } from "node:test";
