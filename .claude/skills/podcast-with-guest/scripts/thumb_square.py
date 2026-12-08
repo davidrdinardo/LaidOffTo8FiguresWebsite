@@ -9,7 +9,8 @@ faces are exactly the ones on the 16:9 thumbnail. THUMB_WEIGHT is honoured the s
 Layout, measured off the episode 63 cover David was given on Oct 29 2026 (the script that made that one was lost; this one
 was written on Nov 30 2026 to match it): headline on top (block centred at 24 % H, widest line at most 76 % W), guest
 lower-left (head centre 21 % W, head top 42 % H), David lower-right (86 % W, 47 % H), head width 34 % W, "LO8F" badge
-bottom-centre. Writes the JPEG (under Spotify's 3 MB limit) and <out>_prev.jpg (750x750) to look at through image_paths.
+bottom-centre. THUMB_SQUARE_RIGHT='0.79,0.45' (and THUMB_SQUARE_LEFT) move a head: a face looking straight at the
+camera is cut through at 86 % W, so episode 69's two frontal faces used 0.79,0.45 on the right. Writes the JPEG (under Spotify's 3 MB limit) and <out>_prev.jpg (750x750) to look at through image_paths.
 """
 import sys, os, subprocess
 from PIL import Image, ImageDraw, ImageFont
@@ -39,7 +40,9 @@ def head(im):   # top row and width of the head band, as thumb_compose.py measur
     cols = np.where(op[top + int(0.06 * hh):top + int(0.26 * hh), :].any(0))[0]
     return top, cols[0], cols[-1]
 
-for path, cx, toph in (('guest_prep.png', 0.21, 0.42), ('david_prep.png', 0.86, 0.47)):
+def spot(name, default):   # THUMB_SQUARE_LEFT / THUMB_SQUARE_RIGHT = 'centre x,head top' as fractions of the cover
+    v = os.environ.get(name); return tuple(float(t) for t in v.split(',')) if v else default
+for path, (cx, toph) in (('guest_prep.png', spot('THUMB_SQUARE_LEFT', (0.21, 0.42))), ('david_prep.png', spot('THUMB_SQUARE_RIGHT', (0.86, 0.47)))):
     im = Image.open(path).convert('RGBA')
     top, c0, c1 = head(im)
     s = S * 0.34 / (c1 - c0)
