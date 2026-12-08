@@ -29,8 +29,9 @@ plan names the one guest who goes on the thumbnail: the one the headline is abou
    taken anything from a minute to more than 40. Download the raw cut-outs to `raw/guest_a.png` and so on (`curl -sL -o`),
    and each upscale to `guest_a_up.png` when it arrives (`jobs_wait`).
 5. **A draft while the upscaler runs:** steps 9 and 10 with the raw cut-outs (`raw/guest_a.png`, `raw/david_a.png`) in
-   place of the finished ones. The layout, the mirroring and the gaps can all be judged on it, and David can be shown a
-   preview that is marked as one.
+   place of the finished ones (tested Dec 8 2026). The layout and the mirroring can be judged on it, and David can be
+   shown a preview that is marked as one. The gap print reads tighter on the raw outlines (53 px against 73 px on the
+   finished episode 69 pair): read it again on the final.
 6. **If an upscale has not come back** when everything else is ready: `python3 $G/thumb_upscale_local.py pick/david_a.png david_a_x4.png`
    (no credits, 20 seconds, softer than Higgsfield's). Use `0.25` as the blend in step 8 and tell David which face it is.
    Higgsfield's result is the better one whenever it is there.
