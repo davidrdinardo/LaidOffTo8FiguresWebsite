@@ -549,7 +549,21 @@ function descriptionToHtml(desc, videoId) {
     // Style #hashtags. Only after whitespace/start and starting with a letter,
     // so escaped entities (&#39;) and URL fragments (/page#section) stay intact.
     html = html.replace(/(^|\s)#([A-Za-z]\w*)/g, '$1<span class="muted">#$2</span>');
-    return "          <p>" + html.replace(/\n/g, "<br />\n          ") + "</p>";
+    // Emoji-led heading lines ("🤝 Connect with Eric") become mono labels in
+    // the site's own language. Only short headings: lines with links, emails
+    // or real sentence content keep their text as written.
+    html = html.split("\n").map((line) => {
+      const m = line.match(/^\s*((?:[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]\s*)+)(.+)$/u);
+      if (!m) return line;
+      const rest = m[2].trim();
+      if (rest.length < 2 || rest.length > 40 || rest.includes("<a ") || rest.includes("@")) return line;
+      return `<span class="notes-label">${rest}</span>`;
+    }).join("\n");
+    // A paragraph that is mostly timestamped lines is a chapter list; it gets
+    // a class so the CSS can set it in columns.
+    const chapterLines = p.split("\n").filter((l) => /^\d{1,2}:\d{2}/.test(l.trim())).length;
+    const cls = chapterLines >= 3 ? ' class="chapters"' : "";
+    return `          <p${cls}>` + html.replace(/\n/g, "<br />\n          ") + "</p>";
   }).join("\n");
 }
 

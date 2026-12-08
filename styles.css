@@ -707,7 +707,6 @@ section { padding: clamp(4rem, 9vw, 9rem) var(--gutter); scroll-margin-top: clam
   .contact-grid { gap: 2.5rem; }
   .join-grid { gap: 2rem; }
   .social { grid-template-columns: 1fr; }
-  .ep-meta { display: none; }
   .menu { top: 4rem; }
   /* Mobile: compact banner (no full empty screen) so episodes follow closely */
   /* phones: the photo fills the screen, the list sits at the bottom */
@@ -718,12 +717,26 @@ section { padding: clamp(4rem, 9vw, 9rem) var(--gutter); scroll-margin-top: clam
   .ep-title { flex: 0 1 auto; max-width: 100%; font-size: clamp(1.8rem, 7.4vw, 2.5rem); white-space: normal; }
   .episode-row { align-items: flex-start; }
   .ep-num { top: 0.5em; }
-  /* durations hide on phones; the LATEST tag follows the name */
-  .ep-meta { display: inline-flex; font-size: 0; gap: 0; position: relative; top: 0.6em; }
-  .ep-meta .ep-latest { font-size: 0.7rem; }
+  /* tablets keep the durations; phones hide them below (max-width: 600px) */
+  .ep-meta { position: relative; top: 0.6em; }
   .hero-foot { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
   .hero-tag { letter-spacing: 0.12em; }
   .hero-tag-bar { width: 1.4rem; }
+}
+
+/* Tablets: cap the hero so a tall portrait viewport doesn't open a huge
+   empty expanse above the list */
+@media (min-width: 601px) and (max-width: 860px) {
+  .hero { min-height: min(100svh, 50rem); }
+  .hero-photo { height: min(100svh, 50rem); }
+}
+
+@media (max-width: 600px) {
+  /* Phones: durations hide; the row becomes a grid so the LATEST tag sits
+     directly under the episode name instead of floating at the far right */
+  .episode-row { display: grid; grid-template-columns: auto 1fr; column-gap: clamp(0.8rem, 1.5vw, 1.5rem); }
+  .ep-meta { grid-column: 2; justify-self: start; font-size: 0; gap: 0; top: 0; }
+  .ep-meta .ep-latest { font-size: 0.7rem; margin-top: 0.3rem; }
 }
 
 @media (max-width: 520px) {
@@ -948,6 +961,28 @@ section { padding: clamp(4rem, 9vw, 9rem) var(--gutter); scroll-margin-top: clam
   line-height: 1.7;
 }
 .episode-body p { margin: 0 0 1.2rem; }
+/* Chapter lists (3+ timestamped lines) read as two scannable columns */
+.episode-body p.chapters {
+  columns: 2;
+  column-gap: clamp(2rem, 4vw, 3.5rem);
+  font-size: 0.95em;
+  line-height: 1.9;
+}
+@media (max-width: 700px) {
+  .episode-body p.chapters { columns: 1; }
+}
+/* Show-notes headings (from the YouTube description's emoji headers),
+   restyled in the site's mono-label language */
+.notes-label {
+  display: block;
+  margin-top: 1.6em;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a9a7a3;
+}
 .episode-body a { color: var(--fg); border-bottom: 1px solid var(--muted-2); transition: border-color 0.2s; }
 .episode-body a:hover { border-color: var(--accent); }
 .episode-body .muted { color: var(--muted); }

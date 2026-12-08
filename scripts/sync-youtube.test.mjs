@@ -64,6 +64,22 @@ test("descriptionToHtml: empty description renders the coming-soon note", () => 
   assert.ok(descriptionToHtml("", "VID1234567A").includes("Show notes coming soon"));
 });
 
+test("descriptionToHtml: emoji heading lines become mono labels, contact lines don't", () => {
+  const html = descriptionToHtml(
+    "🤝 Connect with Eric\nWebsite: zenbooks.ca\n\n📧 Business inquiries: me@daviddinardo.com",
+    "VID1234567A"
+  );
+  assert.ok(html.includes('<span class="notes-label">Connect with Eric</span>'), html);
+  assert.ok(html.includes("📧 Business inquiries: me@daviddinardo.com"), "email line stays verbatim");
+});
+
+test("descriptionToHtml: 3+ timestamped lines mark the paragraph as a chapter list", () => {
+  const chapters = "00:00 Intro\n02:24 The Middle\n05:56 The End";
+  const html = descriptionToHtml(chapters + "\n\nJust one 02:12 reference here", "VID1234567A");
+  assert.ok(html.includes('<p class="chapters">'), html);
+  assert.equal((html.match(/class="chapters"/g) || []).length, 1, "prose paragraph is not a chapter list");
+});
+
 test("slugify produces stable lowercase hyphenated slugs", () => {
   const s = slugify("He Ran a Law Firm. Then Built a $3M Empire!");
   assert.match(s, /^[a-z0-9-]+$/);
