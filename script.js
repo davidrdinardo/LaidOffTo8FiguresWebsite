@@ -273,6 +273,7 @@ function initJoin() {
     if (ok) {
       setNote("You\u2019re in \u2014 check your inbox to confirm.", "ok");
       form.reset();
+      try { localStorage.setItem("lo8f-subscribed", "1"); } catch { /* private mode */ }
       return;
     }
     if (message && /email|address|valid|already/i.test(message)) {
