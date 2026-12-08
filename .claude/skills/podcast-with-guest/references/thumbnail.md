@@ -119,6 +119,10 @@ Built in the sandbox from the 1080p recording (it was there by then), with `G=/h
    for the two upscales, 2 for the two cut-outs.
 10. **Proof:** installed from the repo with `sandbox_sync.sh` and run again in an empty folder the same day (steps 3 to 7,
     including the stand-in's model download), the scripts gave the delivered thumbnail and cover byte for byte.
+11. **After he uploaded them** ("okay I uploaded both", the same afternoon): `https://i.ytimg.com/vi/<video id>/maxresdefault.jpg`,
+    fetched in the sandbox, showed the new thumbnail straight away. The website needs no change when a thumbnail is
+    replaced: `episodes.json`, the episode page and the home page all link that same YouTube image. The Spotify art
+    cannot be checked from here; say so.
 
 ## Episode 69 (Dec 7 2026): two guests, both faces from one phone photo
 
