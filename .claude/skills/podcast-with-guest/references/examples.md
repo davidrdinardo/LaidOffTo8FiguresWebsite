@@ -287,7 +287,7 @@ Yours to do:
 - Stan Store: the "EPISODE" auto-reply should point at this episode.
 - YouTube Studio, the episode: <the exact chapter or description line to change, if the live check found one>.
 - YouTube Studio, each Short: set "Related video" to the full episode, and pin the comment from the copy file.
-- <Each Short whose cover YouTube did not take: Content → Shorts → pencil → Thumbnail → Upload file, with the cover I sent.>
+- <Each Short that shows no cover (`live_check.py short` says so): Content → Shorts → pencil → Thumbnail → Upload file, with the cover I sent.>
 - Instagram: check that the "Comment EPISODE" reply fires on the Reel.
 - LinkedIn: post the carousel PDF through "Add a document", link in the first comment, tag <Guest>.
 - Instagram: post the ten square slides with the carousel caption.

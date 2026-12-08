@@ -9,8 +9,8 @@ usage:
         description, the chapter list as the PLAYER shows it, and the thumbnail. With the copy file it also says where
         the live text differs from what was delivered; with the thumbnail file, whether YouTube shows that picture.
   live_check.py short <short id> [episode id] [cover.jpg]
-        In the sandbox. The Short's title, whether its description carries the link to the episode, and the picture
-        YouTube shows for it (saved as <short id>_cover_live.jpg: look at it through image_paths).
+        In the sandbox. The Short's title, whether its description carries the link to the episode, and whether it has
+        a cover of its own (sardefault.jpg; saved as <short id>_cover_live.jpg: look at it through image_paths).
   live_check.py spotify [copy.md] [thumbnail.jpg]
         In the sandbox. The newest episode on the show's public Spotify page: its title, release time, length and the
         video thumbnail. It reads only what the page shows to anyone; it does not log in and uses no key.
@@ -393,27 +393,39 @@ def short(short_id, episode_id=None, cover_path=None):
         tags = re.findall(r'(?<!\w)#\w+', desc)
         if not tags or tags[-1].lower() != '#shorts':
             note('the hashtags do not end with #Shorts: %s' % ' '.join(tags))
-    code, img = fetch('https://i.ytimg.com/vi/%s/oar2.jpg' % short_id, binary=True)
-    if code != 200 or not img:
-        note('no picture for the Short yet (%s): give it a few minutes' % code)
-        return
+    # A Short with a cover of its own (uploaded in Studio, or sent with the post as videoThumbnailUrl) answers at
+    # sardefault.jpg, and that is the picture the channel's Shorts tab shows. Without one that address answers 404 and
+    # the Shorts tab shows a frame of the clip (oar1/oar2/oar3.jpg). oar2.jpg is ALWAYS a frame of the clip, cover or
+    # not: on Dec 8 2026 this check read it and reported "no cover" for two Shorts that had one.
     out = '%s_cover_live.jpg' % short_id
-    open(out, 'wb').write(img)
-    if cover_path:
-        try:
-            from PIL import Image, ImageChops, ImageStat
-            a = Image.open(out).convert('L').resize((180, 320))
-            b = Image.open(cover_path).convert('L').resize((180, 320))
-            diff = ImageStat.Stat(ImageChops.difference(a, b)).mean[0]
-            if diff <= 8:
-                ok('YouTube shows the designed cover (difference %.1f of 255)' % diff)
-            else:
-                note('YouTube shows a frame of the clip, not the designed cover (difference %.1f of 255; saved as %s): '
-                     'David uploads the cover in Studio' % (diff, out))
-        except ImportError:
-            note('picture saved as %s: compare it with the cover by eye' % out)
-    else:
-        note('the picture YouTube shows is saved as %s: look at it' % out)
+    code, img = fetch('https://i.ytimg.com/vi/%s/sardefault.jpg' % short_id, binary=True)
+    if code == 200 and img:
+        open(out, 'wb').write(img)
+        if cover_path:
+            try:
+                from PIL import Image, ImageChops, ImageStat
+                a = Image.open(out).convert('L').resize((180, 320))
+                b = Image.open(cover_path).convert('L').resize((180, 320))
+                diff = ImageStat.Stat(ImageChops.difference(a, b)).mean[0]
+                if diff <= 8:
+                    ok('the Short shows the designed cover (difference %.1f of 255; saved as %s)' % (diff, out))
+                else:
+                    problem('the Short has a cover, but not %s (difference %.1f of 255): look at %s'
+                            % (cover_path, diff, out))
+            except ImportError:
+                note('the Short has a cover of its own, saved as %s: compare it with the designed cover by eye' % out)
+        else:
+            note('the Short has a cover of its own, saved as %s: look at it' % out)
+        return
+    if code != 404:
+        note('the cover address did not answer (%s): run this again in a few minutes' % code)
+        return
+    code, img = fetch('https://i.ytimg.com/vi/%s/oar2.jpg' % short_id, binary=True)
+    if code == 200 and img:
+        open(out, 'wb').write(img)
+    note('the Short has NO cover of its own: YouTube shows a frame of the clip%s. Give it ten minutes after it went '
+         'out, then David uploads the cover in Studio (Content, Shorts, the pencil, Thumbnail, Upload file)'
+         % (' (saved as %s)' % out if code == 200 and img else ''))
 
 
 def spotify(copy_path=None, thumb_path=None):
