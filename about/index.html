@@ -109,7 +109,11 @@
           </div>
         </div>
         <figure class="about-photo">
-          <img src="/img/david-portrait.jpg" srcset="/img/david-portrait-600.jpg 600w, /img/david-portrait.jpg 1200w" sizes="(max-width: 860px) 70vw, 420px" alt="David DiNardo, host of Laid Off To 8 Figures" width="1200" height="1500" loading="eager" decoding="async" fetchpriority="high" />
+          <picture>
+            <source type="image/avif" srcset="/img/david-portrait-600.avif 600w, /img/david-portrait.avif 1200w" sizes="(max-width: 860px) 70vw, 420px" />
+            <source type="image/webp" srcset="/img/david-portrait-600.webp 600w, /img/david-portrait.webp 1200w" sizes="(max-width: 860px) 70vw, 420px" />
+            <img src="/img/david-portrait.jpg" srcset="/img/david-portrait-600.jpg 600w, /img/david-portrait.jpg 1200w" sizes="(max-width: 860px) 70vw, 420px" alt="David DiNardo, host of Laid Off To 8 Figures" width="1200" height="1500" loading="eager" decoding="async" fetchpriority="high" />
+          </picture>
         </figure>
       </div>
 

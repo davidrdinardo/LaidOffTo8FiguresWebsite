@@ -782,18 +782,21 @@ function trimTitle(title) {
   for (const w of words) { if ((out + " " + w).trim().length > 30) break; out = (out + " " + w).trim(); }
   return out + "\u2026";
 }
+/* Label + kind ("guest" or "solo") for the homepage filter. A labels.json
+   entry marks a solo episode by definition; a transcript guest marks a guest
+   episode; anything else (no transcript yet, or guest: null) is solo. */
 async function episodeLabel(ep, labels) {
-  if (labels[ep.videoId]) return labels[ep.videoId];
+  if (labels[ep.videoId]) return { label: labels[ep.videoId], kind: "solo" };
   const tx = await loadTranscript(ep.videoId);
-  if (tx && tx.guest) return tx.guest;
-  return trimTitle(ep.title);
+  if (tx && tx.guest) return { label: tx.guest, kind: "guest" };
+  return { label: trimTitle(ep.title), kind: "solo" };
 }
 
 function episodeRow(ep, i) {
   const hidden = i >= INITIAL_VISIBLE ? " hidden" : "";
   const latest = ep.latest ? '<span class="ep-latest">LATEST</span>' : "";
   return (
-    `      <li${hidden}>\n` +
+    `      <li${hidden} data-kind="${ep.kind || "solo"}">\n` +
     `        <a class="episode-row" href="/episodes/${ep.slug}/" data-num="${ep.num}" title="${escapeHtml(ep.title)}" aria-label="Episode ${ep.num}: ${escapeHtml(ep.title)}">\n` +
     `          <span class="ep-num">${String(ep.num).padStart(2, "0")}</span>\n` +
     `          <span class="ep-title">${escapeHtml(ep.label || ep.title)}</span>\n` +
@@ -809,7 +812,11 @@ async function updateEpisodeList(episodes) {
   try { html = await readFile(file, "utf8"); } catch { return; }
 
   const labels = await loadLabels();
-  for (const ep of episodes) ep.label = await episodeLabel(ep, labels);
+  for (const ep of episodes) {
+    const { label, kind } = await episodeLabel(ep, labels);
+    ep.label = label;
+    ep.kind = kind;
+  }
 
   const rows = "\n" + episodes.map(episodeRow).join("") + "        ";
   let out = replaceBetween(html, "<!-- EPISODES_LIST_START -->", "<!-- EPISODES_LIST_END -->", rows);
@@ -820,7 +827,7 @@ async function updateEpisodeList(episodes) {
     : `<button type="button" class="view-more" hidden>VIEW MORE</button>`;
   out = replaceBetween(out, "<!-- VIEW_MORE_START -->", "<!-- VIEW_MORE_END -->", viewMore);
 
-  const data = episodes.map(({ num, title, label, duration, slug, latest }) => ({ num, title, label, duration, url: `/episodes/${slug}/`, ...(latest ? { latest } : {}) }));
+  const data = episodes.map(({ num, title, label, kind, duration, slug, latest }) => ({ num, title, label, kind, duration, url: `/episodes/${slug}/`, ...(latest ? { latest } : {}) }));
   // "</" can't appear inside a <script> body; JSON.stringify never emits it unescaped after this.
   const json = JSON.stringify(data).replace(/<\//g, "<\\/");
   out = replaceBetween(out, "<!-- EPISODES_DATA_START -->", "<!-- EPISODES_DATA_END -->",
