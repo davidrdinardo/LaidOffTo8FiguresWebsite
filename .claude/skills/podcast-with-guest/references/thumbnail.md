@@ -69,11 +69,62 @@ first part wins.
   `upscale_image` and `remove_background` steps ran on episode 68 (below). `thumb_sharpest.py` and the frame-grab steps did
   not: there were no frames to grab.
 
+## Episode 69 redo (Dec 8 2026): one guest and David, from the recording. The build to copy when there are two guests
+
+The day after the episode went out with the selfie thumbnail (next section), David: "change the thumbnail for the youtube
+and spotify to have just rob on the side I dont like the two of them for youtube and spotify it looks too blurry redo
+those thumnbails with me and just rob". What that settles: **with two guests the thumbnail is still the locked layout, one
+guest on the left and David on the right**, both from frames of the recording. He named the guest himself; it is the one
+who tells the story behind the headline, "$3 Million In Revenue, 3% Margin" (Claude's reading: propose that guest next
+time, in the plan). Faces cut from a phone photo of three people are too small: next to the studio thumbnails they read
+as blurry.
+
+Built in the sandbox from the 1080p recording (it was there by then), with `G=/home/user/skill/guest`:
+
+1. **Frames.** Sheets and crops with `thumb_frames.py` as above: the guest at 2005.0 s (mid-sentence, brows up), David at
+   2900.0 s (leaning in, looking across at the guests, mouth closed). Both looked away from the middle, so both are
+   mirrored (`1 1`). The faces are about 220 px wide in the 800x760 crops.
+2. **Cut the raw crops out at once; do not wait for the upscaler.** `upscale_image` (4k) was sent for both crops. One came
+   back after 16 minutes; the other was still queued after 40. The credits are taken when a job is sent, so do not send it
+   a second time. `remove_background` on the raw crops comes back in seconds, and its alpha fits any upscale of the same
+   crop (`thumb_cut.py`). So: upload the crops, start both `upscale_image` jobs AND `remove_background` on both raw crops
+   in the same step, and build a draft from the raw cut-outs while waiting. The layout, the mirroring and the gaps can all
+   be judged on it, and David can be shown a preview.
+3. **A stand-in when the upscaler does not return:** `python3 $G/thumb_upscale_local.py pick/dav.png dav_x4.png` (no
+   credits, 20 seconds). It is sharper than the raw frame and smoother than Higgsfield's result: held side by side on the
+   guest's face, Higgsfield's kept the real skin and beard detail. The delivered pair has the guest from Higgsfield's
+   upscale and David from the stand-in, and David was told so.
+4. **Microphone lettering.** David's frame has the microphone in it and is mirrored, so the brand name read backwards
+   (small on the 16:9, in plain view on the square cover). `thumb_mic.py` paints it out; the boxes are in its header. Run
+   it on the upscale, and on the raw crop too when some of the raw crop is blended back.
+5. **Cut-outs** (raw crop, upscale, the raw crop's cut-out, output, share of the raw crop blended back, edge pull-in):
+   `python3 $G/thumb_cut.py pick/rob.png rob_up.png raw/guest.png guest.png 0` for the Higgsfield upscale, and
+   `python3 $G/thumb_cut.py pick/dav_mic.png dav_x4_mic.png raw/david.png david.png 0.25 6` for the stand-in. The 6 pulls
+   the outline in by 6 px: a thin light rim of the room showed behind his head, only on the square cover. Both get the
+   dark-clothing edge rebuilt smooth: a dark hoodie cut against the dark studio came back notched.
+6. **Layers and compose:**
+   `THUMB_TEXT_DX=-85 THUMB_WEIGHT=900 python3 $G/thumb_layers.py '$3 Million' 'In Revenue' '3% Margin' 2 0.38` (118 px), then
+   `THUMB_DEGREEN_DAVID=0 THUMB_WEIGHT=900 THUMB_MATCH_EP63=1 python3 $G/thumb_compose.py guest.png david.png lo8f-ep69-thumbnail-A.jpg 1 1 0.27 0.09 0.91`.
+   David leans in, so his shoulder comes up beside the bottom line: centred at width 0.40 the red bar overlapped it by
+   9 px. Moved 85 px left and narrowed to 0.38, the smallest gap is 73 px. The plant cleanup on David is off: no plant was
+   left in his cut-out, and the cleanup punched holes in his hair.
+7. **Square cover:** `THUMB_WEIGHT=900 python3 $G/thumb_square.py '$3 Million' 'In Revenue' '3% Margin' 2 lo8f-ep69-spotify-cover.jpg`,
+   at its default positions (two studio faces turned toward each other). Saved again at quality 80 to pass through
+   `image_paths` (445 KB).
+8. **The looks that found something:** each face at full size beside the raw frame; the outlines brightened about 2.5
+   times (dark clothing on a dark background hides a ragged edge at normal brightness); the hairline on the square cover
+   at double size; the microphone.
+9. **Delivered** as `lo8f-ep69-thumbnail-v2.jpg` and `lo8f-ep69-spotify-cover-v2.jpg`: new names, so they cannot be mixed
+   up with the files already uploaded. David replaces both himself (YouTube Studio and the Spotify episode). Credits: 4
+   for the two upscales, 2 for the two cut-outs.
+
 ## Episode 69 (Dec 7 2026): two guests, both faces from one phone photo
 
 Descript would not render that day, so there were no frames, and there were two guests. David sent a selfie of the three of
 them (he holds the phone). Layout: the two guests, left and right in the order they stand in the photo; David is not on it.
-He published the episode with this thumbnail as delivered and has not commented on it in words.
+He published the episode with this thumbnail, and the next day asked for it to be replaced (the redo above): "I dont
+like the two of them ... it looks too blurry". Keep this section for the day a thumbnail really has to come from one
+photo. It is not a layout to offer.
 
 - **Crops.** From the 2160x2880 photo, a head-and-shoulders crop per guest (680x880 and 550x860; the face boxes were about
   290 and 250 px wide, under the 350 px at which the upscaler is skipped). Each went through `upscale_image` (2 credits) and
