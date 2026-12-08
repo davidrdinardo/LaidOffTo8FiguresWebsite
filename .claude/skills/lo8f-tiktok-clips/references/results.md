@@ -56,3 +56,20 @@ Tests for the next batch (one per platform):
 - **Instagram:** give the slot to the clip closest to the reference and write its hook as a confession in the first person. The Instagram file carries the same title lines as the YouTube file (`hookstyle.py` draws both from its second argument), so that clip's YouTube title is the confession too, and the Reel caption opens the body with it. Confirmed if it passes 5 times the median.
 - **TikTok:** take two clips about money in the owner's own pocket, open one with a first-person confession and the other with a statistic, and post them at the same hour on consecutive days (say so in the proposed times: it is the one exception to spreading clips across the day). The remaining clips are free. With five clips or more, two of each. Confirmed if the confession leads again.
 - **YouTube Shorts:** title every Short with two numbers set against each other where the clip has them. Confirmed if those titles take the top half again.
+
+### Episode 69 (guest, two guests), three clips, from Dec 8 2026: review pending
+
+Written on Dec 8, before any numbers exist, so the review knows what was set up.
+
+| Clip (hook) | Kind of hook | About | Status on Dec 8 |
+|---|---|---|---|
+| $3 million in revenue. 3% margin. | statistic, two numbers | the viewer, money | out on all three networks (the Instagram slot) |
+| He owned 51%. It sold for $10 million. | the guest's own story, told in the first person | a partnership gone wrong, with a rule for the viewer | draft, waiting for the guest's OK |
+| 6 months in your inbox. Then one wire. | two numbers | a threat to the viewer's money | draft |
+
+How the three planned tests stand:
+- **Instagram:** not run as designed. The clip closest to the reference opens on a statistic, not a confession, so the Reel tests the subject (the owner's own pay) a second time and leaves the first-person confession untried there.
+- **TikTok:** set up as the statistic clip and the first-person clip at the same hour on consecutive days, provided the second is released at its proposed time. The two subjects are further apart than the test wanted (owner pay against a partner who sold the company), so a difference cannot be put down to the hook alone.
+- **YouTube Shorts:** all three titles set two numbers against each other, so there is no title without numbers to compare with inside this batch; compare against the episode 68 medians.
+
+These clips were cut in the sandbox without Studio Sound (SKILL.md, step 2b): if they do worse across the board than episode 68's, the sound is one of the things that changed.

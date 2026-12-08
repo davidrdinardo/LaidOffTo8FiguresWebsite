@@ -10,7 +10,7 @@
 #                                                     <workdir>/src/poll.log; the last line reads READY once the download answers 206
 # Until Descript has finished the export on its side the download answers 429 ("preparing download, retry later") and the
 # stream 404; on episode 69 that took about twelve minutes after David pressed Publish. If poll ends without READY, run it again.
-# Then, as a background command of its own (6.8 GB took about five minutes):
+# Then, as a background command of its own (episode 69: 6.8 GB, down in about three minutes):
 #   cd <workdir> && curl -sS -L --retry 3 -C - -o full.mp4 "$(cat src/download.url)" && ffprobe -v error -show_entries format=duration,size -of default=nw=1 full.mp4
 # The addresses are signed and stop working about a day after the page is read: read the page again for fresh ones.
 # The share page is public to anyone with the link: tell David he can set it back to private once the file is in the sandbox.
