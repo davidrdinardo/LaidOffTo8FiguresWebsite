@@ -96,7 +96,7 @@ Write one file, `lo8f-ep<NN>-copy.md`, and send it with `SendUserFile`. Formats 
 
 - **Title**: the hook, no guest name, under about 70 characters ("Distribution Is the Moat: 3 Things I Learned at SaaS North").
 - **Description**: two first-person paragraphs, "⏱ Chapters", the fixed contact and Taxifi blocks, the disclaimer, five hashtags starting `#LaidOffTo8Figures #OttawaBusiness`. About 15 tags; category EDUCATION.
-- **Chapters**: 10–14, timed from the SRT of the FINAL composition (after pass 2 and every fix, not the pass 1 SRT), first at 00:00, none shorter than 10 seconds, or YouTube shows no chapters at all.
+- **Chapters**: 10–14, timed from the SRT of the FINAL composition (after pass 2 and every fix, not the pass 1 SRT), first at 00:00, none shorter than 10 seconds, or YouTube shows no chapters at all. Every title begins with a letter or a digit: the player's chapter list drops a symbol at the start (on a guest episode, Dec 8 2026, "$160,000 in ..." showed as "160,000 in ...").
 - **Shorts and Reel copy**: see `lo8f-tiktok-clips`. The Reel is the Instagram file (`_ig`) of the clip closest to that skill's reference clip, with the Reel caption format.
 - **Spotify and LinkedIn**: drafts, labelled as drafts in the report (see the note in the reference file).
 - **Keep it.** Once the posts are live, save the file as `references/copy/lo8f-ep<NN>-copy.md` with the real links and push it. The first skill's Spotify and LinkedIn wording was lost because no copy file was kept.

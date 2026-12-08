@@ -1,5 +1,6 @@
 """Faces in the source at given times.  usage: python3 faces_at.py <src.mp4> <out_sheet.jpg> <t1> <t2> ...
 prints per time: every face as  x y w h  eyes(x,y)  eye-to-mouth px ; writes a sheet of the frames (480 px wide each, time stamped, boxes drawn)"""
+import os
 import sys, subprocess, numpy as np, cv2
 src, out, times = sys.argv[1], sys.argv[2], [float(t) for t in sys.argv[3:]]
 tiles = []
@@ -19,4 +20,5 @@ for t in times:
     tile = cv2.resize(im, (480, 270)); cv2.putText(tile, f'{int(t // 60)}:{t % 60:05.2f}', (8, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2); tiles.append(tile)
 if tiles:
     cols = 4; rows = [np.hstack(tiles[i:i + cols] + [np.zeros_like(tiles[0])] * (cols - len(tiles[i:i + cols]))) for i in range(0, len(tiles), cols)]
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)  # imwrite fails without a word when the folder is missing
     cv2.imwrite(out, np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 72])

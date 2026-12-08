@@ -4,7 +4,7 @@ The bottom fifth stays empty: YouTube writes the Short's title and view count ov
 
 usage: python3 cover.py <out.jpg> <recording.mp4> <time s> <eye x> <eye y> <crop width> 'Line 1|Line 2|Line 3' '<red word(s)>' '<Speaker Name>' [word|bar]
   eye x / eye y: the speaker's eye line in the recording's own pixels at that time (the clip's spec has them).
-  crop width: how much of the recording's width the cover shows (1920 wide recording: 440 is a tight head and shoulders).
+  crop width: how much of the recording's width the cover shows (1920 wide recording: 470 suits a face whose eyes and mouth are about 110 px apart, 430 a smaller one).
   word = the red word(s) in red on the fade (the approved Shorts title look); bar = the line holding the red word sits on a red bar.
 SINGLE quotes around the title: "$3" inside double quotes is read by the shell as a variable.
 """

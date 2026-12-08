@@ -11,13 +11,16 @@ usage:
   live_check.py short <short id> [episode id] [cover.jpg]
         In the sandbox. The Short's title, whether its description carries the link to the episode, and the picture
         YouTube shows for it (saved as <short id>_cover_live.jpg: look at it through image_paths).
+  live_check.py spotify [copy.md] [thumbnail.jpg]
+        In the sandbox. The newest episode on the show's public Spotify page: its title, release time, length and the
+        video thumbnail. It reads only what the page shows to anyone; it does not log in and uses no key.
 
 The copy file is the episode's lo8f-ep<NN>-copy.md: under "## YouTube" one fenced block after a line with "Title", one
 after "Description" and one after "Tags"; under "## Spotify" one fenced block.
 
 Lines that begin with PROBLEM need a fix (lint) or a word to David (live); NOTE lines are for reading. Exit code 1 when
 there is a PROBLEM. What no public page shows, and so is never checked here: the tags, the end screen, the pinned
-comment, a Short's "Related video", and Spotify's description.
+comment, a Short's "Related video", and on Spotify the description and the square episode art.
 
 Why it exists: on episode 69 (Dec 8 2026) two chapter titles began with "$" and the player's chapter list showed them
 without it ("160,000 in Old Receivables ..."). The description itself was right, so only a look at the live page found it.
@@ -29,6 +32,7 @@ import sys
 import urllib.error
 import urllib.request
 
+SPOTIFY_SHOW = '7FDLtIIMu8IdIlA7lkpPda'  # the show's public id, the one the website links to
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
 PROBLEMS = []
 
@@ -412,8 +416,48 @@ def short(short_id, episode_id=None, cover_path=None):
         note('the picture YouTube shows is saved as %s: look at it' % out)
 
 
+def spotify(copy_path=None, thumb_path=None):
+    code, page = fetch('https://open.spotify.com/embed/show/' + SPOTIFY_SHOW)
+    m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', page or '', re.S)
+    try:
+        ent = json.loads(m.group(1))['props']['pageProps']['state']['data']['entity']
+    except Exception:
+        note('Spotify\'s public page did not give the episode (%s): look in the Spotify app instead' % code)
+        return
+    title = ent.get('title') or ''
+    released = (ent.get('releaseDate') or {}).get('isoString', '?')
+    print('newest   %s (released %s UTC, %s)' % (title, released, clock((ent.get('duration') or 0) / 1000)))
+    if copy_path:
+        want = [x.strip() for x in (read_copy(copy_path)['title'] or '').splitlines() if x.strip()]
+        if want and want[0] == title:
+            ok('Spotify\'s newest episode carries the title in the copy file')
+        elif want:
+            problem('Spotify\'s newest episode is not titled like the copy file ("%s"): either the episode is not on '
+                    'Spotify yet, or its title differs from YouTube\'s' % want[0])
+    pics = ent.get('videoThumbnailImage') or []
+    if isinstance(pics, dict):
+        pics = pics.get('image') or []
+    if pics:
+        best = sorted(pics, key=lambda i: -(i.get('maxWidth') or 0))[0].get('url')
+        code, img = fetch(best, binary=True)
+        if code == 200 and img:
+            open('spotify_thumbnail_live.jpg', 'wb').write(img)
+            diff = same_picture('spotify_thumbnail_live.jpg', thumb_path) if thumb_path else None
+            if diff is None:
+                note('Spotify\'s video thumbnail saved as spotify_thumbnail_live.jpg: look at it')
+            elif diff <= 6:
+                ok('Spotify shows the delivered thumbnail on the video (difference %.1f of 255)' % diff)
+            else:
+                problem('Spotify\'s video thumbnail is a different picture from %s (difference %.1f of 255): '
+                        'look at spotify_thumbnail_live.jpg' % (thumb_path, diff))
+    else:
+        note('no video thumbnail on Spotify\'s page (an audio-only episode, or still processing)')
+    print('not checked here: the Spotify description and the square episode art (the public page shows the show\'s '
+          'cover in that place): David sees both in Spotify for Creators')
+
+
 def main(argv):
-    if len(argv) < 3 or argv[1] not in ('lint', 'live', 'short'):
+    if len(argv) < 2 or argv[1] not in ('lint', 'live', 'short', 'spotify') or (argv[1] != 'spotify' and len(argv) < 3):
         print(__doc__)
         return 2
     if argv[1] == 'lint':
@@ -422,6 +466,9 @@ def main(argv):
         copy_path = next((a for a in argv[3:] if a.lower().endswith('.md')), None)
         thumb = next((a for a in argv[3:] if a.lower().endswith(('.jpg', '.jpeg', '.png'))), None)
         live(argv[2], copy_path, thumb)
+    elif argv[1] == 'spotify':
+        spotify(next((a for a in argv[2:] if a.lower().endswith('.md')), None),
+                next((a for a in argv[2:] if a.lower().endswith(('.jpg', '.jpeg', '.png'))), None))
     else:
         rest = argv[3:]
         cover = next((a for a in rest if a.lower().endswith(('.jpg', '.jpeg', '.png'))), None)

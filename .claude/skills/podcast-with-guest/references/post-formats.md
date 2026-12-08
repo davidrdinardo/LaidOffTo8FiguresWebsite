@@ -19,7 +19,7 @@ Title (solo):   Hook only                   e.g. "The 4-Question Meeting I Stole
 
 Description:
   1–2 paragraphs — who the guest is, what the arc is, why it's worth an hour.
-  Chapters — first line 00:00, MM:SS throughout, hook-style titles not topic labels.
+  Chapters — first line 00:00, MM:SS throughout, hook-style titles not topic labels. (Added Dec 8 2026: each title begins with a letter or a digit; the player drops a "$" or a quotation mark at the start.)
   Connect with [Guest] — LinkedIn / website / book.
   Get in Touch — laidoffto8figures.com, @davidrdinardo / @laidoffto8figures.
   Powered by Taxifi — one line + https://taxifi.ai

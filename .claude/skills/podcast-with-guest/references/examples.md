@@ -220,7 +220,8 @@ Episode <NN> with <Guest> (recording "<project name>", <date>, <length>). Here i
 
 Title: <First Last: Hook>   (alternates: <...> / <...>)
 Thumbnail headline: "<Line 1> / <Line 2> / <Line 3>"   (or: "<...>", "<...>")
-Clips (about 30 s each, tag reads <Guest>):
+Thumbnail faces: <Guest> on the left, you on the right, both from the recording.   <two guests: "<which one>, because the headline is their story">
+Clips (about 30 s each, tag reads <Guest>; each one checked for echo and for whose camera is on screen):
  1. <hook> — <what is said, in a line> — <mm:ss in the recording>   ← the Reel for launch day
  2. <hook> — ...
  3. <hook> — ...
@@ -231,11 +232,13 @@ To check with you: <anything that should not go out, with a recommendation>.
 
 I need from you:
 - <Guest>'s name, title and company as they should be spelled: I have "<...>".
-- Their website, LinkedIn link, Instagram and TikTok handles.
+- Their website, LinkedIn link, Instagram and TikTok handles, and a book or an offer of theirs to link, if there is one.
 - Episode number: the site says the next one is <NN>. Right?
+- <Only if he has not said: how many clips and Reels. Otherwise three clips, each on YouTube and TikTok, and one Reel on launch day.>
+- Stan Store: point the "EPISODE" reply at this episode before the Reel goes out, and tell me when it is done.
 - When does the full episode go live, and are you publishing the recording as it is or a version with something added on the front? (The chapter times depend on it.)
 - <A selfie with the guest, if none has arrived.>
-- <Whether Descript can render yet: say so here if the test render was refused.>
+- <Only if the test render was refused: "Descript will not give me the video yet. In the Descript app, open the recording, Export → Publish, 1080p, anyone with the link, and send me the link. The thumbnail and the clips are cut from that file.">
 ```
 
 ## Approval message
@@ -253,7 +256,10 @@ Trailer (<seconds> s): TikTok <link> · YouTube <link>
 Clip 1, <hook> (<seconds> s, <speaker>): TikTok <link> · YouTube <link> · Instagram <link>
 Clip 2, ...
 Clip 3, ...
+Short covers (the picture each YouTube Short shows in your Shorts tab): attached, one per clip.
+Carousel: the PDF for LinkedIn and the ten squares for Instagram, attached.
 Copy file: attached (YouTube, Spotify, clips, Reel, LinkedIn).
+Loudness of the recording: <N> LUFS (players expect about -14). <Turn on Studio Sound or raise the level when you publish. / Fine as it is.>
 
 Proposed times (Toronto)
 <table: post, day and time>
@@ -262,7 +268,7 @@ What changed from the plan
 <only real changes>
 
 Yours to do: upload the full episode from Descript with the title, description and thumbnail above, then send me the link.
-Say yes, or give changes. On your yes I release the clips at those times and push the transcript to the website once the episode is live. A Short that goes out before the episode is live has no "Full episode:" line (set its Related video by hand); the rest get the link as soon as you send it. The Reels say "Comment EPISODE": that reply needs the episode live and your AutoDM pointed at it.
+Say yes, or give changes. On your yes I release the clips at those times and push the transcript to the website once the episode is live. A Short that goes out before the episode is live has no "Full episode:" line (set its Related video by hand); the rest get the link as soon as you send it. The Reel says "Comment EPISODE", so it stays a draft until the episode is public and you tell me the Stan reply points at it.
 ```
 
 ## The final report
@@ -279,12 +285,15 @@ Descript credits used: <N> of the <N> estimated.
 Yours to do:
 - Each Reel: add @laidoffto8figures as collaborator, tag <guest handle>, set the location to Ottawa.
 - Stan Store: the "EPISODE" auto-reply should point at this episode.
-- YouTube Studio: set "Related video" on each Short to the full episode, and pin a comment with the link.
+- YouTube Studio, the episode: <the exact chapter or description line to change, if the live check found one>.
+- YouTube Studio, each Short: set "Related video" to the full episode, and pin the comment from the copy file.
+- <Each Short whose cover YouTube did not take: Content → Shorts → pencil → Thumbnail → Upload file, with the cover I sent.>
+- Instagram: check that the "Comment EPISODE" reply fires on the Reel.
 - LinkedIn: post the carousel PDF through "Add a document", link in the first comment, tag <Guest>.
 - Instagram: post the ten square slides with the carousel caption.
-- Spotify: the same file, the Spotify description and the square cover.
+- Spotify: the same file, the Spotify description and the square cover. From outside I can see the title and the video thumbnail, not the description or the square art: a look at both is yours.
 - TikTok: bio link to the episode or the site.
-- Descript: these transfer projects can be deleted: <names>.
+- Descript: these transfer projects can be deleted: <names>. <If you published the recording for me: its share page can go back to private.>
 - Send <Guest> the clip links so they can reshare.
 
 Not done, and why: <only if something was skipped>.
@@ -299,7 +308,7 @@ shortener false, smartLinkData {"ids": []}, publicationDate {"dateTime": "<YYYY-
 "America/Toronto"}` and one `media` link (the CloudFront link `put.sh` printed). These are the shapes in use since
 episode 64; the guest clips of episodes 61 and 63 went out with the same fields.
 
-- YouTube Short: `providers [{"network": "youtube"}]`, `text` = the description, `youtubeData {"title": "<Hook In Title Case>", "type": "short", "privacy": "public", "tags": [...], "category": "EDUCATION", "madeForKids": false}`, `videoCoverMilliseconds 1000` (or a later clean frame).
+- YouTube Short: `providers [{"network": "youtube"}]`, `text` = the description, `youtubeData {"title": "<Hook In Title Case>", "type": "short", "privacy": "public", "tags": [...], "category": "EDUCATION", "madeForKids": false}`, `videoThumbnailUrl "<the public link of the Short's cover image>"` (`lo8f-tiktok-clips`, step 3b). Until Dec 8 2026 the body carried `videoCoverMilliseconds 1000` in that place, and YouTube did not use it; the two are alternatives, so send only the picture.
 - TikTok: `providers [{"network": "tiktok"}]`, the TikTok render, `tiktokData {"disableComment": false, "disableDuet": false, "disableStitch": false, "privacyOption": "PUBLIC_TO_EVERYONE", "commercialContentThirdParty": false, "commercialContentOwnBrand": false, "title": "<hook as a sentence>", "autoAddMusic": false, "photoCoverIndex": 0}`.
 - Reel: `providers [{"network": "instagram"}]`, the clip's `_ig` file, `instagramData {"type": "REEL", "collaborators": [], "showReelOnFeed": true}`, `videoCoverMilliseconds 1000` (or a later clean frame, as on the Short), caption with five hashtags. Four Reels went out this way on episode 68. Sending collaborator handles (`[{"username": "laidoffto8figures"}, {"username": "<guest handle>"}]`) has never been tried through Metricool; David adds the collaborator, the guest tag and the Ottawa location by hand after it is live.
 

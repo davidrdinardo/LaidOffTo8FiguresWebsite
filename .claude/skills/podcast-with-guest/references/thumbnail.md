@@ -1,17 +1,83 @@
 # Guest thumbnail — the full recipe
 
-Read this before building a thumbnail. The first part is what changed after the recipe was written; the second part is the
-recipe itself, word for word as it stood in the skill on Oct 26 2026 (recovered Nov 30 2026). Where the two disagree, the
-first part wins.
+Read this before building a thumbnail. **"The current build" is the order to follow.** After it come the reasons behind
+it ("What changed since the first recipe"), the notes of each episode, and the recipe as it stood on Oct 26 2026, word for
+word. Where they disagree, the current build wins, then the "What changed" list.
 
-## What changed since (read first)
+## The current build (one guest and David, both from frames of the recording)
 
-- **Two kinds of choice, two kinds of name.** *Headline options* are numbered (Headline 1, 2, 3) and shown first, as quick
-  previews on any pair of cut-outs. *Frame pairings* are lettered: A is the guest mid-sentence with David listening, a hand
+The build of the episode 69 redo, which David uploaded on Dec 8 2026 and answered with "okay everything looks great".
+`G=/home/user/skill/guest`; work in `/home/user/ep<NN>/thumb`; the recording is `/home/user/ep<NN>/full.mp4` (run sheet,
+step 5). Keep every sandbox call under 50 seconds, or run it with `background: true`.
+
+Before building: the three headline lines are settled in the plan message, as text (two or three options; he picks one or
+the first stands). No preview picture is made for that choice, and the build does not stop to ask. With two guests, the
+plan names the one guest who goes on the thumbnail: the one the headline is about.
+
+1. **Overview and sheets.** `bash $G/checksheets.sh ../full.mp4 check '' ''` writes `check/overview.jpg` (which stretches
+   are on whose camera). Then `python3 $G/thumb_frames.py sheet ../full.mp4 <start> <end> 3 pick/guest_sheet.jpg` for a
+   stretch of the guest and one of David; both sheets in one `image_paths` call. Choose by eye. Pairing A: the guest
+   mid-sentence, David listening (a hand at his temple, or looking across). Pairing B: the guest laughing, David looking
+   at the camera.
+2. **Crops.** `python3 $G/thumb_frames.py crop ../full.mp4 <t> pick/guest_a.png` (800×760, the sharpest frame within
+   0.4 s; add `exact` for that very frame). Look at each crop: the sharpest frame can be a blink. Two per person, `_a`
+   and `_b`.
+3. **Upload the crops:** `media_upload` (the file names in one call), then in the sandbox
+   `curl -f -X PUT -H 'Content-Type: image/png' --upload-file pick/guest_a.png '<upload url>'` for each, then `media_confirm`.
+4. **For every crop, in the same step: `upscale_image` (bytedance, 4k; 2 credits, taken when the job is sent) AND
+   `remove_background` on the RAW crop (1 credit, back in seconds).** Never send an upscale a second time: its queue has
+   taken anything from a minute to more than 40. Download the raw cut-outs to `raw/guest_a.png` and so on (`curl -sL -o`),
+   and each upscale to `guest_a_up.png` when it arrives (`jobs_wait`).
+5. **A draft while the upscaler runs:** steps 9 and 10 with the raw cut-outs (`raw/guest_a.png`, `raw/david_a.png`) in
+   place of the finished ones. The layout, the mirroring and the gaps can all be judged on it, and David can be shown a
+   preview that is marked as one.
+6. **If an upscale has not come back** when everything else is ready: `python3 $G/thumb_upscale_local.py pick/david_a.png david_a_x4.png`
+   (no credits, 20 seconds, softer than Higgsfield's). Use `0.25` as the blend in step 8 and tell David which face it is.
+   Higgsfield's result is the better one whenever it is there.
+7. **Microphone lettering,** on a frame that shows the microphone and will be mirrored (the brand name would read
+   backwards): `python3 $G/thumb_mic.py <in.png> <out.png> '<x0,y0,x1,y1[,min brightness]>' ...`, boxes in pixels of the
+   800-wide crop (episode 69's are in the script's header). Run it on the upscale, and on the raw crop too when some of
+   the raw crop is blended back.
+8. **Cut-outs:** `python3 $G/thumb_cut.py pick/guest_a.png guest_a_up.png raw/guest_a.png guest_a.png 0` (raw crop,
+   upscale, the raw crop's cut-out, output, share of the raw crop blended back: `0` for a Higgsfield upscale, `0.25` for
+   the stand-in). A sixth argument pulls the outline in, in pixels: `6` when a light rim of the room shows behind the hair.
+9. **Layers:** `THUMB_WEIGHT=900 python3 $G/thumb_layers.py '<Line 1>' '<Line 2>' '<Line 3>' <red line, counted from 0> 0.40`.
+   Single quotes: a dollar amount inside double quotes is lost to the shell. The width rule is under "Text width" below.
+10. **Compose B first, then A:**
+    `THUMB_WEIGHT=900 THUMB_MATCH_EP63=1 python3 $G/thumb_compose.py guest_b.png david_b.png lo8f-ep<NN>-thumbnail-B.jpg <mirror guest 0|1> <mirror David 0|1> 0.27 0.09 0.91`,
+    then the same with the `_a` cut-outs and `-A.jpg`. Mirror only a person who looks away from the middle. Put
+    `THUMB_DEGREEN_DAVID=0` in front when no plant is left in his cut-out (the cleanup punches holes in his hair), and
+    `THUMB_DEGREEN_GUEST=1` when the plant is behind the guest. Read the gap print: every gap 60 px or more. When a
+    shoulder comes close on one side, `THUMB_TEXT_DX=<px>` in front of `thumb_layers.py` (negative moves the type left)
+    before narrowing the width; then compose again.
+11. **Square cover, straight after composing A** (it reads the cut-outs the last compose run prepared):
+    `THUMB_WEIGHT=900 python3 $G/thumb_square.py '<Line 1>' '<Line 2>' '<Line 3>' <red line> lo8f-ep<NN>-spotify-cover.jpg`.
+    If he picks B: compose B again, then the square again.
+12. **Look,** through `image_paths`: the whole thumbnail; each face at full size beside its raw frame; the outlines
+    brightened about 2.5 times (dark clothing on the dark backdrop hides a notched edge); the hairline and the microphone
+    on the square cover at double size. `python3 $G/thumb_measure.py <thumbnail>` prints where the faces sit beside
+    episode 63's values (within about 0.03 is a match).
+13. **Deliver files, not only links.** The 16:9 JPEG (about 350 KB) comes back through `image_paths` as it is; the
+    3000×3000 cover is saved again at quality 78 to 80 first (about 440 KB). Each picture lands on the session's disk at
+    the path the result prints: copy it to the scratchpad under its real name and `SendUserFile` it. For a backup link,
+    `media_upload` → PUT (`Content-Type: image/jpeg`) → `media_confirm`. A file that replaces one he has already uploaded
+    gets a new name (`-v2`).
+14. **After he has uploaded them,** in the sandbox: `python3 $G/live_check.py live <video id> <copy file> <thumbnail file>`
+    says whether YouTube shows that picture, and `... live_check.py spotify <copy file> <thumbnail file>` whether
+    Spotify's video does. The website follows by itself: it links YouTube's image. The square episode art on Spotify
+    cannot be seen from outside; say so.
+
+Cost: 2 Higgsfield credits per upscale and 1 per cut-out (six for one pairing, twelve for A and B), no Descript credits.
+
+## What changed since the first recipe (the reasons behind the current build)
+
+- **Two kinds of choice, two kinds of name.** *Headline options* are numbered (Headline 1, 2, 3) and offered as text in
+  the plan message; he picks one, or the first stands, before anything is built. No preview picture is made for that
+  choice. *Frame pairings* are lettered: A is the guest mid-sentence with David listening, a hand
   at his temple (his pick on episodes 61 and 68); B is the guest laughing with David looking at the camera. Files are named
-  `lo8f-epNN-thumbnail-A.jpg` and `-B.jpg`. The headline is settled in the plan message, before anything is built; A and
-  B are then both built with it and both go into the approval message, A recommended. Do not stop the build to ask.
-  Compose A last (or again) before `thumb_square.py`, so the cover carries A's faces; rebuild it if he picks B.
+  `lo8f-epNN-thumbnail-A.jpg` and `-B.jpg`. A and B are both built with the settled headline and both go into the
+  approval message, A recommended. Do not stop the build to ask. Compose B first and A last, then `thumb_square.py`, so
+  the cover carries A's faces; if he picks B, compose B again and run the square again.
 - **Text width: one rule.** Start at 0.40, where lines of up to 11 characters land at 126 px. When the longest line has 12
   or 13 characters the type comes out smaller: raise the width in steps (0.42, 0.44, 0.47) until it is at least 110 px,
   read the gap print after each (every gap 60 px or more), and move the block toward the side with more room with
@@ -35,8 +101,9 @@ first part wins.
   the same style (headline on top, both heads below, badge bottom-centre). After `thumb_compose.py`:
   `THUMB_WEIGHT=900 python3 /home/user/skill/guest/thumb_square.py 'Line 1' 'Line 2' 'Line 3' 2 lo8f-epNN-spotify-cover.jpg`.
   The script that made the episode 63 cover was lost; `thumb_square.py` was written on Nov 30 2026 to match it.
-  It reads `guest_prep.png` and `david_prep.png`, which the last `thumb_compose.py` run wrote: run it straight after
-  composing the pairing he picked, not after a later experiment with other frames.
+  It reads `guest_prep.png` and `david_prep.png`, which the last `thumb_compose.py` run wrote: compose B first and A
+  last, then run it (the cover is made from A before he has chosen). After a later experiment with other frames, compose
+  the chosen pairing again before the square.
 - **Scripts live in the repo now** and are installed by `sandbox_sync.sh` into `/home/user/skill/guest/`. Where the text
   below says `scripts/thumb_….py` or "copy them in with a heredoc", use that folder instead.
 - **Frames come from one file now, with `thumb_frames.py`** (tested end to end on the episode 68 recording, Dec 7 2026;
@@ -55,21 +122,20 @@ first part wins.
      head-and-shoulders crop that `upscale_image` expects. **Look at the crop**: the sharpest frame was a blink on the first
      test. Give another time, or add `exact` to take the frame at exactly that time. Make two picks per person (pairings A
      and B). A face in these medium shots is about 220 px wide, so it needs the upscaler.
-  From there the recipe is unchanged: upload the crops, `upscale_image`, `remove_background`, `thumb_layers.py`,
-  `thumb_compose.py`. Those steps last ran on episode 68 from a crop of the same kind; the Dec 7 test stopped at the crops
-  so as not to spend credits. `thumb_sharpest.py` still works (it ran on Dec 7) but assumes the face is in the middle of the
+  From there, "The current build" from step 3 on. The whole chain, frames to finished files, first ran on one episode
+  with the episode 69 redo (Dec 8 2026). `thumb_sharpest.py` still works (it ran on Dec 7) but assumes the face is in the middle of the
   frame; `thumb_frames.py` finds the face itself.
 - **The plant can be behind either person.** The cleanup below runs on David's cut-out. On episode 63 the plant sat behind
   the guest: `THUMB_DEGREEN_GUEST=1` in front of the `thumb_compose.py` command runs the same cleanup on the guest.
 - **Mirroring is per frame, not a rule.** The 1 1 in the example mirrored both episode 61 frames so they faced inward. Look
   at each frame: mirror only the person who is looking away from the middle.
 - **Headline choices.** David changes his mind on headlines (episode 63 went from "AI Replaces / Lawyers, Not / Plumbers" to
-  "Every Rule / You Follow / Is Optional"). Offer two or three headlines as Headline 1, 2, 3 previews before polishing one.
+  "Every Rule / You Follow / Is Optional"). Offer two or three headlines as Headline 1, 2, 3 in the plan message, as text.
 - **Re-run on Nov 30 2026**: `thumb_layers.py`, `thumb_compose.py`, `thumb_square.py`, `thumb_measure.py` and the Higgsfield
   `upscale_image` and `remove_background` steps ran on episode 68 (below). `thumb_sharpest.py` and the frame-grab steps did
   not: there were no frames to grab.
 
-## Episode 69 redo (Dec 8 2026): one guest and David, from the recording. The build to copy when there are two guests
+## Episode 69 redo (Dec 8 2026): one guest and David, from the recording. The numbers behind the current build
 
 The day after the episode went out with the selfie thumbnail (next section), David: "change the thumbnail for the youtube
 and spotify to have just rob on the side I dont like the two of them for youtube and spotify it looks too blurry redo
@@ -121,8 +187,9 @@ Built in the sandbox from the 1080p recording (it was there by then), with `G=/h
     including the stand-in's model download), the scripts gave the delivered thumbnail and cover byte for byte.
 11. **After he uploaded them** ("okay I uploaded both", the same afternoon): `https://i.ytimg.com/vi/<video id>/maxresdefault.jpg`,
     fetched in the sandbox, showed the new thumbnail straight away. The website needs no change when a thumbnail is
-    replaced: `episodes.json`, the episode page and the home page all link that same YouTube image. The Spotify art
-    cannot be checked from here; say so.
+    replaced: `episodes.json`, the episode page and the home page all link that same YouTube image. Spotify's public
+    page showed the new picture as the episode's video thumbnail (`live_check.py spotify`); the square episode art and
+    the description cannot be seen from outside, so say so. David, after uploading both: "okay everything looks great".
 
 ## Episode 69 (Dec 7 2026): two guests, both faces from one phone photo
 
