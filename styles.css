@@ -149,18 +149,25 @@ a { color: inherit; text-decoration: none; }
 .menu-list {
   list-style: none;
   margin: 0;
-  padding: 0.6rem 0 0 0.9rem;
+  padding: 0;
   display: grid;
   gap: 0.55rem;
   max-height: 0;
   overflow: hidden;
   opacity: 0;
+  /* Solid panel so the open menu never prints over page text */
+  background: rgba(10, 10, 10, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid transparent;
   transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
 }
 .menu.open .menu-list {
-  max-height: 260px;
+  max-height: 280px;
   opacity: 1;
-  padding-top: 1rem;
+  margin-top: 0.6rem;
+  padding: 1rem 1.6rem 1.1rem 0.9rem;
+  border-color: var(--line);
 }
 .menu-list a {
   font-family: var(--mono);
@@ -199,7 +206,12 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-photo {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  /* Pinned to the first viewport: when VIEW MORE / a filter grows the
+     section, the photo must not stretch with it into a zoomed grey blur —
+     expanded rows scroll onto the solid page background instead. */
+  height: 100vh;
+  height: 100svh;
   z-index: 0;
   pointer-events: none;
 }
@@ -211,12 +223,14 @@ a { color: inherit; text-decoration: none; }
   object-position: 50% 60%;
   filter: brightness(0.94);
 }
-/* keep the bottom third quiet enough for the list */
+/* keep the bottom third quiet enough for the list, and fade fully to the
+   page background at the photo's lower edge so expanded rows below it sit
+   on seamless solid dark */
 .hero-photo::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10,10,10,0.25) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,0.1) 55%, rgba(10,10,10,0.72) 100%);
+  background: linear-gradient(180deg, rgba(10,10,10,0.25) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,0.1) 55%, rgba(10,10,10,0.72) 88%, #0a0a0a 100%);
 }
 
 .hero-inner {
@@ -657,6 +671,13 @@ section { padding: clamp(4rem, 9vw, 9rem) var(--gutter); scroll-margin-top: clam
   cursor: pointer;
 }
 .search-box { width: min(700px, 90vw); }
+/* Hide the browser's native blue clear (×) button — the overlay has its own
+   close control, and the default widget is the only off-palette element */
+.search-box input::-webkit-search-cancel-button,
+.search-box input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
 .search-box input {
   width: 100%;
   background: none;
@@ -692,7 +713,7 @@ section { padding: clamp(4rem, 9vw, 9rem) var(--gutter); scroll-margin-top: clam
   /* phones: the photo fills the screen, the list sits at the bottom */
   .hero { min-height: 100svh; align-items: flex-end; }
   .hero-photo img { object-position: 50% 68%; }
-  .hero-photo::after { background: linear-gradient(180deg, rgba(10,10,10,0.35) 0%, rgba(10,10,10,0) 25%, rgba(10,10,10,0.25) 50%, rgba(10,10,10,0.85) 100%); }
+  .hero-photo::after { background: linear-gradient(180deg, rgba(10,10,10,0.35) 0%, rgba(10,10,10,0) 25%, rgba(10,10,10,0.25) 50%, rgba(10,10,10,0.85) 88%, #0a0a0a 100%); }
   .hero-inner { padding-bottom: clamp(1.5rem, 6vw, 2.5rem); }
   .ep-title { flex: 0 1 auto; max-width: 100%; font-size: clamp(1.8rem, 7.4vw, 2.5rem); white-space: normal; }
   .episode-row { align-items: flex-start; }
