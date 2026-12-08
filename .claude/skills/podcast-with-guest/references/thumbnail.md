@@ -117,6 +117,8 @@ Built in the sandbox from the 1080p recording (it was there by then), with `G=/h
 9. **Delivered** as `lo8f-ep69-thumbnail-v2.jpg` and `lo8f-ep69-spotify-cover-v2.jpg`: new names, so they cannot be mixed
    up with the files already uploaded. David replaces both himself (YouTube Studio and the Spotify episode). Credits: 4
    for the two upscales, 2 for the two cut-outs.
+10. **Proof:** installed from the repo with `sandbox_sync.sh` and run again in an empty folder the same day (steps 3 to 7,
+    including the stand-in's model download), the scripts gave the delivered thumbnail and cover byte for byte.
 
 ## Episode 69 (Dec 7 2026): two guests, both faces from one phone photo
 
