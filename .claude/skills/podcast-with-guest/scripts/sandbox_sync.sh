@@ -15,7 +15,7 @@ git branch -r --contains "$REF" 2>/dev/null | grep -q . || echo "WARNING: $REF i
 # The checksums below come from the files on disk, the downloads from $REF: they only agree when the two are the same.
 git diff --quiet "$REF" -- .claude/skills/lo8f-tiktok-clips/scripts .claude/skills/podcast-with-guest/scripts 2>/dev/null || echo "WARNING: the scripts on disk differ from $REF (uncommitted edits, or a ref that is not this checkout). Commit and push first, or the sha256 check in the sandbox will print FAILED." >&2
 C=.claude/skills/lo8f-tiktok-clips/scripts; G=.claude/skills/podcast-with-guest/scripts
-CF=$(cd $C && ls | tr '\n' ' '); GF=$(cd $G && ls | grep -v '^sandbox_sync.sh$' | tr '\n' ' ')
+CF=$(cd $C && ls -p | grep -v / | tr '\n' ' '); GF=$(cd $G && ls -p | grep -v / | grep -v '^sandbox_sync.sh$' | tr '\n' ' ')
 echo "mkdir -p /home/user/skill/scripts /home/user/skill/guest && cd /home/user/skill && B=https://raw.githubusercontent.com/$SLUG/$REF/.claude/skills && for f in ${CF}; do curl -fsSL -o scripts/\$f \$B/lo8f-tiktok-clips/scripts/\$f || echo \"DOWNLOAD FAILED \$f (is the commit pushed, is the repo still public?)\"; done && for f in ${GF}; do curl -fsSL -o guest/\$f \$B/podcast-with-guest/scripts/\$f || echo \"DOWNLOAD FAILED \$f\"; done && sha256sum -c <<'SUMS' && bash scripts/bootstrap.sh"
 (cd $C && sha256sum $CF | sed 's#  #  scripts/#'); (cd $G && sha256sum $GF | sed 's#  #  guest/#')
 echo "SUMS"
