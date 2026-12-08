@@ -153,6 +153,8 @@ Four things per clip: **Title**, **Description** (2–3 sentences + `Full episod
 
 **Short-form titles never start with the guest's name.** On Shorts, Reels and TikTok the viewer doesn't know the guest, so a name in the title is dead space where the hook should be. The channel's own numbers bear this out: hook-only Shorts like "Their Best People Are 17 to 22" drew many times the views of the guest-named clips from the same episodes. The Short title, the TikTok title and the hook text all lead with the line itself; on a Reel the caption opens with the "Comment EPISODE" trigger and the line comes straight after it. The guest is still credited: in the description, the caption body, the LO8F tag on the clip, and the guest tag.
 
+**Every YouTube Short also gets a cover image** (since Dec 8 2026, episode 69: David chose the version with the last title line on a red bar). It is drawn from a frame of the recording with `lo8f-tiktok-clips`, step 3b, goes into the Short's post as `videoThumbnailUrl`, and the file goes to David as well, because the upload may have to be done by hand in YouTube Studio.
+
 **Clips ship as a set: one cut, three files** (TikTok, YouTube Shorts, Instagram Reel). Write all three packages in one response even when David names only one. Every clip is posted to YouTube and TikTok; one Reel goes out on launch day and more when he asks (episode 68: four of the ten). They are written separately from the same clip, because the CTA mechanics differ (a link on YouTube, a comment trigger on Instagram, "link in bio" on TikTok).
 
 ### Spotify
