@@ -101,7 +101,38 @@ This content is for general information only and is not financial, tax or legal 
 
 ## Carousel
 
-Ten slides, eight lessons. Post it after the episode is live, because both captions point at it.
+Ten slides, eight lessons. Built and delivered, **not posted**: on Dec 8 2026 David said "I dont want to do a carousel give me the best clip for the linkedin audience and I will post that manually". The carousel copy below is kept as written.
+
+## LinkedIn clip post (given to David on Dec 8 2026 in place of the carousel; he posts it by hand)
+
+Clip 2, "He Owned 51%. It Sold For $10 Million.", in its Instagram layout (the title and the name tag sit inside the middle 4:5 of the frame). No hashtags; the link goes in the first comment; Rob and Raj are tagged where their names appear.
+
+```
+Rob Saric built his first startup at university.
+
+Eight months in, a partner who owned 51% sold it out from under the founders. It was flipped for $10 million.
+
+Rob was 22.
+
+I get asked about partnerships all the time. What goes in the shareholder agreement? How do we structure it? At 22, that would have scared me off partnerships for good.
+
+It didn't scare Rob off. He and Raj Thukral have known each other for about 16 years and now run Caretrics together. But he took one rule from it:
+
+Contracts, no matter what. Even with people you respect.
+
+When it's in black and white, there's no "I thought this was what you said."
+
+His point: the trouble starts when money comes into play and each side remembers the deal differently.
+
+Is a handshake ever enough between two people who trust each other?
+
+Full episode in the comments.
+```
+
+First comment:
+```
+Full episode with Rob Saric and Raj Thukral: https://youtu.be/ucO1fE9P8MY
+```
 
 ## LinkedIn
 
