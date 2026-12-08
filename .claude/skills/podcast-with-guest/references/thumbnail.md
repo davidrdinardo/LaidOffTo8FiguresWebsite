@@ -69,6 +69,40 @@ first part wins.
   `upscale_image` and `remove_background` steps ran on episode 68 (below). `thumb_sharpest.py` and the frame-grab steps did
   not: there were no frames to grab.
 
+## Episode 69 (Dec 7 2026): two guests, both faces from one phone photo
+
+Descript would not render that day, so there were no frames, and there were two guests. David sent a selfie of the three of
+them (he holds the phone). Layout: the two guests, left and right in the order they stand in the photo; David is not on it.
+He published the episode with this thumbnail as delivered and has not commented on it in words.
+
+- **Crops.** From the 2160x2880 photo, a head-and-shoulders crop per guest (680x880 and 550x860; the face boxes were about
+  290 and 250 px wide, under the 350 px at which the upscaler is skipped). Each went through `upscale_image` (2 credits) and
+  `remove_background`. Save the two crops in the thumb folder as `g_left.png` and `g_right.png`: the composer blends them back in.
+- **First pass, for the layers:** `thumb_layers.py` with the headline, then one run of `thumb_compose.py` with the left
+  cut-out as the guest and the right one as "david". It writes `bg.png`, `text.png`, `text_boxes.json` and the cleaned
+  cut-outs `guest_prep.png` and `david_prep.png`. Its own JPEG is not the thumbnail: the episode 63 face boxes were measured
+  on studio faces turned toward each other, and two frontal faces under a warm lamp came out with orange patches, uneven
+  brightness and a hard straight edge where a shoulder ran out of its crop.
+- **Second pass, the one delivered** (`background: true`, about a minute):
+  ```
+  cd /home/user/<ep>/thumb
+  python3 /home/user/skill/guest/thumb_selfie.py lo8f-epNN-thumbnail-A.jpg 0.22  0.52 0.125 0.467  0.50 0.885 0.40
+  ```
+  `0.22` is the share of the photo's own pixels blended into the upscaled skin (it keeps the skin from turning waxy). Then,
+  for the left face and for the right: the height of the face box as a share of the frame height, the face centre across,
+  and the eye line down. Those six numbers are found by looking: two or three tries, until both faces read the same size
+  and the eye lines sit level. The script prints each face's levelled brightness and saturation (targets V 126 and S 104;
+  the faces on the episode 63 and 68 thumbnails measure V 117 to 139) and the gap between every headline line and each face
+  (97 px at the narrowest here; 60 is the floor). Run on Dec 8 2026 from the skill's copy, it reproduced the delivered file
+  pixel for pixel.
+- **Square cover, straight after** (it reads the toned cut-outs the composer leaves behind):
+  `THUMB_WEIGHT=900 THUMB_SQUARE_RIGHT='0.79,0.45' python3 /home/user/skill/guest/thumb_square.py '<Line 1>' '<Line 2>' '<Line 3>' 2 lo8f-epNN-spotify-cover.jpg`.
+  At the usual 86 % a face that looks straight at the camera is cut through the glasses.
+- **Caught on the way:** the first upload still had the hard shoulder edge, and that file must not be handed out (the fade
+  where a cut-out meets the straight side of its crop was added after it); a light fringe from the bright room around the
+  hair (the edge is now opened and pulled in by 6 px); thin spikes of hair standing off the head (the opening removes them).
+- Headline: `'$3 Million' 'In Revenue' '3% Margin'`, bar on the third line, width 0.40, `THUMB_WEIGHT=900`.
+
 ## Episode 68 (Nov 30 2026): what was learned, and the build David accepted
 
 The recording could not be rendered that day, so there were no frames. David sent a phone selfie of himself and the guest.
