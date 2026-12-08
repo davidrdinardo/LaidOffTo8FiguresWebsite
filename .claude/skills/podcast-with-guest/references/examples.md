@@ -227,7 +227,7 @@ Clips (about 30 s each, tag reads <Guest>; each one checked for echo and for who
  3. <hook> — ...
 Carousel: eight lessons, cover photo from <the selfie / a wide frame of the recording>.
 Trailer: <not planned / 30 s, lines listed below>.
-Cost: about <N> Descript credits (25 to 30 a clip, 6 to 10 for a framing fix) and <N> Higgsfield credits (2 per face upscale).
+Cost: about <N> Descript credits (25 to 30 a clip, 6 to 10 for a framing fix) and <N> Higgsfield credits (2 per face upscale and 1 per cut-out: twelve for both thumbnail pairings; the Short covers cost none).
 To check with you: <anything that should not go out, with a recommendation>.
 
 I need from you:

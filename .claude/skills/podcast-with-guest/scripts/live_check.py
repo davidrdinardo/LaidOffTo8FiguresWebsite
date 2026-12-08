@@ -425,8 +425,8 @@ def spotify(copy_path=None, thumb_path=None):
         note('Spotify\'s public page did not give the episode (%s): look in the Spotify app instead' % code)
         return
     title = ent.get('title') or ''
-    released = (ent.get('releaseDate') or {}).get('isoString', '?')
-    print('newest   %s (released %s UTC, %s)' % (title, released, clock((ent.get('duration') or 0) / 1000)))
+    released = (ent.get('releaseDate') or {}).get('isoString', '?').replace('T', ' ').replace(':00Z', ' UTC')
+    print('newest   %s (released %s, %s)' % (title, released, clock((ent.get('duration') or 0) / 1000)))
     if copy_path:
         want = [x.strip() for x in (read_copy(copy_path)['title'] or '').splitlines() if x.strip()]
         if want and want[0] == title:
