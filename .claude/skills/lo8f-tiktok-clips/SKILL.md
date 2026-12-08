@@ -34,6 +34,12 @@ David approved this exact look on episode 63 (Craig Gauthier, Nov 1 2026): "the 
 | `finish.sh` | Runs framecheck and captions, burns captions + hook + tag, normalises loudness, builds the check sheets, then prints the echo strength and the face position per 4 s block. Does not upload. |
 | `put.sh` | Uploads the files that have a slot in `uploads.txt` (`_tt`, `_yt`, `_ig`), proves each landed and prints its public link. |
 | `facecheck.py` | Reports where the face sits and whether it changes size (camera-angle switches), with `LOOK` on a block that is off-centre, too high or low, or a different size. `finish.sh` runs it on every cut. |
+| `sharelink.sh` | Fetches a recording David published from the Descript app, for when the connector refuses to render: reads the share page, saves the signed download address, waits until it answers. Step 2b. |
+| `words.py` | Every word of a stretch of the recording (or of a finished cut) with its start and end time. Step 2b. |
+| `faces_at.py` | A stamped sheet of the frames at given times, with each face's box and eye position: which camera is on screen, and who sits where. Step 2b. |
+| `env.py` | Loudness every 10 ms around a time, to place a cut in the quiet between two words. Step 2b. |
+| `measure.py` | Median eye position of the left, right or centre face over a stretch, in source pixels: the numbers a piece's crop needs. Step 2b. |
+| `cutlocal.py` | Cuts a vertical clip straight from the recording from a small spec (pieces, eye position, zoom). No Underlord, no credits. Step 2b. |
 
 In the sandbox the scripts are in `/home/user/skill/scripts/`; every command below is written with that path. **Put every piece of text you pass to a script in single quotes.** Inside double quotes the shell reads `$30,000` as the variable `$3` followed by `0,000`, and the amount disappears from the title without an error.
 
@@ -68,6 +74,19 @@ Report: the new composition id, final duration, first and last words of each pie
 - Framing numbers in Descript's terms: pan = −(focal − 0.5) × scaled source size ÷ canvas size. Episode 64 (solo): front camera zoom 1.03, pan x −0.0814, y +0.0144; side camera zoom 1.19, pan x +0.2069, y +0.0571. Guest episodes: guest on the right of the wide frame → focal (0.55, 0.516); David on the left → (0.47, 0.50), scale 1.03. These hold only while the cameras and desk stay put: check with `facecheck.py` on the first cut of every new recording and adjust.
 - Don't trust the report on framing. Episode 64 Shorts 5 and 6 rendered as a letterboxed strip while Underlord said the crop was applied. The fix that worked in one job: "copy the video layer's size, position, zoom and pan from <good Short> onto every clip in <these compositions>".
 - `publish_project` 1080p with `access_level: "private"` → `download_url` (valid 24 h). Private keeps the cut off a public share page and the download works the same (tested Nov 18 2026). One publish per project at a time; it normally takes a minute, occasionally ten. A publish can run while the next cut is being built. Call `wait_for_job` with `wait_seconds: 45` and repeat: the default wait dies at the connector's 60-second limit.
+
+### 2b. Or cut from the recording in the sandbox (no Underlord, no Descript credits)
+Episode 69's three clips were made this way on Dec 7 2026, because the Descript connector refused every render for two hours (about ten tries), and still did after the app on David's side had published the same recording. Use it when `publish_project` will not render, or when the credits have run out. It needs the full recording in the sandbox and nothing from Descript. What it does not give: Studio Sound and Underlord's filler-word cleanup. Tell David both, and ask him to listen to every join: a join can be checked by transcribing it, but not by ear from here.
+
+**Getting the recording without the connector.** David publishes the original composition from the Descript app (Export → Publish, 1080p, "Anyone with the link") and sends the share link. In the sandbox: `bash /home/user/skill/scripts/sharelink.sh '<share link>' /home/user/<ep>` saves the signed addresses and says how the download answers; `... /home/user/<ep> poll` as a background command waits for it (429 "preparing download" until Descript has finished the export, about twelve minutes on episode 69); then the `curl` line in the script's header downloads `full.mp4` in the background (6.8 GB for an 80-minute episode). The times in that file are the source times of the transcript when he publishes the recording as it is. Tell him he can set the share link back to private once the file is down.
+
+1. **Find the words.** `python3 /home/user/skill/scripts/words.py full.mp4 <start s> <end s>` as a background command, output to a file: every word with its start and end time in the recording. Take the stretch a few seconds wider than the clip on both sides.
+2. **Check which camera is on screen for every sentence you want.** A switched recording often shows the listener while the speaker talks. On episode 69 "I was 22 years old" was said over the host's camera, and that piece had to be dropped from the clip. `ffmpeg -hide_banner -ss <S> -t <D> -i full.mp4 -vf "scale=320:-1,select='gt(scene,0.2)',showinfo" -an -f null - 2>&1 | grep -o 'pts_time:[0-9.]*'` lists the picture cuts in a stretch (add S to each). It must run without `-v error`: with it showinfo prints nothing and the stretch looks as if it had no cuts. `python3 /home/user/skill/scripts/faces_at.py full.mp4 look/sheet.jpg <t1> <t2> ...` writes a stamped sheet of those frames with every face's box and eye position; look at it through `image_paths`. Every piece must begin and end on the speaker's camera.
+3. **Place each cut in the quiet between two words.** `python3 /home/user/skill/scripts/env.py full.mp4 <t - 0.6> <t + 0.6>` prints the loudness every 10 ms. Whisper's word times alone are not cut points: a piece that started 0.2 s early carried an extra "where" into the clip.
+4. **Measure the framing.** `python3 /home/user/skill/scripts/measure.py full.mp4 <start> <end> <L|R|C>` gives the median eye position of the left, right or centre face over a piece, in source pixels. A full-height crop (zoom 1.0) cannot move up or down, so the eyes land where they are in the source: when that is outside 16–24 % from the top, raise the zoom until it fits (eyes at 268 px of 1080 needed 1.04, eyes at 291 px needed 1.12). Up to 1.12 from a 1080p two-shot the picture still looked sharp at full size.
+5. **Write `<key>_spec.json` and cut.** `{"pieces": [{"start": 1979.82, "end": 1987.22, "ex": 552, "ey": 230, "zoom": 1.0}, {"start": 2015.40, "end": 2037.72, "ex": 552, "ey": 230, "zoom": 1.0}]}`, then `python3 /home/user/skill/scripts/cutlocal.py full.mp4 <key>_raw.mp4 <key>_spec.json` in the background. Each piece is cropped to 9:16 with the eyes at 50 % across and 22 % down; the pieces are joined with hard cuts and an 8 ms audio fade at each join.
+6. **Transcribe the cut before finishing it:** `python3 /home/user/skill/scripts/words.py <key>_raw.mp4 0 <length>`. The words around every join must read exactly as the reference will. This found the extra word above and a phrase that both people say one after the other ("Six months, could be a year"), which the transcript runs together as one.
+7. `bash /home/user/skill/scripts/finish.sh <key> <folder>/<key>_raw.mp4 <folder>` in the background, one clip at a time; everything from step 3.4 on is the same. Without Studio Sound the three clips came out at −14.1 to −14.7 LUFS with echo between 0.13 and 0.19.
 
 ### 3. Finish in the Higgsfield sandbox
 Work in `/home/user/shorts`, scripts in `/home/user/skill/scripts`.
@@ -155,6 +174,16 @@ A short table: clip, hook, length, TikTok time, YouTube time, Instagram time (or
 - **Only the Instagram file of the clip that was posted as a Reel was uploaded.** The other four were lost when the sandbox was wiped, so the batch's best clip could not be offered as a Reel four days later without rendering it again. Upload all three files of every clip (step 3.7).
 - **Do not chain `put.sh` after `finish.sh` in one background command**: the upload then runs before the sheets have been looked at.
 - Five clips cost about 140 Descript credits including the repairs.
+
+## Lessons from episode 69 (Dec 7–8 2026, three clips cut in the sandbox)
+
+- **Do not pay for an Underlord cut before one render of the original has succeeded.** The connector refused every render that day, a cut was ordered anyway, and its 21 credits bought a composition that could not be rendered either (Underlord's own frames came back black). When the render is refused, go to step 2b.
+- **A line can be spoken while the other camera is on screen** (step 2b.2). Check the camera before a line is promised in the plan.
+- **`CHECK` lines for contractions count too.** The reference said "wanna" and "could've" where the speaker says "want to" and "could have"; the caption shows the reference, so it was corrected and the clip finished again before upload.
+- **Never `pkill -f <pattern>` in a sandbox command whose own text contains the pattern:** it kills the command itself (exit 143). Use the pid, or put a bracket in the pattern (`pgrep -f 'finish.s[h] s1'`).
+- **A foreground sandbox call is cut off at about 60 seconds** from this side, whatever `timeout_seconds` says. Keep foreground commands under 50 seconds; anything longer runs with `background: true` and is polled.
+- **Draft slots pass while a yes is awaited.** At release, move each post at least 15 minutes ahead, and re-time the drafts that are still waiting; tell David the new times as proposals.
+- **The episode's link can be found without asking.** When David says he has uploaded, the channel's feed lists the newest video (the guest skill's run sheet has the command; YouTube is reachable from the sandbox, not from the cloud session).
 
 ## The reference clip: what David's audience looks for
 

@@ -23,6 +23,13 @@ by side with a soft seam, in the order the two sat so that both look toward the 
 looking toward the host). Both come back through `image_paths` in one call. This replaces `thumb/twoshot.py`, which was
 lost. A wide two-shot frame is no use for the cover: the faces are about 100 px wide.
 
+**Two guests (episode 69, Dec 7 2026).** The cover's name line takes both first names and the company stands in red where
+the surname would be: `"first": "Rob & Raj", "surname": "CARETRICS", "footer": "CARETRICS × DAVID DINARDO"`; `quote_by`
+names the guest who said the closing line. The cover band was the selfie of all three, cropped to about 2:1. On the square
+that band did not work (the square cover shows a shallower strip and the name covers its lower third, so three heads were
+cut), so the Instagram cover got its own picture through the optional key `"band_instagram"`: the two guests' thumbnail
+cut-outs side by side on near-black, 2.5:1, heads in the top 60 %. The odd slides carried a 4:5 crop of the photo.
+
 **Getting the photos and delivering the files.** The script runs in the cloud session, but the photos start in the Higgsfield sandbox (the selfie band, a frame of the guest cropped from the recording). Save each as a JPEG under 512 KiB there, return it through `sandbox_exec` `image_paths` (one or two per call), and copy it from the session's `tool-results` folder next to the spec. The PDF, the two zips of slides, the preview sheets and the captions file go to David with `SendUserFile`. He posts both carousels by hand: LinkedIn through "Add a document", Instagram by uploading the ten squares in order.
 
 ## Episode 63, the newest approved carousel (Oct 29-30 2026)
