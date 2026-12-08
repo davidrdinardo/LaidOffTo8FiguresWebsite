@@ -66,6 +66,8 @@ This content is for general information only and is not financial, tax or legal 
 #LaidOffTo8Figures #OttawaBusiness #SmallBusiness #Cybersecurity #AI
 ```
 
+Found on the live page the same day (`live_check.py live`): the player's chapter list shows two titles without the "$" they begin with ("160,000 in Old Receivables Down to $50,000" and "3 Million in Revenue, 3% Margin"). The description is as above; YouTube drops a symbol at the start of a chapter title. Proposed to David, who is the only one who can edit the live description: `23:37 Old Receivables: $160,000 Down to $50,000` and `32:59 A $3 Million Clinic on a 3% Margin`. If he changes them, change them here too.
+
 Tags:
 ```
 Rob Saric, Raj Thukral, Rajesh Thukral, Caretrics, Jane App, clinic revenue recovery, accounts receivable, small business cybersecurity, social engineering, business email compromise, ChatGPT privacy, AI for small business, is SaaS dead, SaaS pricing, business partnership, co-founders, bootstrapping, Ottawa entrepreneur, Canadian entrepreneur, founder story, David DiNardo, Laid Off to 8 Figures
