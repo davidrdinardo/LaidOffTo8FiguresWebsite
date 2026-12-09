@@ -258,3 +258,28 @@ Raj Thukral on Laid Off to 8 Figures.
 
 #entrepreneur #business #podcast #cybersecurity #scam
 ```
+
+### Clip 2: He owned 51%. It sold for $10 million. (Rob Saric; Dec 9: Short 11:10, TikTok 11:12 Toronto)
+
+The Short went out with its cover image attached to the post, and the Shorts tab showed the cover thirteen minutes later.
+
+YouTube Short, title "He Owned 51%. It Sold For $10 Million.":
+```
+Rob Saric was 22 when a partner who owned 51% of the startup sold it out from under the founders. It was flipped for $10 million. The rule Rob took from it: contracts, no matter what, even with people you respect.
+
+Full episode: https://youtu.be/ucO1fE9P8MY
+
+#LaidOffTo8Figures #OttawaBusiness #Startups #Cofounders #Entrepreneur #Shorts
+```
+tags: startup, co-founders, business partnership, shareholder agreement, contracts, Rob Saric, Caretrics, Laid Off to 8 Figures, David DiNardo
+
+TikTok, title "We built it. He owned 51%. It sold for $10 million.":
+```
+We built it. He owned 51%. It sold for $10 million.
+
+Rob Saric was 22 when a partner with 51% sold the startup out from under the founders. The rule Rob took from it: contracts, no matter what.
+
+Rob Saric on Laid Off to 8 Figures.
+
+#entrepreneur #business #podcast #startup #cofounder
+```
