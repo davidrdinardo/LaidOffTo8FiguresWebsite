@@ -259,7 +259,7 @@ Raj Thukral on Laid Off to 8 Figures.
 #entrepreneur #business #podcast #cybersecurity #scam
 ```
 
-### Clip 2: He owned 51%. It sold for $10 million. (Rob Saric; Dec 9: Short 11:10, TikTok 11:12 Toronto)
+### Clip 2: He owned 51%. It sold for $10 million. (Rob Saric; Dec 9: Short 11:10, TikTok 11:12, Reel 12:55 Toronto)
 
 The Short went out with its cover image attached to the post, and the Shorts tab showed the cover thirteen minutes later.
 
@@ -282,4 +282,18 @@ Rob Saric was 22 when a partner with 51% sold the startup out from under the fou
 Rob Saric on Laid Off to 8 Figures.
 
 #entrepreneur #business #podcast #startup #cofounder
+```
+
+Instagram Reel (Dec 9, 12:55 Toronto; added on David's "you can push the second reel"):
+```
+Comment EPISODE and I'll send you the full episode.
+
+We built it. He owned 51%. It sold for $10 million.
+Rob Saric was 22 when a partner with 51% sold the startup out from under the founders.
+The rule Rob took from it: contracts, no matter what.
+Even with people you respect.
+
+Comment EPISODE for the full conversation.
+
+#LaidOffTo8Figures · #OttawaBusiness · #Startups · #Cofounders · #Entrepreneur
 ```
