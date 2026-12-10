@@ -48,7 +48,7 @@ SCALE = 0.5                     # read at half size: 52 px caption text is still
 MIN_H = 30                      # at half size a caption line's box is 45-60 px tall; app and b-roll text is under 25
 FPS = 4                         # the last word of a line is white for a fraction of a second only
 WHITE = 200                     # a caption letter is at least this bright in all three colours; the grey words to come are not
-BIG_W, BIG_H = 120, 70          # at half size no caption letter is wider or taller than this
+BIG_W, BIG_AREA = 500, 40000    # at half size: a white area this large is a light app screen, not lettering
 
 
 def norm(word):
@@ -117,10 +117,12 @@ while True:
     n += 1
     img = np.frombuffer(buf, np.uint8).reshape(fh, fw, 3)
     mask = (img.min(axis=2) >= WHITE).astype(np.uint8) * 255
-    # A white area far bigger than a letter is the background (a light app screen, paper in a b-roll clip): take it out,
-    # and the dark interface text inside it goes with it. Letters, quotation marks and dots are small and stay.
+    # A white area that fills most of the band is a light app screen: take it out, and the dark interface text inside it
+    # goes with it (reading all of it made a screen share six times slower). Only the very largest areas go. A bright
+    # object in a b-roll clip stays, because a caption letter that touches it would be removed with it: with a tighter
+    # limit the episode 67 typo, which sat over a bright b-roll clip, was no longer read (tested Dec 10 2026).
     count, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
-    big = np.where((stats[:, cv2.CC_STAT_WIDTH] > BIG_W) | (stats[:, cv2.CC_STAT_HEIGHT] > BIG_H))[0]
+    big = np.where((stats[:, cv2.CC_STAT_WIDTH] > BIG_W) | (stats[:, cv2.CC_STAT_AREA] > BIG_AREA))[0]
     big = big[big != 0]
     if len(big):
         mask[np.isin(labels, big)] = 0
