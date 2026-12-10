@@ -8,8 +8,9 @@ Read back on Nov 16 2026 from Descript (Underlord, read-only), Higgsfield (gener
 - Long-form read-back, episode 62
 - Episode 65: what was built, and what went wrong once
 - Episode 67: a screen-share demo, and what it changed
-- Underlord briefs (pass 1, pass 2, read-only inspection)
-- Thumbnail prompt and template
+- Underlord briefs (pass 1, pass 2, the text-only fix, read-only inspection)
+- Thumbnail prompt and the two reference pictures
+- A photo David attaches in chat
 - YouTube copy: template and real examples
 - Instagram Reel caption
 - Spotify and LinkedIn (not recovered)
@@ -123,7 +124,7 @@ Built Nov 24 2026. The recording was not a talk to camera: 2:34 of David on came
 
 **Audit before editing (do this for any recording that shows a screen).** Publish the original at 720p (private) and look at it before the plan is final:
 - A sheet of one frame every 30 s shows the layout: where the picture changes between camera and screen, and which corner the camera box sits in. `ffmpeg ... select='gt(scene,0.3)'` gives the exact change times. `analyze_raw.py` is meaningless on the whole file (it measures the small corner face); run it on the on-camera stretches only, cut out with `ffmpeg -t` / `-ss`.
-- Read every screen for things that should not be public: account or card numbers, login emails, addresses, other people's names. A text scan finds them all: `pip install --target /home/user/pylib rapidocr-onnxruntime` with `PYTHONPATH=/pkg/` (the sandbox's default `PYTHONPATH` includes a folder pip cannot read), then OCR one frame every 3 s and search the text for digit runs. About 2.5 s a frame on the standard sandbox.
+- Read every screen for things that should not be public: account or card numbers, login emails, addresses, tax or client records, other people's names. A text scan finds them all: with the text reader that `sandbox_sync.sh` installs, read one frame every 3 s (`RapidOCR` from `rapidocr_onnxruntime`, with `PYTHONPATH=/pkg/:/home/user/pylib`) and search the text for digit runs. About 2.5 s a full frame on the standard sandbox, so run it in the background in chunks.
 - Measure the sound (`loudnorm=print_format=summary`, `silencedetect`). This file was −24.1 LUFS with 40 pauses over 1.2 s, all during the demo.
 
 **Hide private rows before Descript, not after.** Captions and cuts go on top later, so the blur has to be in the source. What worked: publish the original at 1080p, crop a small template image of each line of text to hide, find it in every frame with OpenCV `matchTemplate` at half resolution (rows scroll, so a fixed box does not work; also match the top and bottom halves of the template for rows half off screen), pixelate and blur the hit, re-encode (`libx264 -preset veryfast -crf 15`), copy the audio across, and import the result as a NEW Descript project by direct upload. Then OCR the blurred file once a second over every stretch where the rows appeared and confirm zero hits. Use `size: "xl"` for the encode and split it into three background jobs: a background job is stopped at 15 minutes. The original upload stays untouched and unblurred; tell David it is his to delete.
@@ -135,16 +136,16 @@ Built Nov 24 2026. The recording was not a talk to camera: 2:34 of David on came
 - Pauses: "shorten every pause of 1.0 s or longer to about 0.4 s" (waiting on clicks is natural in a demo; 0.8 s is too aggressive).
 - Shorts come only from the on-camera stretches. The corner box is too small to crop. Measure the framing per stretch: the intro and outro of this recording needed different numbers (zoom 1.08, pan x +0.0355, y −0.0045 and zoom 1.10, pan x +0.1023, y +0.0037).
 
-**Numbers.** 15:23 raw → 14:03 edit. Loudness −21.7 → −14.1 LUFS, peak −0.8 dBFS. Descript credits 137 (pass 1 52, pass 2 27, a caption text fix 15, Shorts 12, 15, 15): a 15-minute recording costs about a quarter more than a 7-minute one, not double. Shorts 32, 34 and 26 s.
+**Numbers.** 15:23 raw → 14:03 edit. Loudness −21.7 → −14.1 LUFS, peak −0.8 dBFS. Descript credits 145 (pass 1 52, pass 2 27, two caption text fixes 15 and 8, Shorts 12, 15, 15): a 15-minute recording costs about a third more than a 7-minute one, not double. Higgsfield 16.5 (the first thumbnail and four options from his photo). Shorts 32, 34 and 26 s.
 
 **Things that went wrong once on episode 67.**
 - The Higgsfield connector ends a `sandbox_exec` call at 60 seconds whatever `timeout_seconds` says, and the command is killed with it. Anything longer (loudnorm on a 14-minute file, a trim plus re-encode, a `sleep` over 50 s) goes in `background: true`.
 - An upload slot requested about three minutes before the PUT answered 400. Request the slot when the file is ready and start the PUT at once. For a file that is still rendering, chain `render && curl -T` only if the slot is requested at the end, not the start.
 - Underlord "fixed" a typed question in the captions by leaving a stray quotation mark (`" "Hey`). It showed for seven seconds. Found on a frame of the final render, fixed with a text-only job and a re-render. Read the final transcript export for doubled punctuation before the 1080p render.
-- That text-only fix also broke a word eight minutes earlier: "They" at 0:16 became `T"Hey,`. Underlord's first attempt at the quotation mark hit the wrong "Hey" and its report did not say so. Claude checked only the sentence that was being fixed, so the typo went live in the full episode's captions and was found twenty minutes after posting, when the transcript was exported for the website. After EVERY Underlord job, text-only ones included, export the whole transcript and read all of it (or diff it against the last good export) before rendering. A burned-in caption cannot be changed once the video is on YouTube.
+- That text-only fix also broke a word eight minutes earlier: "They" at 0:16 became `T"Hey,`. Underlord's first attempt at the quotation mark hit the wrong "Hey" and its report did not say so. Claude checked only the sentence that was being fixed, so the typo went live in the full episode's captions and was found twenty minutes after posting, when the transcript was exported for the website. David was told within the hour, with a corrected file ready and a recommendation to replace the video; he did not answer, and the episode was still live as it was on Dec 10 2026. Since the Dec 10 audit two scripts make the check mechanical: `transcript_lint.py` after every Underlord job (it prints every word that changed) and `caption_check.py` on the final render (run on the file that went out, it flags the caption at 0:16). A burned-in caption cannot be changed once the video is on YouTube.
 - A Short ended three frames into the next picture (the cut landed on a picture change), and another opened on a blink, which is the TikTok cover. Both fixed in the sandbox before `finish.sh` (it accepts a local file): `-t` to trim the tail, and a `trim`/`loop` filter to hold the first open-eyed frame for 0.2 s.
 - Removing "like" as a filler also removed it where it meant "similar to" ("a software that is like …"). Say in the brief which "like" to keep.
-- The cloud container cannot reach `upload.higgsfield.ai`. A photo David attaches in chat gets to Higgsfield through Descript: `import_media` by direct upload into a one-file project with a composition the size of the photo, publish (private, 1440p), then in the sandbox take one frame of the download as a PNG and PUT that to a `media_upload` slot.
+- The cloud container cannot reach `upload.higgsfield.ai`, so a photo David attaches in chat cannot be uploaded from the session. The route that worked is under "A photo David attaches in chat", below.
 
 **Thumbnail.** David did not like the template version for this episode ("I just dont like the thumbnail") and sent a studio headshot. He chose the option that keeps the template's layout (dark studio, two lamps, white line over a red box) with the person taken from his photo: both images passed as references, the prompt naming the first as layout and the second as the person, "No microphone, no desk, no stool". (Claude's reading: the layout rule stands; the photo can change when he supplies one. Offer two to four options in one message and put the recommended one in the draft.)
 
@@ -156,7 +157,7 @@ These are rebuilt wordings; the originals were lost. Keep the structure: target 
 ```
 Create a NEW composition named "YouTube – Full Edit" (1920x1080) as a copy of the original composition (<original id>). Never edit the original or any other existing composition; every edit call must target the new composition's id. Tell me the new id first.
 In the new composition only:
-1. Clean the script: remove filler words (um, uh, you know, like as filler), false starts and retakes (keep the last take), and shorten every pause of 0.8 s or longer to about 0.3 s. Do not remove any real sentence. Known false starts to remove: "<fragment>" (so it reads "<the sentence as it should read>") ...
+1. Clean the script: remove filler words (um, uh, "you know" and "like" only where they are filler: keep "like" wherever it means "similar to" or "such as"), false starts and retakes (keep the last take), and shorten every pause of 0.8 s or longer to about 0.3 s. Do not remove any real sentence. Known false starts to remove: "<fragment>" (so it reads "<the sentence as it should read>") ...
 1b. Correct transcript spelling only (text correction, do not change the audio): every "Taxify" becomes "Taxifi"; <other misheard names>.
 2. Studio Sound on at intensity 70. Clip gain 100 %.
 3. Punch-ins: split scenes at <N> emphasis moments I list below and set those short scenes (3–10 s each) to scale 1.15 with content position x 0, y +0.075. Everything else stays at scale 1.0. Hard cuts only, no transitions.
@@ -164,7 +165,7 @@ In the new composition only:
 4. Captions over the whole video: style "Karaoke: Preview", Plus Jakarta Sans weight 600, size 60, white text, active word white, background fully transparent, the active-word highlight box fully transparent too (alpha 0, no coloured box behind the spoken word), outline 0, shadow black blur 12, centred at x 960, y 864, two lines maximum.
 5. Music: add a calm lo-fi instrumental bed from stock under the whole video, looped, gain 0.04 (4 %), no fades.
 Do NOT add b-roll, images, titles, intro or outro yet. Do not publish.
-Report: new composition id, final duration, scene list with start times, and the values you read back for Studio Sound, captions and music. Confirm the original composition is unchanged.
+Report: new composition id, final duration, scene list with start times, the values you read back for Studio Sound, captions and music, and a list of every sentence where you removed more than filler. Confirm the original composition is unchanged.
 ```
 
 **Pass 2** (after the 720p check render and the SRT of the new composition)
@@ -181,28 +182,88 @@ Change nothing else: no cuts, no caption, music or audio changes. Do not publish
 Report every clip you placed with its actual start and end time, and confirm from a rendered frame of each that it is full-frame with the caption visible over it.
 ```
 
+**Text-only fix** (a caption that reads wrong; quote the sentence exactly as the last export has it)
+```
+Work ONLY in composition "YouTube – Full Edit" (<new id>). One text-only correction, no audio or timing change, nothing else touched.
+Around <m:ss> the script currently reads:  <the whole sentence, copied from the export, with the wrong word in it>
+It must read exactly:  <the whole sentence as it should be>
+So replace the single word <wrong word, with its punctuation> with <right word>. Change no other word anywhere in the composition.
+Do not publish.
+Report, character for character, that sentence as it now reads, name every other word you changed (there should be none), and confirm the duration is still <duration> s.
+```
+Then export the transcript again and run `transcript_lint.py <new export> <previous export>`: it must list one `CHANGE`, the one you asked for. On episode 67 a brief like this, without that check, changed a second word eight minutes away. A text fix cost 8 to 15 credits.
+
 **Read-only inspection**
 ```
 READ-ONLY request. Do not change, add, delete, rename or publish anything. Inspect composition <id> and report exact values read from the project: canvas, duration, scene start times; every track type with clip counts; camera scale/position per scene, Studio Sound intensity, gain, ducking; caption style, font, weight, size, colours, box, outline, shadow, position; music asset, range, gain, fades; each b-roll clip's start, duration and size; each image card's file name, start and duration; any intro/outro/title layers; transitions.
 ```
 
-## Thumbnail prompt and template
+## Thumbnail prompt and the two reference pictures
 
-Reference image (the approved template, David at the mic on black with two pendant lamps, reading "AI Is CHANGING HOW" / "BUSINESSES GROW"): Higgsfield media id `f9d8d776-9ce1-41a8-90a3-43c2b7cc8644`, a 1670×942 PNG at `https://d2ol7oe51mr4n9.cloudfront.net/user_3CLxZGzAqms9f8ls8nQ54aDPtnw/f9d8d776-9ce1-41a8-90a3-43c2b7cc8644.png` (answered 200 on Nov 18 2026). If that media is ever gone, the published thumbnails are still on YouTube at `https://i.ytimg.com/vi/<video id>/maxresdefault.jpg` (1280×720, checked for episodes 62, 64 and 65): bring one in with `media_import_url` and use it as the reference. That fallback is untested.
+Both pictures are on Higgsfield and both links answered 200 on Dec 10 2026 (check them in the sandbox with `curl -sI`; the cloud session cannot reach that host):
 
-After the episode is live, fetch the same `i.ytimg.com` link for the new video in the sandbox and look at it: it should be the custom thumbnail, not a video frame.
+- **The layout:** media id `f9d8d776-9ce1-41a8-90a3-43c2b7cc8644`, the approved template (David at the mic on black with two pendant lamps, reading "AI Is CHANGING HOW" / "BUSINESSES GROW"), a 1670×942 PNG at `https://d2ol7oe51mr4n9.cloudfront.net/user_3CLxZGzAqms9f8ls8nQ54aDPtnw/f9d8d776-9ce1-41a8-90a3-43c2b7cc8644.png`.
+- **The person:** media id `5d76e730-dcd5-46fc-b024-c8171f37481c`, the studio photo David sent on Nov 24 2026 (smiling, black waffle-knit sweater, light backdrop), at `https://d2ol7oe51mr4n9.cloudfront.net/user_3CLxZGzAqms9f8ls8nQ54aDPtnw/5d76e730-dcd5-46fc-b024-c8171f37481c.png`.
 
-Used unchanged for episodes 62, 64 and 65 apart from the two lines:
+If either is ever gone: the published thumbnails are still on YouTube at `https://i.ytimg.com/vi/<video id>/maxresdefault.jpg` (episode 67's, `suCqYDh8MCs`, is the current look; 62, 64 and 65 are the old one). Bring one in with `media_import_url` and use it as the reference. That fallback is untested.
+
+**The prompt since episode 67** (two references, the layout first; change only the two text lines). David chose this version over the old template and over a light-background one:
+
+```
+Create a 16:9 YouTube thumbnail. Use the FIRST reference image only for the layout and style: dark studio background with two warm pendant lamps top-left and top-right, a left-aligned text block on the left half, vertically centred, extra-bold white uppercase geometric sans; line 1 bare white, line 2 white on a solid bright-red rectangle with square corners. Use the SECOND reference image for the person: the exact same man with the same face, same short dark hair and beard, same warm open smile with teeth showing, same black waffle-knit crewneck sweater. Do not change his face, age or expression. Place him on the right half, framed from the chest up, facing the camera, large in the frame, lit warmly from the front with a soft rim light so he separates from the dark background. No microphone, no desk, no stool. Line 1 (bare white): "<LINE 1>". Line 2 (white on the red box): "<LINE 2>". Keep the text block entirely on the left half so it never touches the man. No other text, no logos, no watermark. The text must be spelled exactly: "<LINE 1>" / "<LINE 2>".
+```
+
+Settings: `gpt_image_2_5`, 16:9, quality high, resolution 2k, two variants, `use_unlim false` (the model and these values were checked on Dec 10 2026). Output is 2688×1520 PNG; `thumb_finish.py` makes the 1920×1080 JPEG (about 290 KB) and a 960×540 preview. After the episode is live, fetch `https://i.ytimg.com/vi/<id>/maxresdefault.jpg` in the sandbox and look at it: it should be this thumbnail, not a video frame (`live_check.py live` does it).
+
+**The earlier prompt** (one reference, the template; episodes 62, 64 and 65, and the first try on 67 that David turned down: "I just dont like the thumbnail"). Kept in case he asks for the old look:
 
 ```
 Recreate this exact YouTube thumbnail and keep EVERYTHING identical: the same man in the same pose at the same microphone, same black long-sleeve shirt, same dark studio with the two warm pendant lamps top-left and top-right, same wooden desk, same colours, same framing and crop, same text styling (extra-bold white uppercase geometric sans, left-aligned block on the left, vertically centred, line 1 bare, line 2 on a solid bright-red rectangle with square corners). Change ONLY the two text lines. Line 1 (bare white): "<LINE 1>". Line 2 (white on the red box): "<LINE 2>". Keep the text block entirely on the left half so it never touches the man. No other text, no logos, no watermark. The text must be spelled exactly: "<LINE 1>" / "<LINE 2>".
 ```
 
-Settings: `gpt_image_2_5`, 16:9, quality high, resolution 2k, two variants. Output is 2688×1520 PNG; `thumb_finish.py` makes the 1920×1080 JPEG (episode 64's was 203 KB).
+## A photo David attaches in chat
+
+The file is in the session (`.../images/<n>.jpg`), and the session can reach `storage.googleapis.com` but not Higgsfield's upload host. Run on Nov 24 2026:
+
+1. `import_media` into a NEW Descript project named "LO8F ep<NN> transfer 1" (never "short", "reel" or "done" in the name), `add_media` with `content_type` and `file_size`, and one composition the size of the photo. PUT the file to the returned upload URL from the session with `Content-Type: application/octet-stream`; `wait_for_job`.
+2. `publish_project` that composition, private, at 1440p.
+3. In the sandbox: download the result, `ffmpeg -ss 0.5 -i photo.mp4 -frames:v 1 photo.png`, request a `media_upload` slot and PUT the PNG to it in the same command; `media_confirm`. The media id is the reference for `generate_image`.
+4. Tell David the transfer project can be deleted.
 
 ## YouTube copy
 
-Template:
+The copy file has this shape, so that David can copy each block and `live_check.py` can read it (`python3 .claude/skills/podcast-with-guest/scripts/live_check.py lint <file> <length in seconds>` before it is sent; `references/copy/lo8f-ep67-copy.md` is a real one):
+
+````
+## YouTube
+
+Title:
+```
+<the title>
+```
+Description:
+```
+<the description, as below>
+```
+Tags:
+```
+<about 15 tags, comma separated>
+```
+Category: Education
+Thumbnail: <LINE 1> / <LINE 2>
+
+## Short 1: <hook>  (TikTok, YouTube Short and Reel text, as the clips skill writes them)
+...
+## Spotify (DRAFT)
+
+Description:
+```
+<...>
+```
+## LinkedIn post (DRAFT)
+````
+
+The description:
 ```
 <Paragraph 1: what happened and the surprising claim, first person, 3–4 sentences.>
 
@@ -252,7 +313,7 @@ Comment EPISODE for the full episode.
 
 #LaidOffTo8Figures · #OttawaBusiness · #PersonalBrand · #Distribution · #SaaS · #Entrepreneur · #ContentCreation · #AITools · #FounderLife · #BusinessGrowth
 ```
-Short lines, one thought per line, ten hashtags separated by " · ".
+Short lines, one thought per line. **Five hashtags** separated by " · ", always starting `#LaidOffTo8Figures · #OttawaBusiness` (the clips skill's rule since Dec 1 2026; the example above and episode 67's three Reels went out with ten). Episode 67's three Reel captions are in `copy/lo8f-ep67-copy.md`.
 
 ## Spotify and LinkedIn (not recovered)
 
@@ -265,23 +326,28 @@ Episode 65's drafts, written to those two lines, are in `copy/lo8f-ep65-copy.md`
 
 ## Approval message
 
-One message, in this order. Links go on lines of their own so none can be missed.
+One message, in this order. Links go on lines of their own so none can be missed. The copy file, both thumbnail variants and the Short covers go with it as file cards (`SendUserFile`).
 
 ```
 Episode <NN> is built and sitting in Metricool as drafts. Nothing is live.
 
 Full episode (<m:ss>, loudness <before> → <after> LUFS): <CloudFront link>
-Thumbnail ("<LINE 1>" / "<LINE 2>"): <CloudFront link>
-Short 1, <title> (<seconds> s): TikTok <link> · YouTube <link>
+Thumbnail ("<LINE 1>" / "<LINE 2>"), the one in the draft: <CloudFront link>
+Short 1, <title> (<seconds> s): TikTok <link> · YouTube <link> · Instagram <link>
 Short 2, ...
 Short 3, ...
-Copy file: attached.
+Copy file, the second thumbnail variant and the three Short covers: attached.
 
 Proposed times (Toronto)
-<table: post, day and time>
+<table: post, day and time; the Reels one a day, the first at least two hours after the full episode>
+
+What the checks found
+<the caption check and the transcript check: clean, or what was fixed; anything left as it is, with the reason>
 
 What changed from the plan
 <only real changes: a different title and why, clips swapped, credits used against the estimate>
+
+One thing for you: once the episode is live, point your "Comment EPISODE" reply at it, because the Reels promise it.
 
 Say yes, or give changes. On your yes I release everything at those times, add the episode link to the Shorts once it is live, and push the transcript to the website.
 ```
@@ -291,9 +357,9 @@ Say yes, or give changes. On your yes I release everything at those times, add t
 `createScheduledPost` with `blogId "7590780"`, `date "<YYYY-MM-DDTHH:MM:SS±HH:MM>"` and `info` as a JSON string. Every body also carries `autoPublish true, descendants [], draft true, firstCommentText "", hasNotReadNotes false, mediaAltText [], shortener false, smartLinkData {"ids": []}, publicationDate {"dateTime": "<YYYY-MM-DDTHH:MM:SS>", "timezone": "America/Toronto"}` and one `media` link.
 
 - Full episode: `providers [{"network": "youtube"}]`, `videoThumbnailUrl "<thumbnail link>"`, `text` = the description, `youtubeData {"title": "...", "type": "video", "privacy": "public", "tags": [...], "category": "EDUCATION", "madeForKids": false}`.
-- YouTube Short: the same with `"type": "short"`, `videoCoverMilliseconds 1000` in place of the thumbnail, and the Short's YouTube render as `media`.
+- YouTube Short: the same with `"type": "short"`, the Short's YouTube render (`_yt`) as `media`, and its cover image's public link as `videoThumbnailUrl` (the clips skill, step 3b). Until Dec 8 2026 the posts carried `videoCoverMilliseconds 1000` instead, and YouTube did not use it: episodes 65 and 67 went out that way.
 - TikTok: `providers [{"network": "tiktok"}]`, the TikTok render, `tiktokData {"disableComment": false, "disableDuet": false, "disableStitch": false, "privacyOption": "PUBLIC_TO_EVERYONE", "commercialContentThirdParty": false, "commercialContentOwnBrand": false, "title": "<hook as a sentence>", "autoAddMusic": false, "photoCoverIndex": 0}`.
-- Reel: `providers [{"network": "instagram"}]`, Short 1's YouTube render, `instagramData {"type": "REEL", "collaborators": [], "showReelOnFeed": true}`.
+- Reel: `providers [{"network": "instagram"}]`, the clip's Instagram render (`_ig`; episodes 65 and 67 used the YouTube render, before the Instagram file existed), `instagramData {"type": "REEL", "collaborators": [], "showReelOnFeed": true}`, `videoCoverMilliseconds 1000`.
 
 The reply gives each post an `id` and a `uuid`, and replaces `media` and the thumbnail with `static.metricool.com` copies. To release or change a post, call `updateScheduledPost` with that `id` and `uuid` and the whole body again (`draft false` to release), using the `static.metricool.com` links. Every update gives the post a new `id`; the `uuid` stays.
 
@@ -301,7 +367,7 @@ The reply gives each post an `id` and a `uuid`, and replaces `media` and the thu
 
 The account-level `lo8f-website-transcript` skill describes the route through David's Mac and says a push from the cloud is blocked. From a cloud session with this repo attached the push worked on Nov 17 and 18 2026. The session's own branch is not the default branch, so the commit is made in a separate worktree:
 
-1. `export_transcript` of the "YouTube – Full Edit" composition: `format txt`, `include_speaker_labels changes`, `timecodes {on_paragraphs: true, on_speakers: true}`. Save the text exactly as returned, outside the repo (for example `<scratchpad>/ep<NN>/export.txt`), and fix the captioner's spellings with `sed -i` ("Taxify" → "Taxifi", "SaaS NORTH" → "SaaS North").
+1. The export: use the file that `transcript_lint.py` last passed (`<scratchpad>/ep<NN>/export-<last step>.txt`), which is the "YouTube – Full Edit" composition as it was rendered (`export_transcript`, `format txt`, `timecodes {on_paragraphs: true}`). Copy it to `export.txt` outside the repo and make three small repairs: delete a `Speaker:` label at the start of the first paragraph (the script would print it as part of the text), join a sentence that the export split across two paragraphs (a typed question on episode 67), and fix the captioner's spellings with `sed -i` ("Taxify" → "Taxifi", "SaaS NORTH" → "SaaS North"). Run `transcript_lint.py export.txt` once more: no `PROBLEM`, no speaker-label note.
 2. Write `<scratchpad>/ep<NN>/meta.json`: `{"num": <NN>, "guest": null, "speakersVerified": false, "summary": "<2–3 sentences, third person, present tense>", "takeaways": ["<4–7 one-sentence items>"]}`. Keep them generic wherever the episode's copy is generic.
 3. Build, in a worktree at the head of the default branch:
    ```
@@ -309,7 +375,7 @@ The account-level `lo8f-website-transcript` skill describes the route through Da
    git worktree add --detach <scratchpad>/site FETCH_HEAD && cd <scratchpad>/site
    node scripts/transcript-from-descript.mjs --video-id <id> --in <export.txt> --meta <meta.json> --project-id <project uuid> --composition-id <composition uuid>
    ```
-   It prints the segment count, the word count and the last timestamp, which should be within a minute of the episode's length (episode 65: 15 segments, 972 words, 346 s of 371).
+   It prints the segment count, the word count and the last timestamp, which should be within a minute of the episode's length (episode 65: 15 segments, 972 words, 346 s of 371; episode 67: 35 segments, 2,220 words, 833 s of 843). Look at the first segment's text in `transcripts/<id>.json`: it must begin with the first spoken word.
 4. Replace any name David asked to keep generic, now, before anything is committed: `sed -i` on `transcripts/<id>.json`, then `grep -c` for the name must print 0. Phone numbers, personal emails and street addresses read out on air are replaced the same way.
 5. `node scripts/sync-youtube.mjs --offline`, then
    ```
@@ -319,17 +385,19 @@ The account-level `lo8f-website-transcript` skill describes the route through Da
    cd <repo> && git worktree remove --force <scratchpad>/site
    ```
    If the new episode is not in `episodes.json` yet, only the transcript file changes. That is fine.
-6. Start the sync so the page exists now instead of hours later: GitHub tool `actions_run_trigger` with `method run_workflow`, `workflow_id sync-youtube.yml`, `ref claude/laidoffto8figures-website-u7z4sl`. It finished in 15 seconds on Nov 18. `actions_list` (`list_workflow_runs`) then shows "Sync YouTube episodes" and "pages build and deployment" with conclusion `success`. Tested: the trigger, the run and the deployment listing. Not yet tested in one go: a brand-new episode appearing this way, although the scheduled run did exactly that for episode 65.
+6. Start the sync so the page exists now instead of hours later: `gh api -X POST repos/davidrdinardo/LaidOffTo8FiguresWebsite/actions/workflows/sync-youtube.yml/dispatches -f ref=claude/laidoffto8figures-website-u7z4sl` (it prints nothing when it works; run on Nov 24 2026, the page was up within a few minutes). `gh api 'repos/davidrdinardo/LaidOffTo8FiguresWebsite/actions/runs?per_page=4' --jq '.workflow_runs[] | "\(.name) | \(.status) | \(.conclusion) | \(.created_at)"'` then shows "Sync YouTube episodes" and "pages build and deployment" with conclusion `success`. There is no GitHub tool in these sessions; `gh` and `git` in the shell do all of it. The sync commits to the default branch, so `git pull` in the worktree before committing anything after it.
 7. Confirm the live page from the sandbox: `curl -s "https://laidoffto8figures.com/episodes/<slug>/?v=$(date +%s)" | grep -c "IN THIS EPISODE"` prints 1, and a `grep -c` for any replaced name prints 0. The slug is in `episodes.json` once the sync has run.
 
 ## Checks after posting
 
-All of these ran on Nov 18 2026 against episode 65.
+Run on Nov 18 2026 against episode 65, on Nov 24–26 against episode 67, and again on Dec 10 2026.
 
-- Metricool: `getScheduledPosts` for the day, brand 7590780, timezone America/Toronto. Each post's `providers[0]` carries `status` and, once `PUBLISHED`, `publicUrl` and the network's id. Report a link only when the status is `PUBLISHED`.
-- YouTube, from the sandbox: `curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json"` returns the public title; `curl -s -o t.jpg https://i.ytimg.com/vi/<id>/maxresdefault.jpg` and a look through `image_paths` shows the thumbnail the public sees.
+- Metricool: `getScheduledPosts` for the days in question (`extendedRange: true` once posts are published), brand 7590780, timezone America/Toronto. Each post's `providers[0]` carries `status` and, once `PUBLISHED`, `publicUrl` and the network's id. Report a link only when the status is `PUBLISHED`.
+- The live episode, in the sandbox: `python3 /home/user/skill/guest/live_check.py live <video id> <copy file> <thumbnail file>` reads the public page and compares the title, the description, the chapters as the player lists them and the thumbnail with what was delivered. Without the script: `curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json"` returns the public title, and `https://i.ytimg.com/vi/<id>/maxresdefault.jpg` through `image_paths` is the thumbnail the public sees.
+- A Short and its cover, in the sandbox: `python3 /home/user/skill/guest/live_check.py short <short id> <episode id> <cover.jpg>`.
+- The channel's newest videos, when an id is needed: `curl -s 'https://www.youtube.com/feeds/videos.xml?channel_id=UCkawS1ZSCfr9cAcGgWRcZxg' | grep -o -E '<yt:videoId>[^<]*|<title>[^<]*|<published>[^<]*' | sed -n 2,10p`.
 - Website, from the sandbox: the `curl` in step 7 above.
-- GitHub: `actions_list` with `list_workflow_runs` shows whether the last "pages build and deployment" succeeded.
+- GitHub: the `gh api …/actions/runs` line in step 6 shows whether the last "pages build and deployment" succeeded.
 
 ## Card icons used so far
 
@@ -337,7 +405,7 @@ All of these ran on Nov 18 2026 against episode 65.
 
 ## How long things take
 
-Episode 65, a seven-minute recording. A step far outside these has probably stalled or been lost to a restart.
+Episode 65, a seven-minute recording, with episode 67 (fifteen minutes) and the Dec 10 2026 audit where they differ. A step far outside these has probably stalled or been lost to a restart.
 
 | Step | Time |
 |---|---|
@@ -350,6 +418,10 @@ Episode 65, a seven-minute recording. A step far outside these has probably stal
 | `analyze_raw.py` | 50 s |
 | `finish.sh` per Short (clips skill) | about 3 min |
 | Download of the 460 MB full edit into the sandbox | under 1 min |
-| `loudnorm2.py` | 1–2 min |
+| `loudnorm2.py` | 1–2 min (7 min file), 3–4 min (15 min file): always in the background |
 | Upload of the full file | a few minutes |
 | Thumbnail generation, two variants | under 1 min |
+| `sandbox_sync.sh`'s command in a fresh sandbox (with the text reader) | about 1 min, in the background |
+| `caption_check.py` | about three quarters of the video's length (a 15-minute edit: 11 min), in the background |
+| `transcript_lint.py` | instant |
+| `live_check.py live` | a few seconds |
