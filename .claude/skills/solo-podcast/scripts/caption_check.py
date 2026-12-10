@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Reads the captions that are burned into a rendered episode and compares every word with the transcript.
 
-usage, in the Higgsfield sandbox, as a BACKGROUND command (it reads about two seconds of video per second):
+usage, in the Higgsfield sandbox, as a BACKGROUND command (it takes about three quarters of the video's length):
   PYTHONPATH=/pkg/:/home/user/pylib python3 /home/user/skill/solo/caption_check.py <final.mp4> <export.txt> <outdir> [start s] [end s]
 
 <export.txt> is the transcript export of the same composition (txt or srt), put into the sandbox with a quoted heredoc.
-A video longer than about 25 minutes goes in two runs (start and end in seconds): a background job stops at 15 minutes.
+A video longer than about 15 minutes goes in two runs (start and end in seconds, each run its own outdir): a
+background job is stopped at 15 minutes.
 
 It needs the text reader once per sandbox (the sandbox is wiped after a day idle):
   PYTHONPATH=/pkg/ python3 -m pip install -q --no-cache-dir --target /home/user/pylib rapidocr-onnxruntime
@@ -58,6 +59,13 @@ def plain(word):
     return re.sub(r'[^a-z0-9]', '', word.lower())
 
 
+def canon(word):
+    """Letters the text reader mixes up count as one: I, l and 1; O and 0; "fi" and "f" ("AI" is read as "Al", "10" as
+    "l0", "profit" as "proft")."""
+    w = re.sub(r'[o0]', 'o', re.sub(r'[il1]', 'l', plain(word)))
+    return w.replace('fl', 'f')                    # the font joins "fi" into one shape, and the reader drops the i
+
+
 raw = open(ref, encoding='utf-8').read()
 raw = re.sub(r'(?m)^\d+\s*$|^\d\d:\d\d:\d\d[,.]\d+ --> .*$', ' ', raw)        # srt numbers and times
 raw = re.sub(r'\[\d\d:\d\d:\d\d\]', ' ', raw)                                   # txt timecodes
@@ -73,15 +81,16 @@ for n in (1, 2, 3, 4):
     for i in range(len(pl) - n + 1):
         joined.add(''.join(pl[i:i + n]))
 
-vocab_list = sorted(vocab | joined)
+joined_c = {canon(x) for x in joined} | {canon(x) for x in vocab}
+canon_list = sorted(joined_c)
 
 
 def close(word):
     """True when the word is within a letter or two of a transcript word or of a few of them run together."""
-    k = plain(word)
-    if len(k) < 3:
+    k = canon(word)
+    if len(k) <= 3:                                # too short to tell a misreading from a mistake: a NOTE at most
         return True
-    return bool(difflib.get_close_matches(k, [v for v in vocab_list if abs(len(v) - len(k)) <= 3], n=1, cutoff=0.74))
+    return bool(difflib.get_close_matches(k, [v for v in canon_list if abs(len(v) - len(k)) <= 3], n=1, cutoff=0.74))
 
 
 ocr = RapidOCR(det_limit_type='max', det_limit_side_len=960)   # without the limit a 960x180 band is enlarged: 1.2 s a frame
@@ -129,8 +138,10 @@ while True:
         k = norm(w)
         if len(plain(k)) < 2:                      # a lone letter is a logo or a scrap of the background
             continue
+        if len(plain(k)) == 2 and k not in vocab and not re.search(r'["“”#@^*_=+<>|~`\\]', w):
+            continue                               # two letters that match nothing: a scrap of a half-lit word
         inner = re.search(r'[A-Za-z]["“”#@^*_=+<>|~`\\][A-Za-z]', w)
-        if not inner and (k in vocab or plain(k) in joined):
+        if not inner and (k in vocab or plain(k) in joined or canon(k) in joined_c):
             seen.add(k)
             seen.update(p for p in re.split(r'[-/]', k) if p)
         elif t - told.get(w, -99) < 4:             # the same word of the same caption line, already printed

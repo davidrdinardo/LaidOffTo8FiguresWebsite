@@ -2,14 +2,14 @@
 
 Kept so the wording is not lost. David approved the posts on Nov 24 2026. The full episode went live that day at 4:00 pm Toronto: https://www.youtube.com/watch?v=suCqYDh8MCs. The Shorts, TikToks and three Reels followed over Nov 24 to 26. The Spotify and LinkedIn sections were sent as drafts; whether he used them as written is not known.
 
-## YouTube, full episode
+## YouTube
 
-**Title**
-
+Title (as published):
+```
 Taxifi V2 Is Here: AI Does Your Books, a Human Checks Every File
-
-**Description**
-
+```
+Description:
+```
 Taxifi version 2 is live. We started building on January 1st, 2026, and every feature since then has been tested by paying users before we added the next one. Every small business owner I know has the same problem. They don't know where their books are at, and they just want to run their business. So I took everything I've learned doing this and put it in one app.
 
 In this episode I walk through the whole thing on one of my own rental properties: connecting the bank through Plaid, seeing profit and cash flow in real time, how the AI categorizes transactions and what lands on your to-do list, asking Taxifi for a report, and bringing in a human when the AI doesn't know. AI on a platform can only take you so far, so a human verifies every file before it goes out the door. I also show document uploads and what's coming in version 3.
@@ -43,14 +43,14 @@ AI-powered bookkeeping, tax & payroll for incorporated Canadian businesses. Visi
 This content is for general information only and is not financial, tax or legal advice.
 
 #LaidOffTo8Figures #OttawaBusiness #Taxifi #AIBookkeeping #CanadianSmallBusiness
-
-**Tags**
-
+```
+Tags:
+```
 Taxifi, Taxifi version 2, AI bookkeeping, AI accounting, bookkeeping software Canada, Canadian small business, small business bookkeeping, QuickBooks alternative, Xero alternative, corporate tax Canada, CRA sales tax, real-time financials, AI for business, David DiNardo, Laid Off to 8 Figures
+```
+Category: Education
 
-**Category:** Education
-
-**Thumbnail:** TAXIFI V2 / IS HERE (the template's layout with the person taken from a studio photo David supplied)
+Thumbnail: TAXIFI V2 / IS HERE (the template's layout with the person taken from a studio photo David supplied)
 
 ---
 
@@ -134,8 +134,10 @@ Comment EPISODE for the full episode.
 
 ---
 
-## Spotify description (DRAFT: the original wording rules were not recovered)
+## Spotify (DRAFT: the original wording rules were not recovered)
 
+Description:
+```
 Taxifi V2 Is Here: AI Does Your Books, a Human Checks Every File
 
 Taxifi version 2 is live. We started building on January 1st, 2026, and every feature since then has been tested by paying users before we added the next one. Every small business owner I know has the same problem. They don't know where their books are at, and they just want to run their business. So I took everything I've learned doing this and put it in one app.
@@ -148,6 +150,7 @@ When the AI is 100% confident, the transaction is categorized for you. Anything 
 E-transfers need your input once. After that the app remembers the payee.
 You can ask Taxifi for any report and get a PDF back.
 AI on a platform only takes you so far. A human still does the reconciliation and the filings and verifies every file.
+```
 
 Note: this episode is a screen demo, so the audio-only version loses the picture. Say so in the Spotify description or keep it video-only.
 
