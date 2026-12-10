@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Reads the captions that are burned into a rendered episode and compares every word with the transcript.
 
-usage, in the Higgsfield sandbox, as a BACKGROUND command (it takes about three quarters of the video's length):
+usage, in the Higgsfield sandbox, as a BACKGROUND command (it takes about as long as the video it reads):
   PYTHONPATH=/pkg/:/home/user/pylib python3 /home/user/skill/solo/caption_check.py <final.mp4> <export.txt> <outdir> [start s] [end s]
 
 <export.txt> is the transcript export of the same composition (txt or srt), put into the sandbox with a quoted heredoc.
-A video longer than about 15 minutes goes in two runs (start and end in seconds, each run its own outdir): a
-background job is stopped at 15 minutes.
+A background job is stopped at 15 minutes, so read at most 10 minutes of video per run: a 14-minute edit goes as
+"... capcheck1 0 600" and "... capcheck2 600", one after the other, each with its own outdir.
 
-It needs the text reader once per sandbox (the sandbox is wiped after a day idle):
+It needs the text reader, which sandbox_sync.sh's command installs. By hand, once per sandbox:
   PYTHONPATH=/pkg/ python3 -m pip install -q --no-cache-dir --target /home/user/pylib rapidocr-onnxruntime
 (the sandbox's own PYTHONPATH names a folder pip cannot read, hence the override).
 
@@ -48,6 +48,7 @@ SCALE = 0.5                     # read at half size: 52 px caption text is still
 MIN_H = 30                      # at half size a caption line's box is 45-60 px tall; app and b-roll text is under 25
 FPS = 4                         # the last word of a line is white for a fraction of a second only
 WHITE = 200                     # a caption letter is at least this bright in all three colours; the grey words to come are not
+BIG_W, BIG_H = 120, 70          # at half size no caption letter is wider or taller than this
 
 
 def norm(word):
@@ -116,14 +117,19 @@ while True:
     n += 1
     img = np.frombuffer(buf, np.uint8).reshape(fh, fw, 3)
     mask = (img.min(axis=2) >= WHITE).astype(np.uint8) * 255
+    # A white area far bigger than a letter is the background (a light app screen, paper in a b-roll clip): take it out,
+    # and the dark interface text inside it goes with it. Letters, quotation marks and dots are small and stay.
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    big = np.where((stats[:, cv2.CC_STAT_WIDTH] > BIG_W) | (stats[:, cv2.CC_STAT_HEIGHT] > BIG_H))[0]
+    big = big[big != 0]
+    if len(big):
+        mask[np.isin(labels, big)] = 0
     res, _ = ocr(cv2.cvtColor(255 - mask, cv2.COLOR_GRAY2BGR))      # black letters on white, as the reader likes them
     words = []
     for box, text, score in sorted(res or [], key=lambda r: (round(min(p[1] for p in r[0]) / 30), min(p[0] for p in r[0]))):
         xs, ys = [p[0] for p in box], [p[1] for p in box]
         if max(ys) - min(ys) < MIN_H:
             continue
-        if mask[max(0, int(min(ys))):int(max(ys)), max(0, int(min(xs))):int(max(xs))].mean() > 230:
-            continue                                               # a white patch of the background, not lettering
         words += text.split()
     if n % (240 * FPS) == 0:
         print(f'... {n // FPS} s read', flush=True)
