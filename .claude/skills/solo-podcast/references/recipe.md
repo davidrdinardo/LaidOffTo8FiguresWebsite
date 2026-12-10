@@ -422,6 +422,6 @@ Episode 65, a seven-minute recording, with episode 67 (fifteen minutes) and the 
 | Upload of the full file | a few minutes |
 | Thumbnail generation, two variants | under 1 min |
 | `sandbox_sync.sh`'s command in a fresh sandbox (with the text reader) | about 1 min, in the background |
-| `caption_check.py` | about as long as the video it reads; 10 minutes of video per background run |
+| `caption_check.py` | a little under half the video's length (14 minutes of video in under 6); at most 20 minutes of video per background run |
 | `transcript_lint.py` | instant |
 | `live_check.py live` | a few seconds |

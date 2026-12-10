@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Reads the captions that are burned into a rendered episode and compares every word with the transcript.
 
-usage, in the Higgsfield sandbox, as a BACKGROUND command (it takes about as long as the video it reads):
+usage, in the Higgsfield sandbox, as a BACKGROUND command (it takes a little under half the video's length):
   PYTHONPATH=/pkg/:/home/user/pylib python3 /home/user/skill/solo/caption_check.py <final.mp4> <export.txt> <outdir> [start s] [end s]
 
 <export.txt> is the transcript export of the same composition (txt or srt), put into the sandbox with a quoted heredoc.
-A background job is stopped at 15 minutes, so read at most 10 minutes of video per run: a 14-minute edit goes as
-"... capcheck1 0 600" and "... capcheck2 600", one after the other, each with its own outdir.
+A background job is stopped at 15 minutes, so read at most 20 minutes of video per run: a 30-minute edit goes as
+"... capcheck1 0 1200" and "... capcheck2 1200", one after the other, each with its own outdir.
 
 It needs the text reader, which sandbox_sync.sh's command installs. By hand, once per sandbox:
   PYTHONPATH=/pkg/ python3 -m pip install -q --no-cache-dir --target /home/user/pylib rapidocr-onnxruntime
