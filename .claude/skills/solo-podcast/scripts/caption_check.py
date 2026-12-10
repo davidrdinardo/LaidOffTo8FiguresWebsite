@@ -11,10 +11,10 @@ It needs the text reader once per sandbox (the sandbox is wiped after a day idle
   PYTHONPATH=/pkg/ python3 -m pip install -q --no-cache-dir --target /home/user/pylib rapidocr-onnxruntime
 (the sandbox's own PYTHONPATH names a folder pip cannot read, hence the override).
 
-What it does: two frames a second, the lower part of the picture where the captions sit, read as text. Only large
-text counts (caption size), so an app screen or b-roll behind the caption is ignored. Frames that show the same
-caption line are grouped and the LAST one is judged: by then the karaoke style has turned every word bright, and
-the dim words still to come are the ones the reader gets wrong.
+What it does: four frames a second, the lower part of the picture where the captions sit. Only the pure white
+lettering is kept (the words already spoken: the karaoke style shows the words still to come in grey, and those
+are judged when their turn comes), so an app screen or a b-roll clip behind the caption is not read as a caption.
+Only large text counts. Every word read is compared with the transcript:
   PROBLEM  a caption word with a symbol inside it, or one that is not a word of the transcript and not close to one.
   NOTE     a caption word that is close to a transcript word but not equal: nearly always a misreading by the text
            reader, now and then a real one-letter typo. Each is on the sheet; look.
@@ -45,7 +45,8 @@ W, H = 1920, 1080
 TOP, BOT = 700, 1060            # the band the captions sit in: centred at y 864 on camera, 950 over a screen share
 SCALE = 0.5                     # read at half size: 52 px caption text is still 26 px tall
 MIN_H = 30                      # at half size a caption line's box is 45-60 px tall; app and b-roll text is under 25
-FPS = 2
+FPS = 4                         # the last word of a line is white for a fraction of a second only
+WHITE = 200                     # a caption letter is at least this bright in all three colours; the grey words to come are not
 
 
 def norm(word):
@@ -91,18 +92,38 @@ dec = subprocess.Popen(cmd, stdout=subprocess.PIPE)
 fw, fh = int(W * SCALE), int((BOT - TOP) * SCALE)
 seen, n, empty_run, worst_empty, worst_at = set(), 0, 0, 0, 0.0
 problems, notes = [], []
-group = None                    # (time, words, image) of the latest frame of the caption line now on screen
+told = {}                       # flagged word -> the last time it was printed, so one caption line gives one line here
 
 
 def stamp(t):
     return f'{int(t) // 60}:{int(t) % 60:02d}'
 
 
-def judge(g):
-    """The last frame of one caption line: every word against the transcript."""
-    if g is None:
-        return
-    t, words, img = g
+while True:
+    buf = dec.stdout.read(fw * fh * 3)
+    if len(buf) < fw * fh * 3:
+        break
+    t = t0 + n / FPS
+    n += 1
+    img = np.frombuffer(buf, np.uint8).reshape(fh, fw, 3)
+    mask = (img.min(axis=2) >= WHITE).astype(np.uint8) * 255
+    res, _ = ocr(cv2.cvtColor(255 - mask, cv2.COLOR_GRAY2BGR))      # black letters on white, as the reader likes them
+    words = []
+    for box, text, score in sorted(res or [], key=lambda r: (round(min(p[1] for p in r[0]) / 30), min(p[0] for p in r[0]))):
+        xs, ys = [p[0] for p in box], [p[1] for p in box]
+        if max(ys) - min(ys) < MIN_H:
+            continue
+        if mask[max(0, int(min(ys))):int(max(ys)), max(0, int(min(xs))):int(max(xs))].mean() > 230:
+            continue                                               # a white patch of the background, not lettering
+        words += text.split()
+    if n % (240 * FPS) == 0:
+        print(f'... {n // FPS} s read', flush=True)
+    if not words:
+        empty_run += 1
+        if empty_run > worst_empty:
+            worst_empty, worst_at = empty_run, t - (empty_run - 1) / FPS
+        continue
+    empty_run = 0
     bad, near = [], []
     for w in words:
         k = norm(w)
@@ -112,10 +133,12 @@ def judge(g):
         if not inner and (k in vocab or plain(k) in joined):
             seen.add(k)
             seen.update(p for p in re.split(r'[-/]', k) if p)
+        elif t - told.get(w, -99) < 4:             # the same word of the same caption line, already printed
+            told[w] = t
         elif not inner and close(k):
-            near.append(w)
+            near.append(w); told[w] = t
         else:
-            bad.append(w)
+            bad.append(w); told[w] = t
     line = ' '.join(words)
     if bad:
         cv2.imwrite(f'{out}/p_{int(t * 10):06d}.jpg', img, [cv2.IMWRITE_JPEG_QUALITY, 80])
@@ -125,36 +148,6 @@ def judge(g):
         cv2.imwrite(f'{out}/n_{int(t * 10):06d}.jpg', img, [cv2.IMWRITE_JPEG_QUALITY, 80])
         notes.append((t, near, line))
         print(f'NOTE     {stamp(t)}  close to the transcript, not equal: {" ".join(near)}   (caption read as: {line})', flush=True)
-
-
-while True:
-    buf = dec.stdout.read(fw * fh * 3)
-    if len(buf) < fw * fh * 3:
-        break
-    t = t0 + n / FPS
-    n += 1
-    img = np.frombuffer(buf, np.uint8).reshape(fh, fw, 3).copy()
-    res, _ = ocr(img)
-    words = []
-    for box, text, score in sorted(res or [], key=lambda r: (round(min(p[1] for p in r[0]) / 30), min(p[0] for p in r[0]))):
-        ys = [p[1] for p in box]
-        if max(ys) - min(ys) < MIN_H:
-            continue
-        words += text.split()
-    if not words:
-        judge(group); group = None
-        empty_run += 1
-        if empty_run > worst_empty:
-            worst_empty, worst_at = empty_run, t - (empty_run - 1) / FPS
-        continue
-    empty_run = 0
-    now = plain(' '.join(words))
-    if group is not None and difflib.SequenceMatcher(None, plain(' '.join(group[1])), now).ratio() < 0.6:
-        judge(group)                               # a new caption line: the frame before it was the old line's last
-    group = (t, words, img)
-    if n % (240 * FPS) == 0:
-        print(f'... {n // FPS} s read', flush=True)
-judge(group)
 
 have = sum(1 for w in set(ref_words) if w in seen)
 share = have / max(1, len(set(ref_words)))
