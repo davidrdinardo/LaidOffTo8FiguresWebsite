@@ -8,6 +8,9 @@ Timing comes from faster-whisper (small.en, word timestamps). Spelling, capitals
 The two are aligned word by word; a word whisper misheard or dropped gets its time from its neighbours.
 Look (approved): white Manrope 800, 140 px, 14 px black outline, soft shadow, upright, centred near (540, 1114). Nothing before 3.0 s (hook title window).
 Exits 1 when fewer than 80 % of the reference words were found in the audio: the reference text is wrong or belongs to another clip.
+Above that it still prints every place where the reference and the audio disagree (a reference word that was not heard, a heard
+word that is not in the reference), with the time: the caption shows the REFERENCE, so each line is either a mishearing
+(leave it) or a word Underlord cut or kept that the reference has wrong (fix <key>_ref.txt and run again).
 """
 import sys, os, re, json, subprocess, difflib, shutil
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -16,7 +19,8 @@ key = sys.argv[1]
 os.chdir(sys.argv[2] if len(sys.argv) > 2 else '.')
 FONT = os.environ.get('MANROPE', '/home/user/fonts/manrope/Manrope.ttf')
 START = float(os.environ.get('CAPTION_START', '3.0'))
-SIZE, STROKE, SW, SH, MAXW, BASELINE = 140, 14, 1080, 360, 1000, 216
+SIZE, STROKE, SW, SH, BASELINE = 140, 14, 1080, 360, 216
+MAXW = int(os.environ.get('CAPTION_MAXW', '840'))     # a word wider than this shrinks: 840 keeps it clear of the right-hand buttons (120 px) on TikTok, Reels and Shorts
 MIN_MATCH, MAX_HOLD = 0.80, 1.5
 
 def norm(w):
@@ -36,12 +40,15 @@ segs, _ = WhisperModel('small.en', device='cpu', compute_type='int8').transcribe
 heard = [(w.start, w.end, w.word.strip()) for s in segs for w in s.words if norm(w.word)]
 
 a = [norm(w) for w in ref]; b = [norm(h[2]) for h in heard]
-start = [None] * len(ref); matched = 0
+start = [None] * len(ref); matched = 0; diffs = []
 for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
     if tag == 'equal':
         for k in range(i2 - i1): start[i1 + k] = heard[j1 + k][0]
         matched += i2 - i1
-    elif tag == 'replace':                   # misheard: spread the reference words over the heard span
+        continue
+    at = heard[j1][0] if j1 < len(heard) else (heard[-1][1] if heard else 0.0)
+    diffs.append((at, ' '.join(ref[i1:i2]), ' '.join(h[2] for h in heard[j1:j2])))
+    if tag == 'replace':                     # misheard: spread the reference words over the heard span
         t0, t1 = heard[j1][0], heard[j2 - 1][1]
         for k in range(i2 - i1): start[i1 + k] = t0 + (t1 - t0) * k / (i2 - i1)
 known = [i for i, t in enumerate(start) if t is not None]
@@ -57,6 +64,12 @@ for i in range(1, len(ref)): start[i] = max(start[i], start[i - 1] + 0.04)
 ratio = matched / len(ref)
 print(f'{len(ref)} reference words, {len(heard)} heard, match {ratio:.2f}, duration {dur:.2f}s')
 print(' '.join(f'{w}@{t:.1f}' for w, t in zip(ref, start)))
+if diffs:
+    print(f'CHECK {len(diffs)} place(s) where the reference and the audio differ (the caption will show the reference):')
+    for at, r, h in diffs:
+        print(f'CHECK  at {at:.1f} s  reference: {r or "(nothing)"!r}  heard: {h or "(nothing)"!r}')
+else:
+    print('reference and audio agree word for word')
 json.dump([[round(t, 2), w] for w, t in zip(ref, start)], open(f'{key}_words.json', 'w'))
 if ratio < MIN_MATCH: sys.exit(f'match {ratio:.2f} is under {MIN_MATCH}: fix {key}_ref.txt (wrong clip, or words that were cut)')
 

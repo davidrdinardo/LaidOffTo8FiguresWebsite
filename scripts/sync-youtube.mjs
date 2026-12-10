@@ -18,7 +18,7 @@
  */
 
 import { readFile, writeFile, mkdir, readdir, rm } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -33,10 +33,8 @@ const OFFLINE = process.argv.includes("--offline");
 const ALLOW_REMOVALS =
   process.argv.includes("--allow-removals") ||
   /^(1|true|yes)$/i.test(process.env.SYNC_ALLOW_REMOVALS || "");
-if (!KEY && !OFFLINE) {
-  console.error("✖ YOUTUBE_API_KEY is not set. Add it as a repo secret (or run with --offline).");
-  process.exit(1);
-}
+// (The key is checked in main(), not here, so importing this module for its
+// exported helpers — e.g. from the test suite — never exits the process.)
 
 /* ---- Load config ----------------------------------------------------- */
 async function loadConfig() {
@@ -213,6 +211,10 @@ async function main() {
     await renderSite(prev.episodes, false, stale);
     return;
   }
+  if (!KEY) {
+    console.error("✖ YOUTUBE_API_KEY is not set. Add it as a repo secret (or run with --offline).");
+    process.exit(1);
+  }
   const outFile = join(ROOT, "episodes.json");
   const previous = await readPrevious(outFile);
 
@@ -301,8 +303,8 @@ async function main() {
 async function renderSite(episodes, changed, stale) {
   await updateEpisodeList(episodes);
   await updateEpisodeStructuredData(episodes);
-  await writeEpisodePages(episodes, stale);
-  await writeSitemap(episodes, changed);
+  const touched = await writeEpisodePages(episodes, stale);
+  await writeSitemap(episodes, changed, touched);
 }
 
 /* episodes.json from the last run. Missing is fine (first run); unreadable is
@@ -487,22 +489,34 @@ function assignSlugs(episodes, previous) {
 }
 
 /* ---- Sitemap: homepage + one entry per episode ----------------------- */
-async function writeSitemap(episodes, changed) {
+async function writeSitemap(episodes, changed, touched = new Set()) {
   const file = join(ROOT, "sitemap.xml");
   const today = new Date().toISOString().slice(0, 10);
-  let homeLastmod = today;
-  if (!changed) {
-    try {
-      const prev = await readFile(file, "utf8");
-      const m = prev.match(/<loc>https:\/\/laidoffto8figures\.com\/<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/);
-      if (m) homeLastmod = m[1];
-    } catch { /* first run */ }
-  }
+
+  // Previous lastmod per URL, so dates only move when a page really changed.
+  const prevLastmod = new Map();
+  try {
+    const prev = await readFile(file, "utf8");
+    for (const m of prev.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)) {
+      prevLastmod.set(m[1], m[2]);
+    }
+  } catch { /* first run */ }
+
+  const homeLastmod = changed ? today : prevLastmod.get(`${SITE}/`) || today;
+  // Episode pages: bump lastmod when this run rewrote the page (new show
+  // notes, a transcript added, template changes), so search engines recrawl
+  // pages whose content moved after publication. A page new to the sitemap
+  // starts at its publish date; an untouched page keeps its previous date.
+  const epLastmod = (ep) => {
+    const prev = prevLastmod.get(ep.pageUrl);
+    if (touched.has(ep.slug) && prev) return today;
+    return prev || (ep.publishedAt || today).slice(0, 10);
+  };
   const urls = [
     `  <url>\n    <loc>${SITE}/</loc>\n    <lastmod>${homeLastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
-    `  <url>\n    <loc>${SITE}/about/</loc>\n    <lastmod>2026-10-07</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`,
+    `  <url>\n    <loc>${SITE}/about/</loc>\n    <lastmod>${prevLastmod.get(`${SITE}/about/`) || "2026-10-07"}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`,
     ...episodes.map((ep) =>
-      `  <url>\n    <loc>${ep.pageUrl}</loc>\n    <lastmod>${(ep.publishedAt || today).slice(0, 10)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`),
+      `  <url>\n    <loc>${ep.pageUrl}</loc>\n    <lastmod>${epLastmod(ep)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
   let existing = "";
@@ -535,7 +549,21 @@ function descriptionToHtml(desc, videoId) {
     // Style #hashtags. Only after whitespace/start and starting with a letter,
     // so escaped entities (&#39;) and URL fragments (/page#section) stay intact.
     html = html.replace(/(^|\s)#([A-Za-z]\w*)/g, '$1<span class="muted">#$2</span>');
-    return "          <p>" + html.replace(/\n/g, "<br />\n          ") + "</p>";
+    // Emoji-led heading lines ("🤝 Connect with Eric") become mono labels in
+    // the site's own language. Only short headings: lines with links, emails
+    // or real sentence content keep their text as written.
+    html = html.split("\n").map((line) => {
+      const m = line.match(/^\s*((?:[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]\s*)+)(.+)$/u);
+      if (!m) return line;
+      const rest = m[2].trim();
+      if (rest.length < 2 || rest.length > 40 || rest.includes("<a ") || rest.includes("@")) return line;
+      return `<span class="notes-label">${rest}</span>`;
+    }).join("\n");
+    // A paragraph that is mostly timestamped lines is a chapter list; it gets
+    // a class so the CSS can set it in columns.
+    const chapterLines = p.split("\n").filter((l) => /^\d{1,2}:\d{2}/.test(l.trim())).length;
+    const cls = chapterLines >= 3 ? ' class="chapters"' : "";
+    return `          <p${cls}>` + html.replace(/\n/g, "<br />\n          ") + "</p>";
   }).join("\n");
 }
 
@@ -670,6 +698,7 @@ async function writeEpisodePages(episodes, stale = []) {
   const dir = join(ROOT, "episodes");
   await mkdir(dir, { recursive: true });
   let written = 0;
+  const touched = new Set(); // slugs whose page content changed this run (feeds sitemap lastmod)
 
   for (let i = 0; i < episodes.length; i++) {
     const ep = episodes[i];
@@ -703,7 +732,7 @@ async function writeEpisodePages(episodes, stale = []) {
     const file = join(pageDir, "index.html");
     let existing = "";
     try { existing = await readFile(file, "utf8"); } catch { /* new */ }
-    if (existing !== html) { await writeFile(file, html); written++; }
+    if (existing !== html) { await writeFile(file, html); written++; touched.add(ep.slug); }
   }
 
   // Redirect stubs for renamed pages (overrides.json redirectFrom).
@@ -728,6 +757,7 @@ async function writeEpisodePages(episodes, stale = []) {
     console.log(`✔ Removed stale episode page: episodes/${name}/`);
   }
   if (written) console.log(`✔ Wrote ${written} episode page(s) under episodes/.`);
+  return touched;
 }
 
 /* ---- Replace the text between two HTML comment markers --------------- */
@@ -766,18 +796,21 @@ function trimTitle(title) {
   for (const w of words) { if ((out + " " + w).trim().length > 30) break; out = (out + " " + w).trim(); }
   return out + "\u2026";
 }
+/* Label + kind ("guest" or "solo") for the homepage filter. A labels.json
+   entry marks a solo episode by definition; a transcript guest marks a guest
+   episode; anything else (no transcript yet, or guest: null) is solo. */
 async function episodeLabel(ep, labels) {
-  if (labels[ep.videoId]) return labels[ep.videoId];
+  if (labels[ep.videoId]) return { label: labels[ep.videoId], kind: "solo" };
   const tx = await loadTranscript(ep.videoId);
-  if (tx && tx.guest) return tx.guest;
-  return trimTitle(ep.title);
+  if (tx && tx.guest) return { label: tx.guest, kind: "guest" };
+  return { label: trimTitle(ep.title), kind: "solo" };
 }
 
 function episodeRow(ep, i) {
   const hidden = i >= INITIAL_VISIBLE ? " hidden" : "";
   const latest = ep.latest ? '<span class="ep-latest">LATEST</span>' : "";
   return (
-    `      <li${hidden}>\n` +
+    `      <li${hidden} data-kind="${ep.kind || "solo"}">\n` +
     `        <a class="episode-row" href="/episodes/${ep.slug}/" data-num="${ep.num}" title="${escapeHtml(ep.title)}" aria-label="Episode ${ep.num}: ${escapeHtml(ep.title)}">\n` +
     `          <span class="ep-num">${String(ep.num).padStart(2, "0")}</span>\n` +
     `          <span class="ep-title">${escapeHtml(ep.label || ep.title)}</span>\n` +
@@ -793,7 +826,11 @@ async function updateEpisodeList(episodes) {
   try { html = await readFile(file, "utf8"); } catch { return; }
 
   const labels = await loadLabels();
-  for (const ep of episodes) ep.label = await episodeLabel(ep, labels);
+  for (const ep of episodes) {
+    const { label, kind } = await episodeLabel(ep, labels);
+    ep.label = label;
+    ep.kind = kind;
+  }
 
   const rows = "\n" + episodes.map(episodeRow).join("") + "        ";
   let out = replaceBetween(html, "<!-- EPISODES_LIST_START -->", "<!-- EPISODES_LIST_END -->", rows);
@@ -804,7 +841,7 @@ async function updateEpisodeList(episodes) {
     : `<button type="button" class="view-more" hidden>VIEW MORE</button>`;
   out = replaceBetween(out, "<!-- VIEW_MORE_START -->", "<!-- VIEW_MORE_END -->", viewMore);
 
-  const data = episodes.map(({ num, title, label, duration, slug, latest }) => ({ num, title, label, duration, url: `/episodes/${slug}/`, ...(latest ? { latest } : {}) }));
+  const data = episodes.map(({ num, title, label, kind, duration, slug, latest }) => ({ num, title, label, kind, duration, url: `/episodes/${slug}/`, ...(latest ? { latest } : {}) }));
   // "</" can't appear inside a <script> body; JSON.stringify never emits it unescaped after this.
   const json = JSON.stringify(data).replace(/<\//g, "<\\/");
   out = replaceBetween(out, "<!-- EPISODES_DATA_START -->", "<!-- EPISODES_DATA_END -->",
@@ -865,9 +902,15 @@ async function updateEpisodeStructuredData(episodes) {
   }
 }
 
-main().catch((err) => {
-  console.error("✖", err.message);
-  process.exit(1);
-});
+// Pure helpers, exported for the test suite (scripts/sync-youtube.test.mjs).
+export { slugify, isoToSeconds, fmtDuration, cleanTitle, escapeHtml, descriptionToHtml, assignSlugs, metaDescription };
+
+// Run only when executed directly, not when imported by the tests.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error("✖", err.message);
+    process.exit(1);
+  });
+}
 
 // touched 2026-10-15 to trigger a sync run

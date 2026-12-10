@@ -15,7 +15,7 @@ This skill was rebuilt on Nov 16 2026 after the original vanished from David's a
 2. The long-form edit ("YouTube – Full Edit"), loudness-corrected.
 3. The thumbnail.
 4. The copy file: YouTube title, description, chapters, tags; Shorts and Reel copy; Spotify and LinkedIn drafts.
-5. Three Shorts of about 30 seconds (TikTok + YouTube pairs) — built with the `lo8f-tiktok-clips` skill.
+5. Three Shorts of about 30 seconds, each as three files (TikTok, YouTube Shorts, Instagram Reel) — built with the `lo8f-tiktok-clips` skill.
 6. Everything queued in Metricool as drafts, posted only after his yes.
 7. The website transcript once the YouTube link exists, and a check that every post went out.
 
@@ -96,21 +96,21 @@ Write one file, `lo8f-ep<NN>-copy.md`, and send it with `SendUserFile`. Formats 
 
 - **Title**: the hook, no guest name, under about 70 characters ("Distribution Is the Moat: 3 Things I Learned at SaaS North").
 - **Description**: two first-person paragraphs, "⏱ Chapters", the fixed contact and Taxifi blocks, the disclaimer, five hashtags starting `#LaidOffTo8Figures #OttawaBusiness`. About 15 tags; category EDUCATION.
-- **Chapters**: 10–14, timed from the SRT of the FINAL composition (after pass 2 and every fix, not the pass 1 SRT), first at 00:00, none shorter than 10 seconds, or YouTube shows no chapters at all.
-- **Shorts and Reel copy**: see `lo8f-tiktok-clips`. The Reel is Short 1's YouTube render with the Reel caption format.
+- **Chapters**: 10–14, timed from the SRT of the FINAL composition (after pass 2 and every fix, not the pass 1 SRT), first at 00:00, none shorter than 10 seconds, or YouTube shows no chapters at all. Every title begins with a letter or a digit: the player's chapter list drops a symbol at the start (on a guest episode, Dec 8 2026, "$160,000 in ..." showed as "160,000 in ...").
+- **Shorts and Reel copy**: see `lo8f-tiktok-clips`. The Reel is the Instagram file (`_ig`) of the clip closest to that skill's reference clip, with the Reel caption format.
 - **Spotify and LinkedIn**: drafts, labelled as drafts in the report (see the note in the reference file).
 - **Keep it.** Once the posts are live, save the file as `references/copy/lo8f-ep<NN>-copy.md` with the real links and push it. The first skill's Spotify and LinkedIn wording was lost because no copy file was kept.
 
 ## 5. Shorts
 
-Hand over to `lo8f-tiktok-clips`: three by default, more only if the length supports it. Every Short, Reel and TikTok runs about 30 seconds (David, Nov 18 2026); state the planned length of each in the plan. Give it the camera stretches and framing numbers from step 1. The cuts go in the same Descript project, one Underlord job at a time, and each can run while the previous one publishes; a single-piece Short took about a minute and 12–16 credits. Use `/home/user/ep<NN>/shorts` as the work folder (third argument of `finish.sh`, second of `put.sh`). Leave the "Full episode:" line out of the YouTube Shorts drafts until the link exists, so a placeholder can never go live.
+Hand over to `lo8f-tiktok-clips` (read its `references/results.md` first: it records what has worked on each platform): three by default, more only if the length supports it. Every Short, Reel and TikTok runs about 30 seconds (David, Nov 18 2026); state the planned length of each in the plan. Give it the camera stretches and framing numbers from step 1. The cuts go in the same Descript project, one Underlord job at a time, and each can run while the previous one publishes; a single-piece Short took about a minute and 12–16 credits. Use `/home/user/ep<NN>/shorts` as the work folder (third argument of `finish.sh`, second of `put.sh`). Leave the "Full episode:" line out of the YouTube Shorts drafts until the link exists, so a placeholder can never go live. Each YouTube Short also gets a cover image (that skill's step 3b, since Dec 8 2026): show the covers with the drafts and send David the files.
 
 ## 6. Drafts, approval, posting (Metricool brand 7590780, America/Toronto)
 
 - Create every draft before messaging him: the long-form (`youtubeData {title, type "video", privacy "public", tags, category "EDUCATION", madeForKids false}`, `media` = the CloudFront URL of the normalised file, `videoThumbnailUrl` = the thumbnail URL), a YouTube and a TikTok post per Short, and one Reel. Working request bodies are in `references/recipe.md`.
 - Times that were accepted for episode 65: long-form 12:00 pm, Shorts at 5:00 pm and 8:00 pm the same day and 11:00 am the next (TikTok two minutes after each), Reel at 5:00 pm the next day. The `date` field needs Toronto's UTC offset for that date, which changes with daylight saving: `TZ=America/Toronto date -d '<date> <time>' +%:z`.
 - Send David one approval message in the layout given in `references/recipe.md`: watch links, the thumbnail link on its own line, the copy file, the proposed times, what changed from the plan.
-- On his yes, check the Toronto time, then set `draft: false` with `updateScheduledPost`, sending the full body and the `static.metricool.com` media and thumbnail URLs the create call returned. Metricool refuses a time in the past: if a slot has gone by, move it at least 8 minutes ahead and tell him. The same move answers "post that one now" (episode 65's Reel).
+- On his yes, check the Toronto time, then set `draft: false` with `updateScheduledPost`, sending the full body and the `static.metricool.com` media and thumbnail URLs the create call returned. Metricool refuses a time in the past: if a slot has gone by, move it at least 15 minutes ahead and tell him. The same move answers "post that one now" (episode 65's Reel).
 - Straight after releasing, schedule two one-off check-ins (`send_later` in a cloud session) and write every post uuid and id into their messages, because that may be all the context that survives: one about 20 minutes after the long-form time, one about 15 minutes after the last post.
 
 ## 7. After posting
@@ -121,6 +121,8 @@ Hand over to `lo8f-tiktok-clips`: three by default, more only if the length supp
 - Publish the transcript, following "Website transcript from a cloud session" in `references/recipe.md`. In short: replace any generic-only names first, commit `transcripts/<videoId>.json` in a separate worktree at the head of the default branch, push it there, then trigger the "Sync YouTube episodes" workflow so the page appears within a minute. The workflow's own schedule ran five hours after episode 65 went live. Confirm the live page from the sandbox with `curl`.
 
 **Second check-in, after the last post:** every post shows `PUBLISHED` with a `publicUrl`. On episode 65 only the long-form had a check-in and the Shorts were confirmed a day later. If a post failed, report its `detailedStatus` and ask; recreating it blind risks a double post.
+
+**Third check-in, three days after the last post: the results review.** Follow `lo8f-tiktok-clips`, step 7: pull the Reels, TikTok and Shorts numbers from Metricool, compare each platform with itself, add the entry to that skill's `references/results.md` and send David the short per-platform review with the one change planned for the next batch (David, Dec 7 2026: "always check the results so we can keep on tweaking the clip"). Schedule it with the other two check-ins.
 
 **Final report:** what is live with links, what is still scheduled, the loudness numbers, credits used, anything that failed, and the list only David can do: Spotify upload (give him the link to the loudness-fixed file, not the Descript export, and tell him to download it soon), LinkedIn post, pinned comment and "Related video" on each Short in YouTube Studio, Ottawa location and the "Comment EPISODE" auto-reply on the Reel, TikTok bio link, deleting any duplicate Descript project.
 

@@ -149,18 +149,25 @@ a { color: inherit; text-decoration: none; }
 .menu-list {
   list-style: none;
   margin: 0;
-  padding: 0.6rem 0 0 0.9rem;
+  padding: 0;
   display: grid;
   gap: 0.55rem;
   max-height: 0;
   overflow: hidden;
   opacity: 0;
+  /* Solid panel so the open menu never prints over page text */
+  background: rgba(10, 10, 10, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid transparent;
   transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
 }
 .menu.open .menu-list {
-  max-height: 260px;
+  max-height: 280px;
   opacity: 1;
-  padding-top: 1rem;
+  margin-top: 0.6rem;
+  padding: 1rem 1.6rem 1.1rem 0.9rem;
+  border-color: var(--line);
 }
 .menu-list a {
   font-family: var(--mono);
@@ -199,7 +206,12 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-photo {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  /* Pinned to the first viewport: when VIEW MORE / a filter grows the
+     section, the photo must not stretch with it into a zoomed grey blur —
+     expanded rows scroll onto the solid page background instead. */
+  height: 100vh;
+  height: 100svh;
   z-index: 0;
   pointer-events: none;
 }
@@ -211,12 +223,14 @@ a { color: inherit; text-decoration: none; }
   object-position: 50% 60%;
   filter: brightness(0.94);
 }
-/* keep the bottom third quiet enough for the list */
+/* keep the bottom third quiet enough for the list, and fade fully to the
+   page background at the photo's lower edge so expanded rows below it sit
+   on seamless solid dark */
 .hero-photo::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10,10,10,0.25) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,0.1) 55%, rgba(10,10,10,0.72) 100%);
+  background: linear-gradient(180deg, rgba(10,10,10,0.25) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,0.1) 55%, rgba(10,10,10,0.72) 88%, #0a0a0a 100%);
 }
 
 .hero-inner {
@@ -240,6 +254,30 @@ a { color: inherit; text-decoration: none; }
   color: #a9a7a3;
 }
 .hero-tag-bar { width: 2.2rem; height: 2px; background: var(--accent); flex: none; }
+
+/* Guest/solo episode filter (shown by script.js — useless without JS) */
+.ep-filter {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0 0 clamp(1rem, 2.2vw, 1.5rem);
+}
+.ep-chip {
+  background: none;
+  border: 1px solid var(--line);
+  color: #a9a7a3;
+  font-family: var(--mono);
+  font-size: clamp(0.64rem, 0.85vw, 0.74rem);
+  letter-spacing: 0.14em;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.ep-chip:hover { color: var(--fg); border-color: var(--fg); }
+.ep-chip[aria-pressed="true"] {
+  color: var(--fg);
+  border-color: var(--accent);
+}
+.ep-filter[hidden] { display: none; }
 
 .episode-list {
   list-style: none;
@@ -633,6 +671,13 @@ section { padding: clamp(4rem, 9vw, 9rem) var(--gutter); scroll-margin-top: clam
   cursor: pointer;
 }
 .search-box { width: min(700px, 90vw); }
+/* Hide the browser's native blue clear (×) button — the overlay has its own
+   close control, and the default widget is the only off-palette element */
+.search-box input::-webkit-search-cancel-button,
+.search-box input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
 .search-box input {
   width: 100%;
   background: none;
@@ -662,23 +707,36 @@ section { padding: clamp(4rem, 9vw, 9rem) var(--gutter); scroll-margin-top: clam
   .contact-grid { gap: 2.5rem; }
   .join-grid { gap: 2rem; }
   .social { grid-template-columns: 1fr; }
-  .ep-meta { display: none; }
   .menu { top: 4rem; }
   /* Mobile: compact banner (no full empty screen) so episodes follow closely */
   /* phones: the photo fills the screen, the list sits at the bottom */
   .hero { min-height: 100svh; align-items: flex-end; }
   .hero-photo img { object-position: 50% 68%; }
-  .hero-photo::after { background: linear-gradient(180deg, rgba(10,10,10,0.35) 0%, rgba(10,10,10,0) 25%, rgba(10,10,10,0.25) 50%, rgba(10,10,10,0.85) 100%); }
+  .hero-photo::after { background: linear-gradient(180deg, rgba(10,10,10,0.35) 0%, rgba(10,10,10,0) 25%, rgba(10,10,10,0.25) 50%, rgba(10,10,10,0.85) 88%, #0a0a0a 100%); }
   .hero-inner { padding-bottom: clamp(1.5rem, 6vw, 2.5rem); }
   .ep-title { flex: 0 1 auto; max-width: 100%; font-size: clamp(1.8rem, 7.4vw, 2.5rem); white-space: normal; }
   .episode-row { align-items: flex-start; }
   .ep-num { top: 0.5em; }
-  /* durations hide on phones; the LATEST tag follows the name */
-  .ep-meta { display: inline-flex; font-size: 0; gap: 0; position: relative; top: 0.6em; }
-  .ep-meta .ep-latest { font-size: 0.7rem; }
+  /* tablets keep the durations; phones hide them below (max-width: 600px) */
+  .ep-meta { position: relative; top: 0.6em; }
   .hero-foot { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
   .hero-tag { letter-spacing: 0.12em; }
   .hero-tag-bar { width: 1.4rem; }
+}
+
+/* Tablets: cap the hero so a tall portrait viewport doesn't open a huge
+   empty expanse above the list */
+@media (min-width: 601px) and (max-width: 860px) {
+  .hero { min-height: min(100svh, 50rem); }
+  .hero-photo { height: min(100svh, 50rem); }
+}
+
+@media (max-width: 600px) {
+  /* Phones: durations hide; the row becomes a grid so the LATEST tag sits
+     directly under the episode name instead of floating at the far right */
+  .episode-row { display: grid; grid-template-columns: auto 1fr; column-gap: clamp(0.8rem, 1.5vw, 1.5rem); }
+  .ep-meta { grid-column: 2; justify-self: start; font-size: 0; gap: 0; top: 0; }
+  .ep-meta .ep-latest { font-size: 0.7rem; margin-top: 0.3rem; }
 }
 
 @media (max-width: 520px) {
@@ -903,6 +961,28 @@ section { padding: clamp(4rem, 9vw, 9rem) var(--gutter); scroll-margin-top: clam
   line-height: 1.7;
 }
 .episode-body p { margin: 0 0 1.2rem; }
+/* Chapter lists (3+ timestamped lines) read as two scannable columns */
+.episode-body p.chapters {
+  columns: 2;
+  column-gap: clamp(2rem, 4vw, 3.5rem);
+  font-size: 0.95em;
+  line-height: 1.9;
+}
+@media (max-width: 700px) {
+  .episode-body p.chapters { columns: 1; }
+}
+/* Show-notes headings (from the YouTube description's emoji headers),
+   restyled in the site's mono-label language */
+.notes-label {
+  display: block;
+  margin-top: 1.6em;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a9a7a3;
+}
 .episode-body a { color: var(--fg); border-bottom: 1px solid var(--muted-2); transition: border-color 0.2s; }
 .episode-body a:hover { border-color: var(--accent); }
 .episode-body .muted { color: var(--muted); }
@@ -1016,4 +1096,119 @@ section { padding: clamp(4rem, 9vw, 9rem) var(--gutter); scroll-margin-top: clam
   .about-hero { grid-template-columns: 1fr; }
   .about-photo { order: -1; max-width: 70vw; justify-self: start; }
   .timeline li { grid-template-columns: 3.5rem 1fr; gap: 1rem; }
+}
+
+/* Newsletter popup ------------------------------------------------------ */
+.np-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(8, 8, 8, 0.6);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter);
+  animation: np-fade 0.25s ease;
+}
+@keyframes np-fade { from { opacity: 0; } to { opacity: 1; } }
+.np-card {
+  position: relative;
+  width: min(480px, 100%);
+  background: #101010;
+  border: 1px solid var(--line);
+  padding: clamp(1.8rem, 4vw, 2.6rem);
+  animation: np-rise 0.3s ease;
+}
+@keyframes np-rise { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+.np-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.9rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.3rem;
+  transition: color 0.2s;
+}
+.np-close:hover { color: var(--fg); }
+.np-label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #a9a7a3;
+  margin-bottom: 1.1rem;
+}
+.np-label span { width: 1.6rem; height: 2px; background: var(--accent); }
+.np-title {
+  font-weight: 700;
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.9rem;
+}
+.np-sub {
+  color: #c7c5c1;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  margin: 0 0 1.4rem;
+}
+.np-form {
+  display: flex;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.6rem;
+  transition: border-color 0.2s;
+}
+.np-form:focus-within { border-color: var(--fg); }
+.np-form input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--fg);
+  font-family: var(--display);
+  font-size: 1.05rem;
+}
+.np-form input::placeholder { color: #8b8985; }
+.np-form button {
+  flex: none;
+  background: var(--fg);
+  color: #0a0a0a;
+  border: none;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  padding: 0.7rem 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.np-form button:hover { background: #fff; }
+.np-form button:disabled { opacity: 0.6; cursor: default; }
+.np-note {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1rem 0 0;
+}
+.np-note.ok { color: var(--accent); }
+.np-note.err { color: #ff6b6b; }
+@media (max-width: 520px) {
+  /* bottom sheet on phones: less intrusive than a centered modal */
+  .np-overlay { align-items: flex-end; padding: 0; }
+  .np-card { width: 100%; border-left: none; border-right: none; border-bottom: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-overlay, .np-card { animation: none; }
 }

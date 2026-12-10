@@ -1,0 +1,998 @@
+{
+ "videoId": "LyqMGh2bxy8",
+ "num": 68,
+ "source": {
+  "kind": "descript",
+  "projectId": "30e08b69-f34d-49ad-b5a2-386d3bb2fd0b",
+  "compositionId": "ed664047-b3bf-4a3d-89aa-dff380786412"
+ },
+ "guest": "Eric Saumure",
+ "summary": "Eric Saumure, a CPA and co-founder of the Ottawa accounting firm Zenbooks, shares what his firm found when it surveyed 565 Canadian business owners for its Financial Clarity Index: 27.6% had delayed their own pay in the last 90 days, and far fewer manage their finances well than believe they do. He and David DiNardo also get into why he turned down the CFO role on Mark Carney's leadership campaign, the CRA strike petition that put him in 25 interviews in five days, open banking in Canada, and how an accounting firm should decide which AI tools to adopt.",
+ "takeaways": [
+  "In Eric's survey of 565 Canadian business owners, 27.6% had delayed their own pay in the last 90 days, and it was still about 20% among businesses with more than $1 million in revenue.",
+  "Owners keep paying everyone else and hold back their own pay quietly; Eric says staff, and sometimes spouses, often don't know.",
+  "77% of the owners surveyed rated their own financial management good or excellent, while by the index's measure only 44% were.",
+  "Eric turned down the CFO role on the Carney leadership campaign because he would rather do fewer things really well than many things at 60 to 70%.",
+  "A small petition he started during the 2023 CRA strike to extend the tax deadline drew thousands of signatures and led to 25 interviews in five days.",
+  "Before adding any new software or AI tool, do an ROI analysis: what it costs, how long onboarding takes, and the mental energy of switching.",
+  "His sticky-note advice to his younger self: make the calculation first, then take the risk, because a decision made rationally is one you can be proud of even if it goes badly."
+ ],
+ "speakersVerified": false,
+ "segments": [
+  {
+   "start": 0,
+   "speaker": "David DiNardo",
+   "text": "Eric, I finally got you on. Yeah. Took about a year to finally get you on. You're here. Yeah. Super excited to dive into your story. Yeah, sure. I know you've been through a lot of entrepreneurial, experiences that I think will help a lot of these founders out. But before we get started, tell a little bit about who you are and kinda what you do right now."
+  },
+  {
+   "start": 20,
+   "speaker": "David DiNardo",
+   "text": "Yeah, sure. So I'm a CPA by trade, but, truthfully I'm more of an entrepreneur, kinda starting a firm, as you know how that experience is. And, yeah, so I was at KPMG before. I, that's where I got my CPA designation. And, now I'm running Zenbooks, so it's kinda like my own thing with me and my business partner."
+  },
+  {
+   "start": 37,
+   "speaker": "David DiNardo",
+   "text": "And, we kinda grew that out from me and him to now we're just about 21, 22 people. Yeah, three and a half million I think in revenue now. Nice. And, having lots of fun along the way. Kinda, I'm, not really doing as much accounting anymore and doing more, like, business development, marketing, HR stuff, and, you know, so to me that's, that's a lot of fun, and so I'm more of an entrepreneur than an accountant sometimes."
+  },
+  {
+   "start": 60,
+   "speaker": "David DiNardo",
+   "text": "Yeah, for people to work themself out of being an accountant is- Yeah... Very rare. And I remember when you started Zenbooks, we started, I started Envolta around the, probably a little earlier than you. Yeah, yeah. But I remember you coming into the office and you're like-... \"You should check out this app and that app and this app.\""
+  },
+  {
+   "start": 78,
+   "speaker": "David DiNardo",
+   "text": "Oh my God. I was like, \"Dude, this is my guy.\" Like, no one's talking about moving on to Xero, moving- Yeah... To QuickBooks, using Karbon- Oh, man... Using all these- Yeah... Tools that now everyone uses and- Yeah... Yeah, so you were always ahead of the curve. Yeah. I mean, the thing is, like, I, so I was at KPMG, and my business partner, Colin, he was at Ernst & Young, and so we'd, you know, we knew each other from beforehand."
+  },
+  {
+   "start": 103,
+   "speaker": "David DiNardo",
+   "text": "Like, we, you know, we knew each other a little bit from high school, some mutual friends. So we'd commiserate about, you know, how life is in big firm and how life is horrible, blah, blah, and there's a better way, blah, blah. And he would keep telling me, 'cause he was more on the technology side, so he had a bit of, like, a programming background and so he was telling me about the amazing things of cash coding in Xero, and look at this, it automatically reconciles."
+  },
+  {
+   "start": 126,
+   "speaker": "David DiNardo",
+   "text": "And I'm like, how big of a deal is this? You know? Like, I'm not sure, you know? And at the time when he was- Did you know Colin beforehand or- Yeah. So in high school we, he went to the, like we went to the same high school for like a year. Okay. But it was mostly because we had common friends, and then we'd see each other at parties and, you know, we got along and we'd hang out and stuff."
+  },
+  {
+   "start": 144,
+   "speaker": "David DiNardo",
+   "text": "But yeah, so from there he was kinda showing me these kinda like things, these tools and at the time I was like, \"Look, if this was a big deal, like the big firms would be doing it.\" Right. Right? Like, and it, it took a, several meetings, several beers around a fire-... To realize that like the truth is like the big firms can't adapt that quickly to new technology."
+  },
+  {
+   "start": 166,
+   "speaker": "David DiNardo",
+   "text": "And so he had originally pitched to even E&Y that there should be more of like a cloud accounting push and-... All of these things as part of like an internal competition at E&Y. And he got rejected from that, and I think that kinda caused him to be like, \"Well, I'm gonna do my own thing.\" Nice. And then he eventually convinced me that there was like a better way of doing things, and so we started working together."
+  },
+  {
+   "start": 189,
+   "speaker": "David DiNardo",
+   "text": "I started getting him some clients and stuff, and then eventually we got enough clients that it was like maybe I should do this kinda full time. And then what we ended up doing, we ended up buying a small tax practice. I don't know if you knew this. I didn't, no. But it was like, 150 grand a year worth of revenue and it was just like let's just do that and then basically the revenue we can split in two."
+  },
+  {
+   "start": 210,
+   "speaker": "David DiNardo",
+   "text": "It'll be enough for us to kinda do this full time. Right. And then, yeah. And so we just got- Three and a half million dollars later. Yeah. But it was like as a base, you know? And, it was, it was actually great. There's a lot of those people that are still clients today- Yeah... And they're, they're super nice to work with and, but yeah, that was like the base to kinda start from."
+  },
+  {
+   "start": 230,
+   "speaker": "David DiNardo",
+   "text": "And truthfully like I realize now especially that we even like converted some of those like tax clients into, you know, the more modern approach where we're working from home and, you know, these people were used to going on someone's like couch in their house to do a tax return, right?"
+  },
+  {
+   "start": 247,
+   "speaker": "David DiNardo",
+   "text": "Like, so we had to tell them like, \"Great, we're gonna modernize you, and we're gonna like do everything from home.\" And they're like, \"Why are you doing everything from your... Wait, I'm not gonna see you? Like what do you mean?\" Like- And to put things in perspective, this was before the pandemic. Oh, God. Yeah."
+  },
+  {
+   "start": 261,
+   "speaker": "David DiNardo",
+   "text": "This was before everyone went online. Like these conversations- This was like 2015... Were the hardest to have with people- Oh, God... Because people were like, \"What are you talking about? I'm not taking pictures of receipts and uploading it. I'm not going-\" Oh my God, yeah. \"I'm not, you know, dropping... Like where do I drop off my documents?\""
+  },
+  {
+   "start": 278,
+   "speaker": "David DiNardo",
+   "text": "Yeah. Like all those obj- Oh my God. So all those noise things that were happening- Yeah... What were you, like what was your mindset like? Yeah, I mean- You just felt in you that it was the better way? So it's funny, there's so many different perspectives to this 'cause there was like, there was a part of me that like I knew this is the way forward."
+  },
+  {
+   "start": 293,
+   "speaker": "David DiNardo",
+   "text": "There was so many like- Big picture, it makes sense to have everything digital. It makes sense that, like, we could have a team member across the country or across the world to do this work. It made sense that, like, everything is backed up automatically. You know, like, at the time it was like, this is crazy, but it was like, logically speaking, I think this is the right thing in the long term."
+  },
+  {
+   "start": 314,
+   "speaker": "David DiNardo",
+   "text": "People may not like it, but it's gonna move there, you know? And so, yeah, so I was, like, kinda convincing people. But, like, looking back, it was such a big challenge to move people to be modern, especially if that's not something they cared about, right? Like, the new clients we get in now, they approach us because they know that we are a modern firm."
+  },
+  {
+   "start": 335,
+   "speaker": "David DiNardo",
+   "text": "They know we can automate things really well, right? Like, but, like, at that point, it was like, that's not what they were looking for. And we're just trying to modernize them, right? And so that was such a big, like, conversion challenge, right? Yeah. And so it helped me realize just how big of a challenge these, like, large accounting firms or even whatever industry any founder- Yeah"
+  },
+  {
+   "start": 356,
+   "speaker": "David DiNardo",
+   "text": "Is in to create change in an existing massive company is unbelievably difficult. Like, we were just transitioning 150 grand worth of revenue, and it took a couple years. Right. Like, but, like, if you're a multi-million dollar company, multi-billion dollar company, and you're like a intrapreneur where you're kind of, like, trying to- Yeah"
+  },
+  {
+   "start": 374,
+   "speaker": "David DiNardo",
+   "text": "Create change in those companies, it's such an uphill battle. And so it's, it was so much easier for us to just start our own firm than to, like, transition a conglomerate large firm into being modern, right? And we can start with whatever the right tech stack is. And we did a bunch of research, and that's where I was, like, talking to you, where I was like, \"There's this Karbon thing."
+  },
+  {
+   "start": 395,
+   "speaker": "David DiNardo",
+   "text": "It makes so much sense.\" Like- Yeah.... There's a triage, there's work items. Like, knowing what I knew from the large firm, I was like, \"There's so much transparency.\" Like, we know all the work. It's super easy. Like, you know, like, I would love to have that. But to, like, transition a, an existing firm onto Karbon is unbelievably harder- Yeah"
+  },
+  {
+   "start": 412,
+   "speaker": "David DiNardo",
+   "text": "Than to just start a firm fresh with, like, the right tech stack. Yeah. And so that's what we did, was we just kind of said, \"These are the right softwares that in a perfect world we would use,\" and then we just started going at it. And that was, like, so much easier, yeah, than to just transition everything."
+  },
+  {
+   "start": 428,
+   "speaker": "David DiNardo",
+   "text": "Now AI's coming out. Yeah. So you're a bigger firm. Can't-- Not as nimble as two people. Right. Yeah. How, what's your perspective on that? Yeah, I mean, I think the Ottawa Business Journal was, nice enough to share some of our- Yeah... Perspectives, actually both of us. - Where it sounded like you're the old dinosaur."
+  },
+  {
+   "start": 446,
+   "speaker": "David DiNardo",
+   "text": "Yeah. No, I think, I think there's- I'll link that below for everyone to watch, to learn. No, I think, I think there's huge opportunity. I think, what I was sharing in that article as well is I think there's some people who rely on AI more than they should And I think there's some people who just avoid AI, and so we're, we're somewhere in the middle."
+  },
+  {
+   "start": 464,
+   "speaker": "David DiNardo",
+   "text": "We're trying to be cautious but optimizing as much as possible using AI, right? And so we've found all kinds of ways internally. We have, like, sessions internally every week that talk about, work, examples. We have Slack channel that, like, shares specific use cases that's worked, what hasn't worked, authorized apps."
+  },
+  {
+   "start": 484,
+   "speaker": "David DiNardo",
+   "text": "We use-- I was sharing at the, with Mia at the Ottawa Business Journal, we have a AI Bob. So when you call in Zenbooks, and I invite everybody to please call in Zenbooks. We have AI Bob who answers, and he's gonna tell you, like, \"Hey, Bob, I'm B- AI Bob, you know, I'm an AI. If you wanna talk to a human, press one, but maybe I can help you.\""
+  },
+  {
+   "start": 502,
+   "speaker": "David DiNardo",
+   "text": "You know? And then people are having loads of fun with this stuff. Right? And so especially that our clients are so modern and progressive and wanting these kind of, like, technology improvements. So, yeah, so we try these things out. We're open about it. We share, like, what works, what doesn't. And so I think there's a huge potential to kind of, like, increase the level of advisory and impact that we can have by using AI to supplement some of the more routine work, right?"
+  },
+  {
+   "start": 530,
+   "speaker": "David DiNardo",
+   "text": "And you've trained now your clients and your staff to be modern. So, like, them moving from SaaS to AI is an easier transition than let's say a KPMG or a Deloitte, you know-... That hasn't ev- or maybe not all on the cloud, they're still on desktop versions. Like- Right... Like the culture fit that you're hiring employees for."
+  },
+  {
+   "start": 556,
+   "speaker": "David DiNardo",
+   "text": "Right. Are you seeing them being receptive to AI or like, \"This is gonna take my job\"? Yeah. Like, what's kind of the energy around that? Yeah. We haven't had people com- like think that AI's gonna take their job kind of thing. Like I, you know, the, I think it depends on the workplace, but for us, like people are pretty open to it."
+  },
+  {
+   "start": 571,
+   "speaker": "David DiNardo",
+   "text": "Like we're kind of not forcing people to use it. We're kind of showing them use cases that make their lives easier-... And the people are naturally adopting it more and more. So yeah, there's not really that kind of like fear. Although one thing you mentioned, you're like moving from SaaS to AI, I think, I think those are like very similar here."
+  },
+  {
+   "start": 590,
+   "speaker": "David DiNardo",
+   "text": "Like to- Yeah... Like I don't think there's gonna be a distinction here between software and AI. Like AI is kind of like in everything, right? Yeah. So, yeah, so I think it's basically within the existing apps that our clients are already using, there's all kinds of like AI that's already embedded that people can choose to use, and so that's the first thing we recommend to people, right?"
+  },
+  {
+   "start": 610,
+   "speaker": "David DiNardo",
+   "text": "Even our own team. Yeah. Even, let's say within Karbon, is like you can help it like refine your message when you're sending out an email, right? You kind of draft it out, refine, makes it a little bit cleaner. You can just say, \"You know what? I liked my version better,\" you know, and then send your own version, or you can use that to help refine, right?"
+  },
+  {
+   "start": 626,
+   "speaker": "David DiNardo",
+   "text": "So those embedded AIs are the easiest to adopt and the biggest like, you know, quick wins. And then you can start to think of like, well, what's this new software that I would add in that's very AI native, but it's still a software that you're embedding into your tech stack, right? So, you have to think about why am I even adding it in?"
+  },
+  {
+   "start": 645,
+   "speaker": "David DiNardo",
+   "text": "How, like you do an ROI analysis on that technology of like how much is it gonna cost? What's the onboarding time? How much is it gonna take to like move like just the mental energy of transitioning to a new software? Yeah. And then, yeah, how much time am I, are we actually gonna save? Like what's this gonna benefit?"
+  },
+  {
+   "start": 659,
+   "speaker": "David DiNardo",
+   "text": "And is it worth doing? 'Cause business owners are always trying to figure out what's the next thing I should do, not, oh, this is a good decision, yes or no, 'cause there's all kinds of good opportunities as business owners. Yeah. Like I'm sure you see things all the time and you're like, \"Oh, there's money to be made here."
+  },
+  {
+   "start": 674,
+   "speaker": "David DiNardo",
+   "text": "There's an opportunity here.\" But it's about prioritizing which one's the biggest opportunity that gets me towards my long-term goals. And that's a great transition to you saying no to Mark Carney. Oh, God. Yeah. That was a thing. So, - Shiny objects, and going to your point, shiny object is a big thing for entrepreneurs and founders."
+  },
+  {
+   "start": 693,
+   "speaker": "David DiNardo",
+   "text": "Yeah. And there's so many shiny objects now. Oh, God. Yeah. And- Yeah... Someone approached you- Yeah... And said, \"Hey- Yeah... I, there's an opportunity.\" Yeah. \"There's a allocation of time- Yeah... To help this party out.\" Yeah. Tell me that process and kind of where your mind was and, you know- Yeah... The decision that was, I'm gonna say, one of the hardest decisions of my life."
+  },
+  {
+   "start": 718,
+   "speaker": "David DiNardo",
+   "text": "Like, because at the time, you know, there was a lot of uncertainty in the, in the political system in Canada There was a word that Carney was thinking of maybe running for leadership. And so when I was approached to be a part of that leadership campaign, I was excited because I was like, \"This is a guy who actually has a really good background."
+  },
+  {
+   "start": 742,
+   "speaker": "David DiNardo",
+   "text": "There's a real chance that he wins here.\" And I, and I also didn't want to affiliate n- like typically with like a political party. 'cause I was involved with the Sutcliffe campaign who ran, you know, unaffiliated with any political party, more n- more in the center. And so it was the same thing with like, with Carney, like while he was affiliated with the Liberal Party, he was also had some conservative views, and so I just didn't wanna be put into a bucket."
+  },
+  {
+   "start": 768,
+   "speaker": "David DiNardo",
+   "text": "And so I thought that there was a real chance, and this is like potentially career-defining- Yeah... Kind of like moment and connections, and I had such a great experience working on the Sutcliffe campaign in the past, working with top caliber people. And I, and to work on that kind of campaign at a national level would be such a crazy experience."
+  },
+  {
+   "start": 788,
+   "speaker": "David DiNardo",
+   "text": "And so, you know, I basically, I was asked if I wanted to be, the lead on the CF- as the CFO for the Carney leadership campaign, and I had to think about it seriously because honestly, there was a lot going on in the business. I had commitments to my clients. I had big projects that I was working on in the business."
+  },
+  {
+   "start": 808,
+   "speaker": "David DiNardo",
+   "text": "I also had a lot of things going on in my personal life. And I kinda had those commitments to my family, my friends, my, and the clients, and kinda like what you said with the big shiny object syndrome, like it's a, it's a problem for founders, right? Yeah. They start like two or three different businesses."
+  },
+  {
+   "start": 824,
+   "speaker": "David DiNardo",
+   "text": "Yeah. And I was like, \"Well, what's the point of me doing these like political campaigns?\" Like, you know? And it's like, well, it's 'cause it's fun, and I support what they're trying to do, and there's an altruistic kind of part to it. But it was like, well, I'm already committed to this business thing, and I don't want everything to fail, right?"
+  },
+  {
+   "start": 841,
+   "speaker": "David DiNardo",
+   "text": "Like, it's like if this brings me over the edge, something's gonna fail, and they're all gonna do bad. And so I would rather do fewer things and that those things go really well than to try and do many things that all do 60 to 70%. Right. And so, after talking to my family and I said, \"You know what?"
+  },
+  {
+   "start": 862,
+   "speaker": "David DiNardo",
+   "text": "There's gonna be opportunities in the future. It'll be a different opportunity. As long as I keep doing a amazing job at the fewer things that I do do, other opportunities will show up.\" And so I chose to, to not get involved in the campaign. Although I did follow it closely 'cause I was like, \"Oh, this is so fun.\""
+  },
+  {
+   "start": 880,
+   "speaker": "David DiNardo",
+   "text": "Like, \"I wonder what's gonna happen,\" you know? And then it's kinda- Where do you think- Yeah... You see yourself now if you proceeded with it? Do you think you- Oh, man... You'd be all in in the politics and- No. I'm, I'm not a- politics person. Like I'm, you know, like I- But I could see- Yeah... How it's easily, you can easily be dragged into it."
+  },
+  {
+   "start": 898,
+   "speaker": "David DiNardo",
+   "text": "Oh, yeah. You know what I mean? Oh, yeah. There's- Now you start getting more publicity and- Yeah, yeah... Now he starts winning and- Yeah... He wins and- Yeah... More opportunity. Like- Yeah. I mean I think one of the, one of the things that I found the most interesting of being involved with a political campaign in the past wasn't necessarily the, you know, opportunities that, you know, it can open up 'cause it's, it's more that it was fun and truthfully it was connecting with other A players, I'll say."
+  },
+  {
+   "start": 928,
+   "speaker": "David DiNardo",
+   "text": "You know? Like, people that are just unbelievably good at their job, they're highly invested in doing it really well for these candidates, and it's just fun to be a part of those rooms. And then the connections that you make with those other people, whether y- you know, they become a client or not, is, like, not the important part."
+  },
+  {
+   "start": 948,
+   "speaker": "David DiNardo",
+   "text": "Yeah. You know? It's- It's the network. Yeah, it's the network. It's the things that I learned from it, right? Yeah. Like, and that was way more powerful than, you know, getting a couple extra clients. Yeah. You know? - And when you were in the meetings with Sutcliffe- Yeah... And running that campaign, did you ever feel, like, intimidated?"
+  },
+  {
+   "start": 965,
+   "speaker": "David DiNardo",
+   "text": "Like, these guys are all older women, men, like- Yeah... You're younger, I'm younger, and you're like you know- Yeah, yeah... Dictating- Oh, yeah... The financial- Oh, yeah... Clarity- Yeah... Around what's going on. Yeah. I think, yeah. Did you ever feel intimidated or? Yeah. I mean, I think I was definitely intimidated at first 'cause I was like, \"Who am I to be- Right"
+  },
+  {
+   "start": 985,
+   "speaker": "David DiNardo",
+   "text": "A part of this?\" You know? But I think originally there was a more senior finance person who had gotten me, showing me some of the ropes on how that worked, and I had shared that it was, Doug McLarty-... In Ottawa. And so I was asking him some questions on like, \"But what do we do in this situation?"
+  },
+  {
+   "start": 1004,
+   "speaker": "David DiNardo",
+   "text": "And what do we do in this situation?\" 'Cause I looked it up and there's not really good guidance, and this and that, and I was asking a ton of questions. And he looked at me and he said, \"You're the guy for this job.\" \"'Cause you're asking the right questions. Like, you understand where there's nuance and you understand where there's not clarity in the rules to a certain extent that you've, you've researched it, you care, you know, and you're knowledgeable enough to be in the room.\""
+  },
+  {
+   "start": 1030,
+   "speaker": "David DiNardo",
+   "text": "And it was after that- And have you always been like that, like, from a finance- Oh, man. Curious, like, yeah. Like, I'm the most curious person my-... My family knows and my f- my friends know. I keep asking questions, right? And so to finish that point was just after Doug had that conversation with me, that's where he's like, \"You should, you should lead these campaigns."
+  },
+  {
+   "start": 1048,
+   "speaker": "David DiNardo",
+   "text": "Like, you're, you're more than capable,\" you know? And so for me, like, having someone I respected who was way more senior than me-... Tell me that they're gonna move aside 'cause I'm more than capable of doing the job, that was the biggest, like- Validation... Validation that I was meant to be in the room, and that I can be in the room, and I'm adding value."
+  },
+  {
+   "start": 1068,
+   "speaker": "David DiNardo",
+   "text": "Right. Yeah. So I think that was a big part, yeah. And why I ask that, it's like there's so much to that in regards to s- you know, saying no to opportunities. W- Now, like, you've been involved... So you've b- you've been involved with that, but there's other aspects of, you know, stuff that you've been involved in outside the accounting- Sure"
+  },
+  {
+   "start": 1095,
+   "speaker": "David DiNardo",
+   "text": "Sphere, right? Yeah. Like open banking. Right. Yeah. Like, w- tell me a little bit about that experience. Yeah. What's going on with open banking? Yeah. Why is Eric involved? Yeah. I think... So this kinda, like, all started back in, 2023. So I don't know if you remember this, but the CRA went on strike. So the CRA went on strike."
+  },
+  {
+   "start": 1115,
+   "speaker": "David DiNardo",
+   "text": "There was, some issues happening with the union, and, this was, like, in tax season, right? So we were like, I think it was, like, the second week of April, couple weeks before tax season, and the unions decided to go on strike. And I was like, \"I know that, like, people call in the CRA right now to get answers, and they-- And if they're on strike, then they can't get some help,\" right?"
+  },
+  {
+   "start": 1136,
+   "speaker": "David DiNardo",
+   "text": "So basically from there, that's where I said, \"You know what? I'm gonna make a little petition saying we should extend the tax deadline given the strike that's happening right now with the CRA.\" Now, who are you writing- And-... This petition to? Like- I did, I just went on change.org- -huh... And I was, like, looking up, like, where do petitions even happen?"
+  },
+  {
+   "start": 1154,
+   "speaker": "David DiNardo",
+   "text": "Right. And then I was like, \"This makes sense. Like, we should extend the tax deadline. Like, people can't get the support they need. It's not fair.\" And so I did that, I think it was, like, on a Thursday or a Friday, and then by the Sunday, I had a call, from a journalist at the CBC who was like, \"I'm making a story on you."
+  },
+  {
+   "start": 1172,
+   "speaker": "David DiNardo",
+   "text": "Like, we need to have a call about this petition.\" And I was like, \"What?\" \"What are you talking about?\" Like, so I look it up. There's, like, thousands of people who had signed the petition, like, by the Sunday. And I was like, \"What? I just, like, did this, like, you know, like I, I was like-\" All accountants"
+  },
+  {
+   "start": 1188,
+   "speaker": "David DiNardo",
+   "text": "\"we'll see what happens.\" Right. It was accountants, it was residents, it was citizens, all of these people who- Right, 'cause they-... They weren't getting the support that they needed to file their taxes- Right... Right? And so- Which makes sense, yeah... I, I explained that it was like, you know, you go to an exam and you have a question, you can't ask the professor."
+  },
+  {
+   "start": 1203,
+   "speaker": "David DiNardo",
+   "text": "Right. You know? And if you get it wrong, you have penalties. Yeah. You have interest. Yeah. You can go to jail for not- Yeah... Doing the exam, you know? Like, so it's like- Right... Why are you taking the, all the help away and then you still expect the same, like, level of, like, of compliance, right?"
+  },
+  {
+   "start": 1217,
+   "speaker": "David DiNardo",
+   "text": "And so then it was, like, the Monday, I think, was when I had the interview with CBC, and then it was just back to back. There was, like, 25 interviews in five days with different journalists. Wow. And so I'm out here, like, talking to CBC, CTV, Canadian Press, like, you know, so many different outlets. And so it-- That experience led me to understand the impact of the position that I'm in of actually helping residents and Canadians with financial matters that are outside of, like, my day-to-day job."
+  },
+  {
+   "start": 1247,
+   "speaker": "David DiNardo",
+   "text": "Yeah. Like, it's kinda like there's, there's, there's value to my words because of my experience that I have. And so when I started to better understand, like, what was going on in the open banking world around- Actually having better- What is open banking? Great question. So open banking, I like to compare it that back in the day, you know, you had, your own..."
+  },
+  {
+   "start": 1268,
+   "speaker": "David DiNardo",
+   "text": "Well, I guess I should first explain. Open banking is allowing making sure that you can actually have your transactions detail directly from the bank into your software, right? So that your data, your banking details are yours, not some other company's or some bank. And so like not CIBC- Exactly"
+  },
+  {
+   "start": 1283,
+   "speaker": "David DiNardo",
+   "text": "Yours. Yeah. And so the concept, and like why does that even matter, Eric, is that, you know, back in the day when, there was not a lot of competition around cellphone companies and telecommunication, you had to stick with your phone number, and you couldn't transition it-... To, you know, from Bell to Rogers, right?"
+  },
+  {
+   "start": 1299,
+   "speaker": "David DiNardo",
+   "text": "Like, you had to get a whole new number if you were to change providers. And all the telecommunications companies knew this, that you're not gonna change providers- Yeah... Because you don't wanna lose your phone number. Right. But if that's your phone number and you have a right to change it at any point in time- Right"
+  },
+  {
+   "start": 1316,
+   "speaker": "David DiNardo",
+   "text": "You just pin all the competitors against each other- Yeah... And you get the better rate. Wow. And so it is much better for competition- Right... And for residents to have good competition- Absolutely... In our country. And so after that change, that really helped the telecommunication companies actually compete for business."
+  },
+  {
+   "start": 1332,
+   "speaker": "David DiNardo",
+   "text": "I mean, there's probably a lot of work to be done- Yes... Still. Yeah. But that was a major fundamental change with the CRTC. And so it's the same thing with banking. Like, if you're lifelong, with a bank, I don't wanna call out any specific banks, but- No, I'll call them... But any specific bank, to change it all of a sudden is, like, a massive ordeal, you know?"
+  },
+  {
+   "start": 1352,
+   "speaker": "David DiNardo",
+   "text": "Like, it's like just trying to be like, \"Oh, well now I gotta change all my direct deposit in- information, this and that,\" and like, you know, you, \"Oh, I might as well just get my credit card from there because that's where I have my, you know, business account.\" And then of course that's where you got your business account 'cause that's where your personal account was and, you know, and then it's like, \"Oh, that's where I'll get my line of credit.\""
+  },
+  {
+   "start": 1368,
+   "speaker": "David DiNardo",
+   "text": "Exactly. Yeah. And it's like- Yeah... Okay, but maybe their line of credits are horrible. Yeah. But their, you know, their bank fees are super low. Yeah. But then they make all their money on all the other th- So if you could easily change, if you could have, like, you know, one bank to do your b- your checking, another bank for your savings, another bank for your investments, and it would be seamless- It creates competition."
+  },
+  {
+   "start": 1386,
+   "speaker": "David DiNardo",
+   "text": "Right. And that's a lot easier. And so I'm sure you've seen this in the accounting space specifically, but just getting bank data is unbelievably hard. Like- Yeah... You know, those bank feeds- Right... That Xero and QuickBooks like- Yeah... Support can work really well but also has issues. Like- Yeah... And so you don't want, you know, two different of the same entries, you're missing entries."
+  },
+  {
+   "start": 1406,
+   "speaker": "David DiNardo",
+   "text": "Like, you wanna make sure that the actual bank statements agree with your reconciliation. And so if you can't get those statements, it becomes unbelievably hard. Yeah. And so I was doing a push that people should actually just move towards open banking where it's their information, and this is a movement that was started way before me, but my involvement was more of a short period of time to basically bring a bunch of organizations together."
+  },
+  {
+   "start": 1431,
+   "speaker": "David DiNardo",
+   "text": "So, chambers of commerces, businesses, we had nonprofits, we had, we had a senator who was commenting on our stuff. We had, fintech companies all aligned towards a common goal. And the goal was that business accounts should be included in the open banking rollout, that we should have a, an actual timeline to open banking, right?"
+  },
+  {
+   "start": 1452,
+   "speaker": "David DiNardo",
+   "text": "And that we should help train actual users to understand the impacts of open banking. And this was done in the UK. Yeah. This was done in other countries, and so we're just trying to move that forward in Canada to add that kind of pressure. And so yeah, we did a lot of that and basically got included into the 2025, federal budget-"
+  },
+  {
+   "start": 1473,
+   "speaker": "David DiNardo",
+   "text": "Which was a big, success. I don't know how, you know, impactful my involvement was- Yeah... But I was somewhat involved and I hope I had some small, part of that. And so that was like a fun experience to be a part of. So are we gonna get open banking? Oh, it's happening. Yeah. It's just a matter of time."
+  },
+  {
+   "start": 1488,
+   "speaker": "David DiNardo",
+   "text": "There's definitely a huge interest from the federal government to move towards it. Even Carney was heavily involved in the UK, at the federal, bank, when open banking was getting rolled out. Even when they rolled out the, in 2025, the actual act that they were putting forward, it, it laid the groundwork for what could be called more open finance, which is like-"
+  },
+  {
+   "start": 1511,
+   "speaker": "David DiNardo",
+   "text": "An even more open form, of sharing data-... That would basically allow you to share more insurance information and sharing investments information, not just like your bank account details. Yeah. And so they're laying the framework, the, the foundation- Yeah... For true competition across industries."
+  },
+  {
+   "start": 1529,
+   "speaker": "David DiNardo",
+   "text": "So we'll essentially have more banks? We're gonna have more competition among the banks. You know, in Canada, you have only a few players, right? And then you have all these little fintech companies that are trying to get involved, but it's unbelievably hard for those fintech companies to work with the traditional banks."
+  },
+  {
+   "start": 1547,
+   "speaker": "David DiNardo",
+   "text": "Yeah. And so this forces them to have an open API where they can actually just connect. So if you wanted to have a loan, for example, in Australia, if you have a business and you wanna get a loan, you can hit a button and you get six different offers of loans-... From different vendors. Wow. It's not just, like- Yeah"
+  },
+  {
+   "start": 1564,
+   "speaker": "David DiNardo",
+   "text": "From your bank and see what they- Yeah... You know, you spend two weeks talking to a physical- Yeah... Banker just to see what they're gonna offer you. Yeah. And then you don't like it, so you gotta go at, go to another bank, and they're like, \"Oh, we've never seen you before. We don't even know who you are.\" Like- Yeah"
+  },
+  {
+   "start": 1577,
+   "speaker": "David DiNardo",
+   "text": "So to create that competition like it's been done in other countries is gonna be hugely beneficial to- Yeah... Small business owners. Yes. And a lot of this stuff is not stuff that, like, business owners even understand, right? Yeah. It's almost like it's our-- it's my duty as an accountant- Yeah... Who understands this- Yeah"
+  },
+  {
+   "start": 1593,
+   "speaker": "David DiNardo",
+   "text": "To actually do what's best for our clients, even though they don't even understand all this stuff, and why should we care about open banking? I just want lower fees. You know, it's like, yeah, but it's coming. Like- Yeah. I mean, y- you, what you're doing here for me too is you're inspiring me to speak out more about stuff that I f- I see friction points all the time."
+  },
+  {
+   "start": 1611,
+   "speaker": "David DiNardo",
+   "text": "Oh, yeah. And I'm like, \"I don't know what to do with it.\" Yeah. And, like, even just researching and putting petitions out there and- Oh, yeah... You know, talking to people- Yeah... Outside your circle- Yeah... Can make a huge impact on things. Yeah. And one of the things that, like, came from the open banking push too was that I had published my first, op-ed, right?"
+  },
+  {
+   "start": 1632,
+   "speaker": "David DiNardo",
+   "text": "So, like, just writing to a news agency and saying, \"I have an article that I think is valuable to your readers that's an opinion piece, that shares a unique perspective that I have as a professional, that I'm qualified given my experience, given my credentials, to share something unique that people don't realize.\""
+  },
+  {
+   "start": 1649,
+   "speaker": "David DiNardo",
+   "text": "Right. And that got traction, right? So I had shared a couple op-eds around open banking during that time, and then I started to realize, like, I've got opinions here. Like, I-- there are problems. Like, we need to communicate some of these problems, especially when there are some, like, easy solutions to these things, right?"
+  },
+  {
+   "start": 1667,
+   "speaker": "David DiNardo",
+   "text": "Like, I'm sure you've seen, like, as entrepreneurs, we're constantly seeing things, and we're seeing, like, this is an issue. Why is this done this way? Like- Yeah... I already know the solution to this problem. Yeah. Why aren't we doing this, right? Right. To people who are experienced or who know that industry, it becomes obvious."
+  },
+  {
+   "start": 1684,
+   "speaker": "David DiNardo",
+   "text": "But to the, you know, 99.9% of the people- Yeah... They have no idea what you're talking about. Right. And so it's your duty to share those observations that have clear and obvious solutions. And then, editors at national, like, newspapers, they go through these things and they're like, \"You know what?"
+  },
+  {
+   "start": 1698,
+   "speaker": "David DiNardo",
+   "text": "This makes sense. Yeah, we should share that.\" You know? And so I've, I've had an opportunity to comment on all kinds of things on a national scale, in think tanks and Toronto Star and, you know. And so it's been a lot of fun to just, you know, share, like, observations of what I think the world could be and for it to get published and shared and that hopefully helps shape policymakers and changes people's, like, view of things-"
+  },
+  {
+   "start": 1723,
+   "speaker": "David DiNardo",
+   "text": "Towards a better life. You're right. Right? And on that note- Sure... You also did an indexing. Oh, yeah. Yeah, that's been fun. And that, it, this, it's, it's ca- it's the whole story, right? Like- Yeah... How you've led up to- Yeah... A bigger- Of course... Analysis of things, right? Yeah. I mean, so w- with the whole movement with open banking, I started to realize, you know, my whole argument around open banking w- relied upon data, right?"
+  },
+  {
+   "start": 1750,
+   "speaker": "David DiNardo",
+   "text": "It relied upon what's been happening in the UK, what's been happening in A- in Australia, how do business owners feel about certain things. And my argument, the best arguments to be made always use data. And so after the whole Open SME, which was the initiative that I had worked on, I realized, \"You know what?"
+  },
+  {
+   "start": 1770,
+   "speaker": "David DiNardo",
+   "text": "I should get to data, because data is gonna be the best way for me to argue my positions.\" And so we started looking at the Zenbooks Financial Clarity Index and gathering hundreds of business owners in a unbiased way so that it could be as useful as possible, so that I could get data to support my arguments."
+  },
+  {
+   "start": 1790,
+   "speaker": "David DiNardo",
+   "text": "And then I started to realize that maybe I shouldn't get data that supports my arguments. Maybe I should use the data to figure out what is the thing that I need to advocate for, right? And so that become, became like an eye-opener of like, let's just make it completely unbiased, as open as possible, things that are contradictory to my own commercial interests, which I've shared multiple things."
+  },
+  {
+   "start": 1816,
+   "speaker": "David DiNardo",
+   "text": "And we, I wanted something that would help uncover, you know, real, original research, because in a world of AI where, you know, everyone's copying generic advice, you go on LinkedIn and people are saying the same things, and it's like old adages from 20 years ago, and it's like, is this even- Yeah"
+  },
+  {
+   "start": 1835,
+   "speaker": "David DiNardo",
+   "text": "Something that's happening right now? Like we don't even... You know. And so we needed something raw and original and new that AI doesn't have, right? And so the only way to do that is to gather that evidence. And so we, we put that together. We... I had a friend from the C.D. Howe Institute who, helped me kinda design how this index could be kinda put together and, and weighted through Statistics Canada by region and size of business and all these things."
+  },
+  {
+   "start": 1860,
+   "speaker": "David DiNardo",
+   "text": "And so he went through as an economist to like actually do all the raking and methodology review, which was highly useful. So not an endorsement from the C.D. Howe, but him in his personal capacity. And then I sent the stuff to a couple different academics who gave me very good recommendations to, to improve and, and help the index."
+  },
+  {
+   "start": 1881,
+   "speaker": "David DiNardo",
+   "text": "I shared with the, the Canadian Federation of Independent Business, CFIB, who gave us nice, positive support around the index. And so I used that to kind of uncover- What are the things that first of all are super interesting that I should be asking on an annual basis? And then that way we can ask it every single year to see how things are trending, right?"
+  },
+  {
+   "start": 1901,
+   "speaker": "David DiNardo",
+   "text": "So are business owners holding back their own pay, right? Do business owners actually have, like, budgets? Do they track KPIs? But also now we're looking at for 2027 starting to track outcomes from these things, right? So statistically speaking, how big of an impact do budgets actually have? Because it's a common thing people always say, you know, \"Just build a budget."
+  },
+  {
+   "start": 1923,
+   "speaker": "David DiNardo",
+   "text": "It's gonna be good for your business.\" It's like- Yeah... Is it? Like do we have proof of that? Or is it just a thing that we say because that's in the accounting books, you know? Right. And so we can quantify these things that have an impact on people's, like, financial clarity. And so what I felt also interesting 'cause we, we called it the Zenbooks Financial Clarity Index, and it's, it doesn't measure how to improve profitability as much as possible because Not everybody wants that, right?"
+  },
+  {
+   "start": 1953,
+   "speaker": "David DiNardo",
+   "text": "Like most business owners are running, you know, a coffee shop and a dance studio and, you know, they're, they're not always trying to maximize profit. Like that's can be a part of it, but a lot of it is business owners just wanna know their books. They wanna have an understanding of what's happening in the finances of their business."
+  },
+  {
+   "start": 1971,
+   "speaker": "David DiNardo",
+   "text": "And so how do we actually define that? And sometimes that's just understanding, okay, how much reserve do you have? Do you know the value of your business? Do you... You know, and so if we can quantify that and see like who are the people who best understand their finances and what are the biggest levers to do that helps us figure out, well, what is it that we should be advocating for?"
+  },
+  {
+   "start": 1992,
+   "speaker": "David DiNardo",
+   "text": "Because that helps improve productivity as business owners. And so, you know, basically one of the big things that we also uncovered is that on a big scale, a lot of the research is always done on publicly traded companies because-... The data's public. There's not a lot of stuff that's done on the small business owners."
+  },
+  {
+   "start": 2011,
+   "speaker": "David DiNardo",
+   "text": "And so we said, \"Well, let's just actually look at the small business owners,\" because they're a huge part of the economy. Right. They're like 99%- Yeah... Of all businesses in Canada. Yeah. And what, we don't study them? Yeah. Like, you know, there's a huge opportunity. And so we started to think like, well, should we be looking at, you know, comparing all of their balance sheets and income statements and looking at it very, from a quantitative perspective?"
+  },
+  {
+   "start": 2037,
+   "speaker": "David DiNardo",
+   "text": "But we, I mean, I'm sure you realize this from your days at Envolta, that the books are not always like, you know, following generally accepted accounting principles or even like ASPE, you know? Like publicly traded companies have IFRS. They have international financial reporting standards that allow you to compare them."
+  },
+  {
+   "start": 2055,
+   "speaker": "David DiNardo",
+   "text": "But small business owners, like you're lucky if they've even filed their taxes for the last year, like- Right... Let alone if they've recorded deferred revenue properly- Right... And consistently prepaid expenses year over year, like- Absolutely... Good luck, you know? And so the, what our hypothesis is that behaviors are really what are gonna be predicting the outcomes."
+  },
+  {
+   "start": 2077,
+   "speaker": "David DiNardo",
+   "text": "Not just where are they at on the balance sheet and income statement. And so we are tracking small business owners' behaviors and their impacts on their financials. And that's what we're studying. And so, yeah, it's been a lot of fun, a lot of interesting insights from it all. Yeah. And how many people, how many small business owners have you interviewed?"
+  },
+  {
+   "start": 2096,
+   "speaker": "David DiNardo",
+   "text": "Yeah. Yeah. And you talk about we- Yeah, sure... Do you have a team? Yeah, I mean, our whole team's been, informed and involved and part of this process. We- I'm, I'm the lead, like, author on the report, but our team's been involved in this process. This year we did 565 business owners. Nice. And then next year we're gonna have 800."
+  },
+  {
+   "start": 2113,
+   "speaker": "David DiNardo",
+   "text": "Across Canada or- Yeah... Ontario? Or- Yes, across Canada, so we made it representative of the entire Canadian population, by region, by business size, and you're just calling these business owners up? Or- Yeah, so-... How do you build relationships with them? So basically, like, you know, in the news you hear like, all kinds of like surveys that have come out, right?"
+  },
+  {
+   "start": 2130,
+   "speaker": "David DiNardo",
+   "text": "Like, and so, the most, methodl- methodologically sound, surveys and studies are always using third-party panels. So these are, like, companies that are out there to recruit and find these people to interview. Because we didn't wanna just interview our own clients. Right. Because I like to think we're biased, 'cause our clients are gonna be all financially clear and they're gonna be- Yeah"
+  },
+  {
+   "start": 2152,
+   "speaker": "David DiNardo",
+   "text": "Amazingly profitable, and blah, blah, right? But we want it to be unbiased, so it had to be non-clients, and it had to be representative of the Canadian population, which is the work that, Pete- Peter McKenzie from the C.D. Howe Institute had helped us do, is to make sure, what does that look like? How do you make sure that it's actually representative of the Canadian population?"
+  },
+  {
+   "start": 2171,
+   "speaker": "David DiNardo",
+   "text": "And so we use a third-party, panel company called Cint. And so they help us find those business owners, and then we ask those business owners, like, a long survey that asks all these questions, and then we use that data to kind of, build the index. Yeah. And out of the 550? Or f- Yeah, 565 this year, 800 next year, and then we're going to 1,200 the year after that."
+  },
+  {
+   "start": 2195,
+   "speaker": "David DiNardo",
+   "text": "Yeah. So out of the 565, what are you seeing? Yeah. So one of the cool, interesting things is there's a huge amount of overconfidence. And, sorry- Yeah... Small business, just to be clear- Yeah... It's, it's, what's the, what classifies as a small business owner? I'm glad you asked these questions. 'Cause I think, you know, actually going through, like, definitions goes to the root of like, wait, how is this even defined, right?"
+  },
+  {
+   "start": 2219,
+   "speaker": "David DiNardo",
+   "text": "So we saw it as like zero employees to, I believe it's 50 employees. Wow. Or, and then we went from zero, dollars to, I think it's, I think it was 10 million. I'd have to double-check, to be honest. Yeah. But we wanted to make sure that it was, like, you know, from zero, because what we had seen as well in some of the data is that when they studied small business owners, they excluded businesses that had no revenue."
+  },
+  {
+   "start": 2246,
+   "speaker": "David DiNardo",
+   "text": "And I was like, looking at my own client list, we have a bunch of, like, pre-revenue SaaS companies, you know? Yeah. Like, they may have 25 employees- Yeah... But they're not at the revenue stage yet. Yeah. You know? And so it's like, well, why are we excluding them? Like, they're a huge part of innovation in, in Canada, right?"
+  },
+  {
+   "start": 2263,
+   "speaker": "David DiNardo",
+   "text": "Yeah. And sometimes we had the opposite, where you had, like, you know, you had very few employees, but you had revenue, and it's like, well, yeah, 'cause they're, they're, like, a doctor or, like, they're all contractors, or, you know, like, there's all these, like, situations. Like, if you have a corporation or a sole proprietor, you are a business owner."
+  },
+  {
+   "start": 2279,
+   "speaker": "David DiNardo",
+   "text": "Like, don't- So are you do-... You should be excluded... Are you do- including both sole proprietorships- Yeah... And corporations? Yeah. Okay. Yeah. And so yeah, so that's how we defined it, you know, the business owners, and we wanted to, like, yeah, make it super representative, across Canada. Yeah. So now that you have, you know, zero to 10 million- Yeah"
+  },
+  {
+   "start": 2298,
+   "speaker": "David DiNardo",
+   "text": "Zero employees to h- 50 employees- Yeah What are you seeing? Yeah. Because in my mind it's like those behaviors are probably completely different. Like that's a- Yeah... 'cause you're talking like even from a sole proprietorship to incorporation, that- Yeah... $100,000 sole proprietor- Yeah... And the $100,000 incorporation person."
+  },
+  {
+   "start": 2321,
+   "speaker": "David DiNardo",
+   "text": "Yeah. It's a completely different mo- Yeah... You know, mindset too. Yeah, absolutely. And actually that's one of the biggest observations that we had- Yeah... Is that the larger businesses had the best financial clarity- Right... Inside their business. Believe it. And, you know, some people would say, \"Well, as you get bigger it's harder to get a feel for how things are going in the business,\" and that's not what we're seeing."
+  },
+  {
+   "start": 2344,
+   "speaker": "David DiNardo",
+   "text": "Bigger businesses have a better understanding of their financials than smaller businesses, and that was one of the biggest correlations that we had- Okay... In the data. Or I should say the biggest association, 'cause we can't show that it's a cause, but it is an association between the two. And what do you-- Sorry."
+  },
+  {
+   "start": 2358,
+   "speaker": "David DiNardo",
+   "text": "What do you consider a bigger business then? Yeah. So, by revenue. Okay. So revenue being the largest, or one of the largest associations with the financial clarity score. Like over a million, over 500,000? It was, it was a straight line, like between like from zero- Okay... All the way up to like the- Okay"
+  },
+  {
+   "start": 2375,
+   "speaker": "David DiNardo",
+   "text": "The largest revenue levels. Like it was like a very clear line- Gotcha... That as people grew, they just had more and more- Gotcha... Financial understanding and ability to understand the business's finances. Yeah. Gotcha. It was a... So that was one of the big kind of things. So we had to remove that bias from other answers, right?"
+  },
+  {
+   "start": 2393,
+   "speaker": "David DiNardo",
+   "text": "'Cause then we're saying like, for example, companies who have, budgets, do they have a better understanding of their books? And it's like, okay, but like big businesses have budgets more often. So like we would be biased in saying that budgets are having the impact, right? Is it just that they're bigger so they're gonna have budgets?"
+  },
+  {
+   "start": 2412,
+   "speaker": "David DiNardo",
+   "text": "So we have to remove each of those variables when we look at individual variables. And so that was really interesting to see like the budgets don't have that big of an impact. You know? And so yeah, one of the big interesting things is just the level of overconfidence that business owners have."
+  },
+  {
+   "start": 2429,
+   "speaker": "David DiNardo",
+   "text": "And so w- one of the interesting points was 77% of business owners rated their own financial management as either being good or excellent. Yet it was only 44% who were. And so to me, I was like, \"What? There's such a big disconnect,\" right? And it was after talking to a few different people, it was, like, obvious that it was like, as a business owner, we are incredibly overconfident in a lot of what we do, right?"
+  },
+  {
+   "start": 2457,
+   "speaker": "David DiNardo",
+   "text": "Like, you have to be able to go to a client, like getting your first few clients, and be like, \"Yeah, I do this. I'm, I'm really great at this, you know. I know how to do that,\" blah, blah. And then you go back and you figure it out. You know? Like, you have... You are the entrepreneur. You're the person who has to go out there and give that confidence that you can deal with it, and then you go out and deal with it, right?"
+  },
+  {
+   "start": 2476,
+   "speaker": "David DiNardo",
+   "text": "And so you're inherently gonna be a risk-taker. You're gonna be a person who's going out there and having the confidence to market yourself, and having the confidence to do things differently than anyone's ever done before. And so that's, like, an inherent trait that we can't prove that, but just from, like, our own experience, we're like, \"That, yeah, it sounds obvious.\""
+  },
+  {
+   "start": 2496,
+   "speaker": "David DiNardo",
+   "text": "Like, you know? Yeah What else are you seeing? Oh, man. There was some interesting information about, age gaps. So for example, people that are younger, as business owners tend to have really good financial clarity. And then people that are actually older also have really good financial clarity, but there was a missing gap in between."
+  },
+  {
+   "start": 2518,
+   "speaker": "David DiNardo",
+   "text": "And I was like, \"Why is that?\" Right? And looking at the actual behaviors that these business owners were doing, there's basically two types of business owners. There's the old school business owner who's, like, doing the general ledger themselves in a book every day, doing... You know? Like, they don't trust anyone else."
+  },
+  {
+   "start": 2537,
+   "speaker": "David DiNardo",
+   "text": "They understand what's going on in the business. Like, you know, you ask an old school business owner-... They know what's going on with, like- Yeah... This and that. They know all the rates, and they're like, \"Oh, yeah, CPP went up by this much,\" and blah, blah. And then you have the younger business owner who i- has all the tech, has all the technology, and who- Plugs everything in"
+  },
+  {
+   "start": 2553,
+   "speaker": "David DiNardo",
+   "text": "Plugs everything in- Yeah... Where they know exactly what their budgets are. They know their accounts payable 'cause it all syncs through Dext and with Xero, and, you know, like, everything's synced. It's, it's easy for them to understand. And then you have the missing middle where they're, you know, those people are not sure if they should be the old school business kinda type, and they're a little too old to kinda be in the super young- Tech world."
+  },
+  {
+   "start": 2575,
+   "speaker": "David DiNardo",
+   "text": "Yeah... Ge- you know, like, all the cloud apps and stuff. So they're kinda stuck in the middle, and so they don't have the financial clarity of the old school business owner-... And they don't have the financial clarity of the younger, modern business owner. Yeah. So I thought that was super interesting."
+  },
+  {
+   "start": 2590,
+   "speaker": "David DiNardo",
+   "text": "And what age roughly is that? Is there a range? Yeah. It was, like, around the 45 to 55-... Is, like, that gap where things kinda decrease. And so yeah, we thought that was super interesting, and it was like-... Well, those are, are people that are not apt to technology and not, like, in the old school."
+  },
+  {
+   "start": 2606,
+   "speaker": "David DiNardo",
+   "text": "So yeah. Super interesting. Yeah. What else? Oh, man. Like, I got so many notes. Like, let's go through all of these. Like, I got like two pages worth of data. We've got, you know, some runway, just understanding, like, how much, like, cash reserves people even have. So understanding, like, that... I think I had some of the data here, was that, yeah, zero..."
+  },
+  {
+   "start": 2626,
+   "speaker": "David DiNardo",
+   "text": "So the people that had zero to unknown cash runway was 18%, so people who didn't even know how much cash reserves they even had. It's almost one out of five people, which is pretty wild in my opinion. We also had a lot of people kinda who... It, one of the things we had looked into was, do people actually withhold their own pay as a business owner, right?"
+  },
+  {
+   "start": 2647,
+   "speaker": "David DiNardo",
+   "text": "And sometimes that data's not easily shared with people. I have to find the actual point here. There was, an interesting data point. I think it was, one in... Here we go. See if I can find it here. 'cause I don't wanna just say some random numbers here, but there was some interesting one around- Withholding actual pay."
+  },
+  {
+   "start": 2671,
+   "speaker": "David DiNardo",
+   "text": "Oh, here it is. Yeah, this is it. So 27.6% of business owners delayed their own pay in the last 90 days Because of cash flow issues? Cash flow issues, not, like not, no, 'cause they basically it's cash flow 'cause like they'd wanna pay themselves. And we'd found that even business owners that were over a million dollars in revenue, it was still about 20%."
+  },
+  {
+   "start": 2695,
+   "speaker": "David DiNardo",
+   "text": "So one in five business owners who have more than a million in revenue were still withholding their own pay in the last 90 days. Wow. And I mean, I can ask you, does that surprise you at all? No. See? I love it, because to an accountant or someone who actually knows the books- Yeah... And who's run payroll for business owners- Yeah"
+  },
+  {
+   "start": 2712,
+   "speaker": "David DiNardo",
+   "text": "They know this. Yeah. But if you ask someone who's not a business owner- Yeah... They're like, \"What are you talking about?\" Yeah. You know? And what we see from our own actual experience is that, you know, business owners, when they hold back their own pay, they just send a quick email to payroll, be like, \"Look, just hold mine for now."
+  },
+  {
+   "start": 2728,
+   "speaker": "David DiNardo",
+   "text": "I'll catch up later,\" you know? And so we get the message as the accountants in running their payroll, and their staff don't know this. Yeah. Right? Sometimes their spouses don't even know this. Yeah. Right? And I, and I've said it before that like, you know, in some cases I've held my own pay- Yeah... For, for stuff at Zenbooks and- Yeah"
+  },
+  {
+   "start": 2745,
+   "speaker": "David DiNardo",
+   "text": "And I haven't told my spouse in those cases. Yeah. I didn't tell my friends. I didn't tell my colleagues. Like I wanted to make sure everybody was getting paid. Yeah. I'll figure it out later. I'll go into my line of credit for a little bit and I'll come back, you know? Yeah. And so I think the reality is that there's also even industries where people hold their pay more than others."
+  },
+  {
+   "start": 2764,
+   "speaker": "David DiNardo",
+   "text": "And so one of the things we had found in Quebec specifically, they hold their pay less than other provinces. They hold their pay the least. So regardless of what was happening, they paid themselves. And so I thought that was interesting, like why is that, you know? So we'd have to kinda do more research on figuring out what makes that happen."
+  },
+  {
+   "start": 2784,
+   "speaker": "David DiNardo",
+   "text": "And one of the other things that we had noted was, in the e-commerce industry it was much bigger. So we also looked at like whether they were holding back payments to their vendors, holding back payments to the CRA, and so in e-commerce they would hold back their own pay significantly more than vendors."
+  },
+  {
+   "start": 2803,
+   "speaker": "David DiNardo",
+   "text": "Because in, when you're an e-commerce seller, the only business you have is to sell your vendors', like stuff. You can't like not pay your vendor. Yeah. Like, you know, you'll do whatever's needed to just make sure you have stock, right? Yeah. And so, whereas like other industries like construction or whatever it's like- Yeah"
+  },
+  {
+   "start": 2822,
+   "speaker": "David DiNardo",
+   "text": "Of course, yeah, you hold back the pay- Yeah... For two months. Yeah. Like, you know? Like it's like to your vendors, you know? Like that's, that's a common thing, right? Yeah. And so it was, it was interesting like the order at which people hold back payments and the reality is that the cushion, of the small business economy is the small business owner's pay."
+  },
+  {
+   "start": 2843,
+   "speaker": "David DiNardo",
+   "text": "They'll keep paying everyone else, but when the economy is tough and when their cash reserves are low- And when things aren't going a- according to plan, they hold back their own pay and they do it quietly, and they don't tell other people. And so that's what founders are going through that they can't even talk to anyone about-"
+  },
+  {
+   "start": 2860,
+   "speaker": "David DiNardo",
+   "text": "Other than, like, their confidant accountants, you know? So this was more validating-... To us 'cause, like you already knew this. But it was like we felt this, but we didn't have any data to support that. Right? So yeah, lots of interesting insights, like that one. Comparable to other countries- Yeah"
+  },
+  {
+   "start": 2880,
+   "speaker": "David DiNardo",
+   "text": "Do you guys do that analysis, too? Like- Oh, that's a good question. Yeah. I mean, so we d- we did the, everything in Canada, right? Like, we had to pick a sample and all that kind of stuff. So ours is the Zenbooks Financial Clarity is purely in Canada. I don't, like, we don't really have the same questions that were asked in other countries, so it'd be hard for us to compare."
+  },
+  {
+   "start": 2897,
+   "speaker": "David DiNardo",
+   "text": "All we have is, like, our hypothesis or opinions, yeah. If I'm doing the first year- Yeah... The golden question that I have for my listeners and- Sure... You know, my audience is what have you learned from this that you can give advice to the small business owner- Yeah... That entrepreneur, that solopreneur- Yeah... From the data and your experience?"
+  },
+  {
+   "start": 2919,
+   "speaker": "David DiNardo",
+   "text": "Yeah. I think- What advice would you give? I think there's a thirst right now for, like, authenticity and original ideas that are backed by data. Because, you know, I'll, I'll do, like, social media posts or whatever, conferences where, like, you know, you share, like, an opinion or a thought or whatever, and that doesn't get the traction."
+  },
+  {
+   "start": 2942,
+   "speaker": "David DiNardo",
+   "text": "But when I, when I reached out to, for example, SaaS NORTH, like, when I had original data to share, like, they wanted me on stage. Yeah. Right? Like, when I spoke with, at Wage Fest, I was right after their headliner 'cause I was releasing never-before-seen data For business owners. So they wanna hear it."
+  },
+  {
+   "start": 2961,
+   "speaker": "David DiNardo",
+   "text": "People want, original things that have never been shared before by anyone else. And so that gives a unique opportunity to distinguish yourself, to have the stage, to be able to share opinions, right? So when I'm writing articles now for, like, think tanks or whatnot, like, they wanna hear it because I have original research that no one else has."
+  },
+  {
+   "start": 2983,
+   "speaker": "David DiNardo",
+   "text": "You know? They don't wanna hear from, like, another accountant-... Who has a similar size firm. Like, they wanna hear from someone who has proof of their ideas, right? And so I think in a world of AI where everyone's copying each other, we need new, original ideas and data that can be shared, and I think that that's incredibly powerful, right now."
+  },
+  {
+   "start": 3005,
+   "speaker": "David DiNardo",
+   "text": "Yeah. And that's from a voice perspective. Yeah. How about from, like, an operation perspective for- Sure... The typical business owner? Like- Yeah... How-- What advice would you give or not give or whatnot of that business owner that, you know, has to hold back the 20% or- Yeah... That new business that is at $100,000 and they're 45 years old and- Yeah"
+  },
+  {
+   "start": 3030,
+   "speaker": "David DiNardo",
+   "text": "Don't-- are not as te- like, in the middle. - Yeah... You know, there's so many different scenarios. How can we help business owners out even more- Yeah... By, you know, reaching out to you and- Sure... Showing them the financial clarity? Is that step one? Or like- I mean, yeah, that would be a biased answer that- No, but it's a good-"
+  },
+  {
+   "start": 3051,
+   "speaker": "David DiNardo",
+   "text": "I could make things better. But it-- I think, you know, first of all, as a business owner, it's very isolating, right? You... Like, not just the owner pay, but there's so many things as a business owner you can't share with, like, you know, your staff, right? Like, you can't-- You don't always have even a business partner to, like, bounce ideas off of, right?"
+  },
+  {
+   "start": 3071,
+   "speaker": "David DiNardo",
+   "text": "You can't always share with your spouse what you're going through, you know? It's hard to share with them that, you know, you lost $30,000 last month, but then the next month you make it all back. Yeah. And it's like they're gonna have a whirlwind. Yeah. You know? Like, and so just seeing the data, I think, helped a lot of business owners understand that this is common."
+  },
+  {
+   "start": 3089,
+   "speaker": "David DiNardo",
+   "text": "What they're going through is normal, and it's part of the process. I think a lot of business owners that I was sharing some of the data with, we started going into the details of like, well, for a business owner of your size, what is typical, right? So at what revenue level should you have KPI monitoring?"
+  },
+  {
+   "start": 3107,
+   "speaker": "David DiNardo",
+   "text": "And at what revenue level should you have, like, cash flow forecasting, right? And that kinda normalizes things for them. And to say like, \"Oh, it's only like 2% of business owners at your level who would, you know, hold back their own pay or who the, who wouldn't pay the CRA.\" Right. Right? Or there's, 5% of business owners who actually- Right"
+  },
+  {
+   "start": 3128,
+   "speaker": "David DiNardo",
+   "text": "Get audits every year. Right. Or, you know, like, and so it's kinda like more the validation side. Yeah, I was just thinking that. So, you know, sure, we've also used the data and we built the, what's we call the financial clarity assessment on our website. So people can go in, it's free. We're not gonna grab your emails."
+  },
+  {
+   "start": 3142,
+   "speaker": "David DiNardo",
+   "text": "You don't have to even give an email at all. And you can get the results where you can compare your own business against the national benchmarks- Right... That we have. And so that helps people s- like actually understand where their gaps are for their own specific situation without hearing a pitch from us here."
+  },
+  {
+   "start": 3156,
+   "speaker": "David DiNardo",
+   "text": "Right. Right? Like, but I think it highlights, okay, well, this area is the thing I actually should invest in. Right. Not just because a bunch of people have posted on LinkedIn about it. Right. You know? And it's like, well, that's, that's just a trendy thing. Yeah. Like, but the data shows us what are the biggest associations with actually understanding your finances, right?"
+  },
+  {
+   "start": 3174,
+   "speaker": "David DiNardo",
+   "text": "Yeah. And so that's, that's where the usefulness comes in, and then next year we're, we're f- we're, we're, as part of the 2027 index, we're looking at outcomes, right? So, like, what is it that's actually gonna improve profitability? What actually has the biggest lever to improve, like, revenue? Or what has the biggest lever to lower owner stress, right?"
+  },
+  {
+   "start": 3195,
+   "speaker": "David DiNardo",
+   "text": "And then we can start to say that, like... 'Cause we have a hypothesis that budgets don't have that big of an impact, but we wanna prove that. Because we had a couple indicators in 2026 that showed us that there's, there's potentially something there, and people do waste a lot of time sometimes on these things, right?"
+  },
+  {
+   "start": 3211,
+   "speaker": "David DiNardo",
+   "text": "And so we wanna prove that. We don't wanna just tell clients to stop doing something. We wanna prove it before we tell people that- these things. Right? And so I think, you know, business owners, if they wanted to, like, improve themselves, they can do the financial clarity assessment to see where their own, you know, issues may be, and then they can see, like, what is it that they could improve to better understand their finances, and they can do this for free, right?"
+  },
+  {
+   "start": 3235,
+   "speaker": "David DiNardo",
+   "text": "So, yeah. And it goes back to the behavior aspect of everything, right? Yeah. Like, you're just seeing the behaviors across the board of what people- Yeah... Are experience. Yeah. And the whole valid- Right now it's b- it's pretty much the validation of- Yeah... The behavior. Moving forward- Yeah... There'll be more outcomes and more- Exactly, yeah"
+  },
+  {
+   "start": 3252,
+   "speaker": "David DiNardo",
+   "text": "Like benchmarking around everything. Exactly. And as you know, you would know as well, like, any kinda like VC or private equity, like, whenever they invest in a business, like, they're investing in the founders. Yeah. And it's because the founders have behaviors. Yeah. It's... They'll tell you, like- Yeah... The business almost doesn't matter."
+  },
+  {
+   "start": 3269,
+   "speaker": "David DiNardo",
+   "text": "Right. They're, they're, they're like, \"we want this person- Yeah... To work on one of our businesses.\" Yeah. You know? And it's because those founders have built behaviors and viewpoints of how to act in their business that's unbelievably attractive to investors, right? So that's what we're tracking. Do you have enough- Not your current success, you know?"
+  },
+  {
+   "start": 3289,
+   "speaker": "David DiNardo",
+   "text": "Do you have enough, any data around, like, the economy, the, you know, what, all the stuff that's a lot of- Yeah... Noise out there right now, or is this all a- I think the truth is there's, like, way... There's a lot of details out there around, you know, confidence levels and the GDP and blah, blah, and that's one of the things we did not want to study."
+  },
+  {
+   "start": 3308,
+   "speaker": "David DiNardo",
+   "text": "Right. Because, like, you know, if you see, like, oh, confidence, i- in Canada's gone up 2%, what are you gonna do today? Nothing with it. Like, you know? Like it-... But it, but if you see that there's data that shows that if you have KPIs in your business, that that's the largest association-... With understanding your business, you know what to do today-"
+  },
+  {
+   "start": 3329,
+   "speaker": "David DiNardo",
+   "text": "To improve, right? And so we want actionable behaviors that business owners can do to actually improve productivity understanding- And-... Not just, like, economic indicators. And you know what I love about this? So to take us back 10 years- Yeah... I always remember going to these conferences and talking about accountants are gonna be advisors."
+  },
+  {
+   "start": 3350,
+   "speaker": "David DiNardo",
+   "text": "Oh, yeah. Accountants are gonna be advisors. Accountants are gonna be advisors. But they never explained what that actually means. And it was such a buzzword that it actually got me so upset because- Advising on an income statement and balance sheet, like- Yeah... AI is gonna be able to do that. But the way you're taking advisory makes complete sense to me."
+  },
+  {
+   "start": 3372,
+   "speaker": "David DiNardo",
+   "text": "It's like, okay, now I have 1,200 data points- Yeah... Where now a client comes in, and I see the behaviors across Canada-... Across Ottawa, across wherever the client is, and I'm actually able to give behavioral advisory, financial advisory, everything to the client- Yeah... So that they can benefit from it."
+  },
+  {
+   "start": 3396,
+   "speaker": "David DiNardo",
+   "text": "Yeah. That makes sense to me. Yeah. If someone came into me from an advisory perspective- Sure... And asked me to start an accounting company, I could help them. Right. If someone came to me and asked me to s- help them with a coffee shop-... I cannot advise them. Yeah. I don't know the details around that. Yeah. So the one thing I'm also taking from you is backing, back to the buzzwords."
+  },
+  {
+   "start": 3419,
+   "speaker": "David DiNardo",
+   "text": "Like-... People need to be really aware of what the noise is and what the signal is- Oh, God. Yeah... In s- in definitely social media. Yeah, yeah. And it's really now, okay, hearing something, but actually doing the research-... And not just going on Claude and, you know, maybe Claude or ChatGPT to get the summary of things."
+  },
+  {
+   "start": 3439,
+   "speaker": "David DiNardo",
+   "text": "Yeah. But I do think business owners need to g- dive deeper into, okay, is this validating? Hey, Eric, where are the 565, you know, small businesses from? Like- Yeah... All the accreditations that go with it- Yeah... People need to take that-... Second, third, fourth layer- Right... To really understand it and then relate it to their business."
+  },
+  {
+   "start": 3460,
+   "speaker": "David DiNardo",
+   "text": "Right. Yeah. It's, it's actually more work for us to do, right? Yeah. But I do think it's necessary because it gets so convoluted, and then you get down on yourself, right? Yeah. And talk about behavior and sentiment, and it's like, oh, I should have not... I sh- you know, whatever the reason is- Yeah... Could be validated by influencers out there- Yeah"
+  },
+  {
+   "start": 3482,
+   "speaker": "David DiNardo",
+   "text": "That might not know or not know the data. Like- Yeah... When you're doing this analysis, are you, like, comparing it to your teammates? Like, are you guys-... Like collaborating on, like, what you're thinking? 'Cause it's- Yeah... More of... It's not, it's judgment too. Yeah. It's not like- Yeah... Black or white. Yeah."
+  },
+  {
+   "start": 3501,
+   "speaker": "David DiNardo",
+   "text": "Right? So how are you coming up with- Yeah. I mean, the judgment part is the value that we bring. Yeah. Because anyone can ask questions. Yeah. Right? And it would be useful. Yeah. But it's the nuances of like, \"Hey, it could be this, it could be that.\" Well, we need someone who does this every single day to kind of interpret what their thoughts are, to bridge that gap."
+  },
+  {
+   "start": 3527,
+   "speaker": "David DiNardo",
+   "text": "And that's where our professional guesses and professional insights can like, \"Oh, well, that's because it's obvious. Like, this is what happens all the time.\" Like- Yeah... You know, it's like, \"Oh, okay. Well, then that clarifies it,\" right? And what we found too is that like, for example, like people will try and get like advice on, they'll send it through Claude, they'll put their financial statements through Claude or whatever, and they're trying to get, you know, advice from that, right?"
+  },
+  {
+   "start": 3548,
+   "speaker": "David DiNardo",
+   "text": "And at the end of the day, you'll get some like very financially driven like, \"Oh, well, you should improve your- Yeah... Turnover, you know, on your assets.\" And it's like, yeah, that's pretty obvious. The- Right... Point is like, what's the behavior- Right... That I can do to actually improve that? Absolutely. You know?"
+  },
+  {
+   "start": 3561,
+   "speaker": "David DiNardo",
+   "text": "And so y- you can kinda keep on pr- like prodding on Claude or whatever to get- Yeah... Through those things. Yeah. But the reality is that Claude's underlying information- Yeah... Is built on data and evidence. Yeah. So w- our research is what is building- Yes... The Claude advice. Yeah, right. And so we have that ed- like that evidence and that data before Claude does."
+  },
+  {
+   "start": 3586,
+   "speaker": "David DiNardo",
+   "text": "Right. And we're sharing it with clients, we're sharing it with, you know- Right... People on our, on our website. People can just take the assessment, right? Like, and so I would rather build that evidence piece and share it through the models to help people than to just, for people to just go and like make guesses of what could work, right?"
+  },
+  {
+   "start": 3603,
+   "speaker": "David DiNardo",
+   "text": "Yeah. And so for us that was, I mean, I think that really resonated with a lot of business owners in the last little bit- Yeah... 'cause we, I don't know if you know this, but we got the, large firm of the year with Xero this year. You, I think you mentioned it to me. Yeah. And community champion 'cause we were pushing the whole open banking thing."
+  },
+  {
+   "start": 3617,
+   "speaker": "David DiNardo",
+   "text": "We've been helping a lot of like business owners. That's huge. And so- That's across the world, right? Well, it's across Canada. Okay. So this is in Canada, yeah. So yeah, large firm of the year in Canada with Xero. So, if you're on Xero, please reach out. We're very familiar. I mean, also David's very familiar with Xero."
+  },
+  {
+   "start": 3634,
+   "speaker": "David DiNardo",
+   "text": "No, I know Xero. Yeah. Before we wrap up- Yeah... Have I missed anything that you'd wanna share to my audience? Oh. Or is there anything that's like- After going through this, you know, conversation, and thank you for sharing all this and doing what you're doing. I mean, in my mind, I think small businesses is what creates the economy, creates the jobs, creates everything."
+  },
+  {
+   "start": 3662,
+   "speaker": "David DiNardo",
+   "text": "So the more we can give the education towards that, you know, that enlightens me. But in your mind, is there anything that you wanna share Yeah, I mean- Ramas Abaskun... I think we've gone through a lot. This has been fun. Like, I feel like we've, like, spoken about some of the data points. I mean, there's so much extra data to be shared."
+  },
+  {
+   "start": 3682,
+   "speaker": "David DiNardo",
+   "text": "Like, I mean, you could run e- either, like, if you had specific questions or if anybody has, like, specific questions, they can ask the AI models, like, \"What does the data show around X, Y, and Z with the index,\" right? Like, and it'll give you really interesting insights. Like, we've, we've had a lot of people, like journalists and stuff, that, like, if they're writing an article, if someone's writing a blog post or whatever, they want their, their article to be data-based, right?"
+  },
+  {
+   "start": 3707,
+   "speaker": "David DiNardo",
+   "text": "So, we share our data with anyone who wants it. So basically, you can have evidence that'll support your position, and it'll, you know, would only share the data that, like, you know, that is true. And so, in some cases it'll be validating to your argument, and in some cases it won't, you know? But people have very much appreciated that we are making the data available to others, because we don't wanna just hoard it for ourselves."
+  },
+  {
+   "start": 3730,
+   "speaker": "David DiNardo",
+   "text": "We wanna make it better for the academic community, for the media that are talking about business, for other, like, writers, who are even, like, challenging some of our work that we're doing and why we're saying certain things. And so, I would say, I would invite anybody who's doing any kind of writing or any kind of, like, arguments to look up original data."
+  },
+  {
+   "start": 3751,
+   "speaker": "David DiNardo",
+   "text": "I'm happy to share it with anyone so that you can actually have, like, real evidence to your arguments and what you're trying to communicate. So, invite anyone for that. Well, we have a closing question. Oh, God. Okay. If you left a sticky note on your first laptop- Oh, yeah... Before you ever got started, I know you did research before this episode, what would it say?"
+  },
+  {
+   "start": 3771,
+   "speaker": "David DiNardo",
+   "text": "What would it say? I would say, \"Make the calculation and then take the risk.\" And to me, that's about taking calculated risks as business owners. Yeah. And not taking the risk before the calculation, but especially as an accountant, it's even more, important. You do the calculations first on, like, what is the cost-benefit analysis of this?"
+  },
+  {
+   "start": 3798,
+   "speaker": "David DiNardo",
+   "text": "On should I even go down this route, you know? And then just jump and do it. Yeah. And if that's what the data says, just do it. Fuck it. Like, and so that's the fun part, 'cause even if it doesn't go well, you made your decision based on a rational choice that made sense, and you will always be proud of that."
+  },
+  {
+   "start": 3818,
+   "speaker": "David DiNardo",
+   "text": "And you've done this several times. I have. So I don't have to tell you. Yeah, well, but- You know? Yeah. And where can people get a hold of you? Yeah, I mean, my LinkedIn. I'm posting there multiple times a week. That's kinda, like, the biggest place. We have our website has a- Full name on your LinkedIn or is it a- Yeah, Eric Saumure- Okay"
+  },
+  {
+   "start": 3833,
+   "speaker": "David DiNardo",
+   "text": "On LinkedIn. You can go to our website, Zenbooks.ca. We have our, our blog there. You can add to your, to our newsletter. You get insights around, like, our various blog posts, especially around the data that we're sharing. Lots of people are, are really interested in that. So those are the kinda key places."
+  },
+  {
+   "start": 3848,
+   "speaker": "David DiNardo",
+   "text": "Perfect. Thanks, Eric. Yeah. Thanks, David."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Page Not Found — Laid Off To 8 Figures</title>
+  <meta name="description" content="That page doesn't exist. Browse all episodes of Laid Off To 8 Figures instead." />
+  <meta name="robots" content="noindex" />
+
+  <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/space-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    /* Short page: keep the footer at the bottom of the viewport */
+    body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    main { flex: 1; }
+  </style>
+</head>
+<body class="episode-page">
+  <!-- Grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="/" class="wordmark">LAID OFF TO 8 <span class="accent-word">FIGURES</span></a>
+    <a href="/#episodes" class="header-link">ALL EPISODES <span aria-hidden="true">&rarr;</span></a>
+  </header>
+
+  <main id="top">
+    <article class="episode">
+      <p class="episode-kicker"><span class="accent">ERROR 404</span> · PAGE NOT FOUND</p>
+      <h1 class="episode-title">This page got <span class="accent">laid off.</span></h1>
+      <p class="episode-lede">The link is broken, or the page moved on to bigger things.</p>
+      <p style="margin-top: clamp(1.6rem, 4vw, 2.6rem);">
+        <a href="/#episodes" class="intro-cta">BROWSE ALL EPISODES <span aria-hidden="true">&rarr;</span></a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 Laid Off To 8 Figures</span>
+    <span class="footer-mark">LAID OFF TO 8 <span class="accent-word">FIGURES</span></span>
+    <a href="/about/" class="back-top">ABOUT THE SHOW &rarr;</a>
+  </footer>
+</body>
+</html>
