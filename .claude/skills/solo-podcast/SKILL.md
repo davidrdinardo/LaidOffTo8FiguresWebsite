@@ -143,6 +143,7 @@ Hand over to `lo8f-tiktok-clips`. Read its steps 1 and 7 and its `references/res
 - **Times.** Accepted so far: episode 65, long-form 12:00 pm, Shorts at 5:00 pm and 8:00 pm the same day and 11:00 am the next (TikTok two minutes after each), a Reel at 5:00 pm the next day. Episode 67, long-form 4:00 pm, Shorts at 5:00 pm and 8:00 pm and 11:00 am the next day, Reels at 6:00 pm, then 5:00 pm on the two following days. His channel's best hours (from the guest skill): weekdays at 4 pm (Wednesday and Thursday strongest) and 10 am for YouTube; 10 am, 6 pm and 12 pm for TikTok; weekends about 40 % weaker. Propose; he decides. The `date` field needs Toronto's UTC offset for that date: `TZ=America/Toronto date -d '<date> <time>' +%:z`.
 - **The approval message** follows the layout in `references/recipe.md`: watch links, the thumbnail (both variants as files, the link on its own line), the Short covers, the copy file, the proposed times, what the checks found, what changed from the plan.
 - **On his yes,** check the Toronto time, then set `draft: false` with `updateScheduledPost`, sending the full body and the `static.metricool.com` media and thumbnail URLs the create call returned. Draft slots pass while a yes is awaited (episode 67's noon slot did): move a passed slot at least 15 minutes ahead, re-time what follows it, and tell him the new times. Every update gives the post a new `id`; the `uuid` stays.
+- **If David posts the long-form himself** (episode 70: he asked for the title and description, uploaded the file and sent the link with "Go post instagram youtube and tiktok"): confirm his link from the sandbox, never release the long-form draft (it would be a second copy; tell him to delete the draft in Metricool), release the rest with the `Full episode:` line already in the Shorts, and do the first check-in's steps at once. Details under "Episode 70" in `references/recipe.md`.
 - **Straight after releasing,** schedule the one-off check-ins (`send_later`) and write every post's uuid, network, clip and time into their messages: one about 20 minutes after the long-form time, one about 15 minutes after the last post, one three days after the last post for the results review.
 
 ## 7. After posting
@@ -173,7 +174,7 @@ Hand over to `lo8f-tiktok-clips`. Read its steps 1 and 7 and its `references/res
 |---|---|---|
 | `sandbox_sync.sh` | repo checkout | Prints the one command that installs and verifies every script in the sandbox, and the text reader. |
 | `analyze_raw.py` | sandbox | Camera switches, framing numbers for the Shorts, echo check on the raw recording. |
-| `concept_cards.py` | sandbox | Purple concept cards from Font Awesome icon names. |
+| `concept_cards.py` | sandbox | Purple concept cards from Font Awesome icon names; `<number>:<icon>` draws a number beside the icon for list episodes. |
 | `checksheets.sh` | sandbox | Time-stamped contact sheets of the edit: overview, b-roll, cards, other moments. |
 | `transcript_lint.py` | repo checkout or sandbox | Reads a transcript export for what ends up wrong in the captions (a symbol inside a word, doubled words, lower-case sentence starts, stray commas, known mishearings) and lists every word that changed since the previous export. |
 | `caption_check.py` | sandbox, background | Reads the captions burned into a render and compares every word with the transcript. |
@@ -183,12 +184,12 @@ Hand over to `lo8f-tiktok-clips`. Read its steps 1 and 7 and its `references/res
 
 ## Not yet proven
 
-- `caption_check.py` and `transcript_lint.py` were written on Dec 10 2026 and tested on episode 67's files only: the render that went out with the typo (flagged at 0:16) and the corrected one. They have not been through a new episode, a caption look other than episode 67's two, or an edit long enough to be read in parts.
-- The run order with the render and the free checks before the plan (section 0) is new; episodes 65 and 67 looked at the recording after the plan.
+- `caption_check.py` and `transcript_lint.py` were written on Dec 10 2026 and have been through one new episode (70, Dec 11 2026: the lint caught a wrong cut, the caption check read all 9 minutes with one harmless note). Before that they were tested on episode 67's files only: the render that went out with the typo (flagged at 0:16) and the corrected one. They have not been through a new episode, a caption look other than episode 67's two, or an edit long enough to be read in parts.
+- The run order with the render and the free checks before the plan (section 0) has run once (episode 70); episodes 65 and 67 looked at the recording after the plan.
 - `live_check.py` was written for guest episodes. `lint` passes on episode 67's copy file in the new layout and `live` was run against the live episode 67 on Dec 10 2026; it has not been part of a solo release.
 - The thumbnail with David's studio photo, and three Reels on three days, each rest on one episode.
 - A YouTube Short's cover sent in the body from the first draft on (the clips skill has only added it to an existing post), and any cover on a solo Short.
-- A long-form file over about 450 MB: no route has been run.
+- A long-form file over about 450 MB has one route, run once (episode 70): re-encode on the XL sandbox, see "Episode 70" in `references/recipe.md`.
 - The exact Spotify and LinkedIn wording rules were never recovered; both go out as drafts.
 
 ## Keeping this skill current

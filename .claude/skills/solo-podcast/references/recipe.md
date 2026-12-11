@@ -8,6 +8,7 @@ Read back on Nov 16 2026 from Descript (Underlord, read-only), Higgsfield (gener
 - Long-form read-back, episode 62
 - Episode 65: what was built, and what went wrong once
 - Episode 67: a screen-share demo, and what it changed
+- Episode 70: a numbered list, and David posting the episode himself
 - Underlord briefs (pass 1, pass 2, the text-only fix, read-only inspection)
 - Thumbnail prompt and the two reference pictures
 - A photo David attaches in chat
@@ -29,6 +30,7 @@ Read back on Nov 16 2026 from Descript (Underlord, read-only), Higgsfield (gener
 | 64, Distribution Is the Moat | `fb86c46c-cc38-4412-98f4-17c202b8dd93` | `30e41d43-ef82-414e-a24e-1b29cd2eb10a` | `70a551b3-763d-490e-ae58-6cd494798e48` | `LpdIjUUYm44` |
 | 65, The Conference Trick No One Does | `83506fe5-0091-4408-b379-97eb8a7499e1` | `3f05e712-f371-440a-9d78-b8b1849527a7` | `527828d4-d8d6-4f3e-93d1-3f14e297b811` | `IYOGHzRXnMI` |
 | 67, Taxifi V2 Is Here (screen demo) | `77634c03-6d3c-4343-9354-0747861d9359` | `bdba7cd8-d972-4ca3-89a6-c8dd8080cc08` | `4e770666-09ae-4178-a8e9-6ec5c8bd20e7` | `suCqYDh8MCs` |
+| 70, My 10 Predictions for 2027 (numbered list) | `f5c51013-884f-46c5-957a-a53d32f1414f` | `db75f3d8-f929-4e06-8f8d-80df0f860eb2` | `2f6686e8-7894-4e63-90bb-f21caf145572` | `uJUF6AeGJMM` |
 
 When a setting is in doubt, ask Underlord to read it from one of these compositions (the read-only prompt below costs about 6–8 credits) and copy it.
 
@@ -148,6 +150,38 @@ Built Nov 24 2026. The recording was not a talk to camera: 2:34 of David on came
 - The cloud container cannot reach `upload.higgsfield.ai`, so a photo David attaches in chat cannot be uploaded from the session. The route that worked is under "A photo David attaches in chat", below.
 
 **Thumbnail.** David did not like the template version for this episode ("I just dont like the thumbnail") and sent a studio headshot. He chose the option that keeps the template's layout (dark studio, two lamps, white line over a red box) with the person taken from his photo: both images passed as references, the prompt naming the first as layout and the second as the person, "No microphone, no desk, no stool". (Claude's reading: the layout rule stands; the photo can change when he supplies one. Offer two to four options in one message and put the recommended one in the draft.)
+
+## Episode 70: a numbered list, and David posting the episode himself
+
+Built and posted Dec 11 2026. A talk to camera in the studio, two cameras switched 36 times, ten predictions counted off one by one. 10:14 raw → 9:12 edit. David answered the plan with "I want the first reel to go out today second tomorrow third monday" and nothing else. (Claude's reading: the plan was approved and only the Reel days were his to set; they went Friday, Saturday, Monday.)
+
+**What a list episode changed.**
+- Numbered cards: `concept_cards.py` takes `<number>:<icon>` and draws the number beside the icon (`1:hourglass-half` … `10:server`). One card per item, 3.0 s, at the moment the item is named. He did not say every number aloud (3, 8 and 9 were skipped), so the card is what keeps the count for the viewer. David saw them in the plan and in the review and did not object.
+- Chapters follow the items: "Prediction 1: …" to "Prediction 10: …", plus an opening and a closing chapter.
+- Ten b-roll clips, 4 s each, none on top of a card.
+- He said "10 bold predictions for 2025" in the opening. The title says 2027, so pass 1 cut "for 2025". Read the opening against the title before the plan goes out.
+- The cards were put into the project by direct upload (`import_media` into the existing project) before pass 2, so Underlord only had to place them by name.
+
+**Things that went wrong once on episode 70.**
+- Pass 1 cut two words that were not filler ("you have"). `transcript_lint.py <new export> <previous export>` listed the change; a text-only fix put them back (19 credits). Run the lint against the previous export after every Underlord job, not only at the end.
+- A stock b-roll clip (a server room) went almost black with a red glow about 1.5 s into its 4 s. The b-roll sheet shows one frame per clip, taken at its start, and that frame looked fine; the overview sheet caught it. For any clip that is dark or computer-made, look at three frames across it (start, middle, end) before the full render. The swap cost 17 credits and a second render.
+- Short 3 opens on the side camera and changes to the front one. The brief gave the change as a source time, the cut began half a second later than the brief's start, and the framing change landed 16 frames after the picture change: the front camera showed with the side camera's zoom. `finish.sh` stopped on it ("flash: cuts at 3.37 s and 3.90 s are 16 frames apart"). Underlord moved the split for 8 credits; re-publish, download again, `finish.sh` again. In the brief, ask for the framing change "exactly where the picture changes camera" instead of a time, and look at `<key>_cuts.jpg` before anything else.
+- Short 2: a half-second flash of the other camera sat in the pause between two words. The second piece of the cut starts on the next word, which drops one "So".
+- The 1080p render came out at about 10 Mbps: 692 MB for nine minutes, and the upload refuses files over roughly 450 MB. What worked: loudness fix first, then on the XL sandbox (4 CPUs, nothing else running) `ffmpeg -i lo8f-ep<NN>-full.mp4 -c:v libx264 -preset medium -crf 18 -maxrate 6000k -bufsize 12000k -pix_fmt yuv420p -profile:v high -r 30 -c:a copy -movflags +faststart lo8f-ep<NN>-up.mp4` in the background: about 4 minutes, 273 MB, SSIM 0.995 against the render on a 30 s stretch, audio untouched. Look at two frames and the duration, then request the slot and upload that file.
+- The worker restarted once and the sandbox was replaced three times during the run (a new sandbox id each time, files kept, processes gone). Flag files for every background job and the state file made it harmless. A backup of the state file's ids in the sandbox is cheap.
+
+**Showing him the work.** After the approval message David wrote "Show me the clips and video", then "how about the thumnbails". Links and file cards were not enough. `show_result` (Higgsfield) with a confirmed media id puts a player in the chat, one call per video; pictures go through `SendUserFile` with `display: "render"`. (Claude's reading: do both in the approval message from now on, and keep the links as the fallback.)
+
+**He posted the full episode himself.** He asked in chat for the YouTube and Spotify title and description, uploaded the file to YouTube at 10:42 am (the draft was set for 4:00 pm) and wrote: "here is the youtube link. Go post instagram youtube and tiktok". What that means for the run:
+- Confirm the link from the sandbox first: the oEmbed title, and on the watch page `ownerChannelName`, `lengthSeconds`, `isPrivate` and `isUnlisted`.
+- Do NOT release the full-episode draft: it would be a second copy of a live episode. It stays a draft (a draft never publishes), and David is told to delete it in Metricool, because there is no delete tool.
+- Release the other nine posts with `Full episode: https://youtu.be/<id>` already in the three YouTube Shorts.
+- Run `live_check.py live` on his upload and push the transcript with his video id. Both passed: title, description and all 12 chapters matched the copy file.
+- His upload showed thumbnail A, but `maxresdefault.jpg` answered 404 while `sddefault.jpg` existed. (Claude's reading: he uploaded the 960×540 preview that was sent as a file card. Send the full-size thumbnail as a file as well, and say which one is for uploading.)
+
+**Numbers.** Loudness −21.5 → −14.2 LUFS, peak −1.0 dBFS. Descript credits 174 against an estimate of 130 (pass 1 31, text fix 19, pass 2 23, Shorts 31, 29 and 16, b-roll swap 17, Short 3 framing fix 8): the two fixes and one long Short brief are the difference, so estimate about 150 for a ten-minute list episode and say that a fix costs 10 to 20 more. Higgsfield 5.5 (two thumbnail variants). Shorts 31, 30 and 28 s. Covers drawn by `cover.py` from each Short's own finished render with crop width 836.
+
+**Times that went out.** Shorts and TikToks Friday 5:00 and 5:02 pm, 8:00 and 8:02 pm, Saturday 11:00 and 11:02 am. Reels Friday 6:00 pm, Saturday 5:00 pm, Monday 5:00 pm.
 
 ## Underlord briefs
 
@@ -401,7 +435,7 @@ Run on Nov 18 2026 against episode 65, on Nov 24–26 against episode 67, and ag
 
 ## Card icons used so far
 
-`concept_cards.py` takes Font Awesome 6 free solid names and stops on a name that does not exist. These have rendered: bullhorn, calendar-days, robot, trophy, calculator, microchip, road-barrier, users, flag, people-group, chart-line, microphone, handshake, list-check, address-book, filter (a funnel).
+`concept_cards.py` takes Font Awesome 6 free solid names and stops on a name that does not exist. These have rendered: bullhorn, calendar-days, robot, trophy, calculator, microchip, road-barrier, users, flag, people-group, chart-line, microphone, handshake, list-check, address-book, filter (a funnel), hourglass-half, user, user-minus, file-signature, fingerprint, graduation-cap, chair, eye, server.
 
 ## How long things take
 
@@ -419,7 +453,8 @@ Episode 65, a seven-minute recording, with episode 67 (fifteen minutes) and the 
 | `finish.sh` per Short (clips skill) | about 3 min |
 | Download of the 460 MB full edit into the sandbox | under 1 min |
 | `loudnorm2.py` | 1–2 min (7 min file), 3–4 min (15 min file): always in the background |
-| Upload of the full file | a few minutes |
+| Upload of the full file | a few minutes (273 MB: under 1 min) |
+| Re-encode of a 9-minute 1080p render under the upload limit, XL sandbox | about 4 min, in the background |
 | Thumbnail generation, two variants | under 1 min |
 | `sandbox_sync.sh`'s command in a fresh sandbox (with the text reader) | about 1 min, in the background |
 | `caption_check.py` | a little under half the video's length (14 minutes of video in under 6); at most 20 minutes of video per background run |
