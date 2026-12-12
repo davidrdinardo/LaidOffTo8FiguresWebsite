@@ -63,7 +63,7 @@ function renderEpisodes() {
     const href = ep.url || "#episodes";
     const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
     return `
-      <li${i >= INITIAL_VISIBLE ? " hidden" : ""}>
+      <li${i >= INITIAL_VISIBLE ? " hidden" : ""} data-kind="${escapeHtml(ep.kind || "solo")}">
         <a class="episode-row" href="${escapeHtml(href)}"${ext} data-num="${ep.num}" title="${escapeHtml(ep.title)}" aria-label="Episode ${ep.num}: ${escapeHtml(ep.title)}">
           <span class="ep-num">${String(ep.num).padStart(2, "0")}</span>
           <span class="ep-title">${escapeHtml(ep.label || ep.title)}</span>
@@ -75,11 +75,28 @@ function renderEpisodes() {
   syncViewMore();
 }
 
-/* ---- VIEW MORE: reveal the hidden rows -------------------------------- */
+/* ---- VIEW MORE + guest/solo filter ------------------------------------ */
+let epFilter = "all";     // "all" | "guest" | "solo"
+let epsRevealed = false;  // VIEW MORE clicked (the "all" view shows everything)
+
+function applyEpisodeFilter() {
+  const rows = document.querySelectorAll("#episode-list > li");
+  rows.forEach((li, i) => {
+    const show = epFilter === "all"
+      ? epsRevealed || i < INITIAL_VISIBLE
+      : (li.dataset.kind || "solo") === epFilter; // a filter shows every match
+    li.hidden = !show;
+  });
+  syncViewMore();
+}
+
 function syncViewMore() {
   const viewMore = document.querySelector(".view-more");
   if (!viewMore) return;
-  const hiddenRows = document.querySelectorAll("#episode-list > li[hidden]").length;
+  // VIEW MORE only applies to the unfiltered view; a filter already shows all matches.
+  const hiddenRows = epFilter === "all"
+    ? document.querySelectorAll("#episode-list > li[hidden]").length
+    : 0;
   viewMore.hidden = hiddenRows === 0;
   if (hiddenRows) viewMore.textContent = `VIEW MORE (${hiddenRows})`;
 }
@@ -88,8 +105,22 @@ function initViewMore() {
   const viewMore = document.querySelector(".view-more");
   if (!viewMore) return;
   viewMore.addEventListener("click", () => {
-    document.querySelectorAll("#episode-list > li[hidden]").forEach((li) => li.removeAttribute("hidden"));
-    syncViewMore();
+    epsRevealed = true;
+    applyEpisodeFilter();
+  });
+}
+
+function initFilter() {
+  const wrap = document.getElementById("ep-filter");
+  if (!wrap) return;
+  wrap.hidden = false; // chips are useless without JS, so the markup ships hidden
+  wrap.addEventListener("click", (e) => {
+    const chip = e.target.closest(".ep-chip");
+    if (!chip) return;
+    epFilter = chip.dataset.filter || "all";
+    wrap.querySelectorAll(".ep-chip").forEach((c) =>
+      c.setAttribute("aria-pressed", String(c === chip)));
+    applyEpisodeFilter();
   });
 }
 
@@ -242,6 +273,7 @@ function initJoin() {
     if (ok) {
       setNote("You\u2019re in \u2014 check your inbox to confirm.", "ok");
       form.reset();
+      try { localStorage.setItem("lo8f-subscribed", "1"); } catch { /* private mode */ }
       return;
     }
     if (message && /email|address|valid|already/i.test(message)) {
@@ -278,6 +310,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   initJoin();
   initYear();
   initViewMore();
+  initFilter();
 
   const inline = readInlineEpisodes();
   const prerendered = document.querySelector("#episode-list > li") !== null;
@@ -291,4 +324,5 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderEpisodes();
   const fetched = await fetchEpisodes();
   if (fetched) { episodes = fetched; renderEpisodes(); }
+  applyEpisodeFilter(); // re-apply any active filter over the re-rendered rows
 });
