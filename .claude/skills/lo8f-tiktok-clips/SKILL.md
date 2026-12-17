@@ -210,6 +210,24 @@ A short table: clip, hook, length, TikTok time, YouTube time, Instagram time (or
 - **The frame YouTube shows is not the one the post asked for.** Every Short was sent with `videoCoverMilliseconds 1000` (the title frame), and the Shorts tab showed a caption word from the middle of each clip. Nobody had looked at the grid until David sent a screenshot of it. Step 3b now gives each Short its own cover image and says how to check what YouTube serves.
 - **The episode's link can be found without asking.** When David says he has uploaded, the channel's feed lists the newest video (the guest skill's run sheet has the command; YouTube is reachable from the sandbox, not from the cloud session).
 
+## Lessons from episode 70 (Dec 11–16 2026, eleven clips in three batches, cut with Underlord)
+
+- **A yes answers the question that is open.** On Dec 16 a second "Yes" arrived in the middle of the build, with no question open. It was read as the plan's go-ahead. The clips still waited for his yes after he had watched them, and he was told so.
+- **The quickest way to let David watch a clip** is the player: `show_result` with the confirmed media id of the YouTube file, one call per clip. The transfer in step 5 is for when he asks for the file itself. A preview that comes back through `image_paths` is saved in the session's `tool-results` folder (the result names the path): copy it to the scratchpad for `SendUserFile`.
+- **Metricool: one create or update per step.** Several sent together ran only the first, twice. And ask `getScheduledPosts` for the hours you need, not ten days: the wide answer does not fit.
+- **Underlord's framing split can land a few frames after the picture cut.** `framecheck.py` reports it as a flash ("cuts at 6.30 s and 6.63 s are 10 frames apart"): the new camera was on screen with the old camera's framing for ten frames. Look at the frames, then ask Underlord to move the framing split to the picture cut (about 8 credits), publish and finish again.
+- **A `CHECK` where the captions hear another word** ("could" heard as "can"): run two more passes with other whisper models. When three agree, the reference is wrong: correct `<key>_ref.txt` and finish again.
+- **Write an amount in the reference the way the caption should show it** ("$10 million", not "ten million dollars"), or the check reports a word that was never drawn.
+- **Finishing again from a local file needs another path than `<key>_raw.mp4`**, which `finish.sh` writes itself: copy it to `<key>_dl.mp4` and pass that.
+- **Before trimming the end of a clip to lose a head turn, listen to the tail:** the last word can run under it.
+- **An upload slot that answers 520** is spent: ask `media_upload` for a new one and put again. `put.sh` pushes every file of the key, so to put one file again, move the others aside first.
+- **`image_paths` come back only when the command exits 0.** End a command that may fail on the way (a `cat` of a flag that is not there yet) with `true`.
+- **Do not count processes with a pattern the command itself contains** (`grep -c '[f]inish.sh'` matched its own shell). Read the flag file.
+- **`hookstyle.py` and `cover.py` match the red words one word at a time,** punctuation included (`Results.`).
+- **Credits.** An Underlord cut cost 23 to 46 credits a clip, about 30 on average over eight clips; estimate 32 a clip plus one fix.
+- **The sandbox does not keep a batch for a week.** By the results review the first batch's files were gone, and the clip lengths had to be read from the chat. Write each clip's length into the copy file.
+- **The public view counter can be read in the sandbox** when Metricool has no row for a Short (two of eleven had none after two days): `curl` the watch page with a browser user agent and take `"viewCount"`. An empty answer is a refusal, not a zero: ask again.
+
 ## The reference clip: what David's audience looks for
 
 David, Dec 7 2026, about the episode 68 Reel "1 In 4 Owners Delayed Their Own Pay": "that clip we can use as a reference of what my audience looks for". It is his best clip so far by a wide margin, and the numbers back him on every platform:
@@ -232,5 +250,6 @@ How to use it:
 - Write the hook as the number or the confession itself ("1 in 4 owners…", "I held back my own pay."), not as a description of the topic.
 - The Instagram slot goes to the clip closest to the reference, even when an earlier Reel covered the same subject. On Dec 3 a different subject was picked to avoid repeating it, and that Reel did under a twentieth of the reference; the same-subject clip was the day's best on TikTok and YouTube.
 - A money number about someone else's business is not the reference. Episode 69's "$3 Million In Revenue. 3% Margin." (clinic owners) was the best of its batch on Instagram and Shorts, at about 4 times the Instagram median against the reference's 90. The reference names a habit the viewer has and keeps quiet about. (Claude's reading of two batches; David has not said it.)
-- Technology subjects have been at the bottom twice (an AI opinion on episode 68, a cybersecurity warning on episode 69), even when framed as a threat to the viewer's money. Leave them out of a three-clip batch unless David asks for one.
+- A guest's view on technology has been at the bottom twice (an AI opinion on episode 68, a cybersecurity warning on episode 69), even when framed as a threat to the viewer's money. Leave those out of a three-clip batch unless David asks for one. David on AI in his own firm is a different case (episode 70, solo): "My First Employee Is An AI Agent" and "The Junior Job Disappears" finished above the median on Shorts, on the floor on TikTok, and the first was last on Instagram. Good for a Short, never for the Reel slot.
+- "Hourly Billing Dies In 2027" (episode 70) was first on all three platforms and reached the second step on Instagram, about 4 times the median: money the viewer pays or charges, said as a verdict with a date. It is still not the reference, because it was watched and not passed on.
 - One clip is one data point. The results review (step 7) runs after every batch; correct this section when a batch contradicts it, and replace the reference when a clip beats it.
