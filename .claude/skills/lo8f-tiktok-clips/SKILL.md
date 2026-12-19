@@ -228,6 +228,17 @@ A short table: clip, hook, length, TikTok time, YouTube time, Instagram time (or
 - **The sandbox does not keep a batch for a week.** By the results review the first batch's files were gone, and the clip lengths had to be read from the chat. Write each clip's length into the copy file.
 - **The public view counter can be read in the sandbox** when Metricool has no row for a Short (two of eleven had none after two days): `curl` the watch page with a browser user agent and take `"viewCount"`. An empty answer is a refusal, not a zero: ask again.
 
+## Lessons from episode 69's second batch (Dec 18 2026, four clips cut in the sandbox)
+
+- **Look for an old publish before asking David to publish again.** The connector still refused to render the episode's project. `get_project` lists the project's earlier publishes with their share links, and the one David made from the app eleven days before was still there: `sharelink.sh` fetched the recording from it. Tell him afterwards that he can set that link back to private.
+- **A caption can be mistimed after a stumble.** Where the speaker said "And, and you realize", the transcriber placed the next word half a second early, so one word sat on screen through a silence and the repeated word flashed for a tenth of a second. `captions.py` has no way to move a word. The fix by hand: change the durations of those few words in `<key>_caps.txt` so each word starts when it is spoken, keep their total the same, keep a copy of the original, burn the three files again from that caps file with the `ffmpeg` lines `finish.sh` uses, and look at frames across the stumble. Any caption shown for under 0.15 s is worth a look, whatever the `CHECK` lines say.
+- **A cover frame can have half-closed eyes although the strip looked fine at thumbnail size.** Draw two or three candidates a few seconds apart and look at them at full size before choosing.
+- **A viewing copy published seconds after the import can come out black.** Two of four compositions published about six seconds after the import job finished had the right length and sound and a black picture; published again a minute later they were fine. Before sending a copy to David, look at one frame of it (a 30-second clip under 1 MB is black).
+- **Four viewing copies need one transfer project, not four:** one `import_media` with four files and four 1080x1920 compositions, then one `publish_project` per composition. The name still avoids "short", "reel" and "done".
+- **Say in the approval message where a clip differs from the plan.** Two of the four ended on a different sentence than the plan promised, because the planned line had no quiet to cut into or the host spoke over it. End on the nearest clean sentence and list the difference beside the clips.
+- **When some slots have passed at the yes, re-time the whole batch evenly** (here four clips 30 minutes apart, the first 18 minutes ahead) so the late ones do not stack on the ones still waiting.
+- **Metricool catches up.** The two Shorts with no row at two days had one at four. Its figures run about a day behind the public counters.
+
 ## The reference clip: what David's audience looks for
 
 David, Dec 7 2026, about the episode 68 Reel "1 In 4 Owners Delayed Their Own Pay": "that clip we can use as a reference of what my audience looks for". It is his best clip so far by a wide margin, and the numbers back him on every platform:
